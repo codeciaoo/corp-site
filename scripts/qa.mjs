@@ -33,6 +33,8 @@ const ROUTES = [
   "/engineering/ai-agent-quality-gate",
   "/engineering/ssot-business-system-ai",
   "/engineering/ddd-architecture-ai",
+  "/engineering/automated-test-design-ai",
+  "/engineering/small-team-large-system-ai",
   "/projects",
   "/projects/core-saas",
   "/projects/java-migration-tools",
