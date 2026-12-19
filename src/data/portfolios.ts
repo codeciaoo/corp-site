@@ -409,7 +409,7 @@ const tahara: Portfolio = {
       scale: "開発チーム2名 / 全体2名",
       role: "PM / エンジニア",
       tasks: [
-        "不動産ポータルサイトの基盤をEC2（m5.largeが4台）からECS Fargateへ移行",
+        "不動産領域のWebサービスの基盤をEC2からECS Fargateへ移行",
         "CloudFormationとCDKを組み合わせたIaCによる環境構築の自動化",
         "CodePipeline、CodeBuild、CodeDeployによるCI/CDパイプラインの構築",
         "ALBとRoute 53を使ったブルーグリーンデプロイの導入",

@@ -57,7 +57,7 @@ export const SERVICES: Service[] = [
     verb: "新規開発",
     en: "Build",
     title: "業務システム・SaaS開発",
-    body: "要件定義から設計、実装、運用までを一貫して担当します。WebアプリやiPadアプリ、LINEミニアプリも1つのチームで開発できます。設計書を仕様の基準に置き、実装との食い違いを防ぎます。",
+    body: "要件定義から設計、実装、運用までを一貫して担当します。Webアプリやモバイルアプリも1つのチームで開発できます。設計書を仕様の基準に置き、実装との食い違いを防ぎます。",
     tags: ["Java / Spring Boot", "TypeScript / React", "Swift", "AWS", "Terraform"],
     related: { href: "/projects/core-saas" },
   },

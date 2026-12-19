@@ -58,28 +58,28 @@ const rest = projects.filter(p => !leadIds.has(p.id));
 
             <div class="ledger" data-ledger>
               <div class="ledger__head">
-                <span class="mono ledger__cap">台帳統合イメージ（説明用の架空例）</span>
-                <div class="ledger__tabs" role="group" aria-label="台帳の切り替え">
+                <span class="mono ledger__cap">業務データの統合イメージ（説明用の架空例）</span>
+                <div class="ledger__tabs" role="group" aria-label="記録の切り替え">
                   <button type="button" class="ledger__tab" aria-pressed="true" data-ledger-btn="all">揃えて見る</button>
-                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="reserve">予約</button>
+                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="reserve">受付</button>
                   <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="customer">顧客</button>
-                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="pos">会計</button>
+                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="pos">精算</button>
                 </div>
               </div>
               <ul class="ledger__cards">
                 <li class="ledger__card" data-ledger-card="reserve">
-                  <span class="mono">予約台帳</span>
-                  <strong>来店 14:00</strong>
-                  <span>同じ来店IDで参照</span>
+                  <span class="mono">申請・受付</span>
+                  <strong>業務ステータス</strong>
+                  <span>同じ業務IDで参照</span>
                 </li>
                 <li class="ledger__card" data-ledger-card="customer">
-                  <span class="mono">顧客台帳</span>
-                  <strong>来店履歴</strong>
+                  <span class="mono">顧客・取引先</span>
+                  <strong>対応履歴</strong>
                   <span>転記なしで紐づけ</span>
                 </li>
                 <li class="ledger__card" data-ledger-card="pos">
-                  <span class="mono">会計台帳</span>
-                  <strong>精算・返品</strong>
+                  <span class="mono">精算・履歴</span>
+                  <strong>確定・取消</strong>
                   <span>同じルールで記録</span>
                 </li>
               </ul>
@@ -88,7 +88,7 @@ const rest = projects.filter(p => !leadIds.has(p.id));
             <dl class="card__rows">
               <div>
                 <dt class="mono">担当した判断・設計</dt>
-                <dd>予約・会計・顧客管理等の境界設計、プロジェクトリード・技術統括</dd>
+                <dd>複数業務領域の境界設計、プロジェクトリード・技術統括</dd>
               </div>
               <div>
                 <dt class="mono">検証した条件</dt>

@@ -1,7 +1,6 @@
 ---
-// 動く業務設計図: 3層薄板の予約変更シミュレーション（説明用の架空データ）。
-// 状態遷移・衝突判定は src/lib/reservationSim.ts に分離し、描画は CSS 3D の薄板と水平 DOM レイヤーで構成する。
-// WebGL 非依存のため初期 HTML から完成形を表示し、3D 非対応環境でもフラット表示で同じ操作ができる。
+// 動く業務設計図: 特定の業種に依存しない、3層薄板の業務データ変更シミュレーション（説明用の架空モデル）。
+// 状態遷移・競合判定は src/lib/reservationSim.ts に分離し、描画は CSS 3D の薄板と水平 DOM レイヤーで構成する。
 import Arrow from "@/components/site/Arrow.astro";
 ---
 
@@ -11,89 +10,85 @@ import Arrow from "@/components/site/Arrow.astro";
   data-phase="initial"
 >
   <div class="sim__head">
-    <p class="sim__eyebrow mono">予約変更のシミュレーション</p>
-    <p class="sim__disc mono">説明用の架空データ</p>
+    <p class="sim__eyebrow mono">業務データ変更のシミュレーション</p>
+    <p class="sim__disc mono">説明用の架空モデル</p>
   </div>
 
   <div class="sim__scene" data-sim-scene>
-    <!-- 左端の水平DOMラベル（立体に歪めず、各層と高さを対応させる） -->
     <ul class="sim__labels mono" aria-hidden="true">
       <li class="sim__lab sim__lab--1">
         <span class="sim__lab-no">01</span>
-        <span class="sim__lab-name">予約表（時刻）</span>
+        <span class="sim__lab-name">入力・申請</span>
       </li>
       <li class="sim__lab sim__lab--2">
         <span class="sim__lab-no">02</span>
-        <span class="sim__lab-name">担当者Aの予定</span>
+        <span class="sim__lab-name">業務ルール</span>
       </li>
       <li class="sim__lab sim__lab--3">
         <span class="sim__lab-no">03</span>
-        <span class="sim__lab-name">個室1・個室2</span>
+        <span class="sim__lab-name">反映先データ</span>
       </li>
     </ul>
 
     <div
       class="sim__viewport"
       role="group"
-      aria-label="時刻の予約表、担当者Aの予定、個室1と個室2の利用枠の3層からなる立体図。14時の予約は3層を縦の軸が貫いています。"
+      aria-label="入力・申請、業務ルール、反映先Aと反映先Bの3層からなる立体図。枠02のデータが3層を縦の軸で貫いています。"
       data-sim-viewport
     >
       <div class="stack" data-sim-stack>
-        <!-- 紙に落ちる柔らかな影 -->
         <div class="stack__shadow" aria-hidden="true"></div>
 
-        <!-- Layer 3 (Bottom): 個室の利用枠（個室1＝奥レーン、個室2＝手前レーン） -->
+        <!-- Layer 3 (Bottom): 反映先データ（反映先A＝奥レーン、反映先B＝手前レーン） -->
         <div class="plate plate--l3" aria-hidden="true">
           <span class="plate__rim plate__rim--front"></span>
           <span class="plate__rim plate__rim--right"></span>
           <span class="plate__reg plate__reg--tl"></span>
           <span class="plate__reg plate__reg--br"></span>
           <div class="l3-grid">
-            <span class="lane-tag mono">個室1</span>
-            <div class="slot" data-col="13"></div>
-            <div class="slot slot--orig" data-col="14" data-slot-orig>
+            <span class="lane-tag mono">反映先A</span>
+            <div class="slot" data-col="01"></div>
+            <div class="slot slot--orig" data-col="02" data-slot-orig>
               <span class="hole"></span>
             </div>
-            <div class="slot slot--busy" data-col="15">
-              <span class="busy-mark">別予約</span>
+            <div class="slot slot--busy" data-col="03">
+              <span class="busy-mark">使用中</span>
             </div>
-            <div class="slot" data-col="16"></div>
+            <div class="slot" data-col="04"></div>
 
-            <span class="lane-tag mono">個室2</span>
-            <div class="slot" data-col="13"></div>
-            <div class="slot" data-col="14"></div>
-            <div class="slot slot--alt" data-col="15" data-slot-room2>
+            <span class="lane-tag mono">反映先B</span>
+            <div class="slot" data-col="01"></div>
+            <div class="slot" data-col="02"></div>
+            <div class="slot slot--alt" data-col="03" data-slot-room2>
               <span class="hole hole--alt"></span>
-              <span class="alt-mark">空き</span>
+              <span class="alt-mark">利用可</span>
             </div>
-            <div class="slot" data-col="16"></div>
+            <div class="slot" data-col="04"></div>
           </div>
-          <!-- 衝突時の停止ハイライト（15時・個室1） -->
           <div class="clash-halo"></div>
         </div>
 
-        <!-- Layer 2 (Middle): 担当者Aの予定 -->
+        <!-- Layer 2 (Middle): 業務ルール（状態チェック） -->
         <div class="plate plate--l2" aria-hidden="true">
           <span class="plate__rim plate__rim--front"></span>
           <span class="plate__rim plate__rim--right"></span>
           <span class="plate__reg plate__reg--tl"></span>
           <span class="plate__reg plate__reg--br"></span>
           <div class="l2-grid">
-            <span class="lane-tag mono">担当A</span>
-            <div class="slot" data-col="13"></div>
-            <div class="slot slot--orig-ghost" data-col="14"></div>
-            <div class="slot slot--open" data-col="15">
-              <span class="open-mark">空き</span>
+            <span class="lane-tag mono">ルール</span>
+            <div class="slot"></div>
+            <div class="slot slot--orig-ghost"></div>
+            <div class="slot slot--open">
+              <span class="open-mark">整合OK</span>
             </div>
-            <div class="slot" data-col="16"></div>
+            <div class="slot"></div>
           </div>
-          <!-- 担当者層のスライド予約バー -->
           <div class="runner runner--l2">
             <span class="hole"></span>
           </div>
         </div>
 
-        <!-- Layer 1 (Top): 予約表（時刻目盛り＋操作できる予約票） -->
+        <!-- Layer 1 (Top): 入力・申請（操作できる変更票） -->
         <div class="plate plate--l1">
           <span class="plate__rim plate__rim--front" aria-hidden="true"></span>
           <span class="plate__rim plate__rim--right" aria-hidden="true"></span>
@@ -101,32 +96,31 @@ import Arrow from "@/components/site/Arrow.astro";
           <span class="plate__reg plate__reg--br" aria-hidden="true"></span>
           <div class="l1-ticks mono" aria-hidden="true">
             <span></span>
-            <span>13:00</span>
-            <span>14:00</span>
-            <span>15:00</span>
-            <span>16:00</span>
+            <span>枠01</span>
+            <span>枠02</span>
+            <span>枠03</span>
+            <span>枠04</span>
           </div>
           <div class="l1-grid" aria-hidden="true">
-            <span class="lane-tag mono">時刻</span>
+            <span class="lane-tag mono">入力</span>
             <div class="slot"></div>
             <div class="slot slot--orig-ghost"></div>
             <div class="slot"></div>
             <div class="slot"></div>
           </div>
-          <!-- 操作可能な予約票（ドラッグ or キーボード補助、ボタンタップで完結） -->
           <button
             type="button"
             class="ticket"
             data-sim-ticket
-            aria-label="14時の予約票。右へドラッグ、または下のボタンで15時への変更を試せます"
+            aria-label="枠02の変更票。右へドラッグ、または下のボタンで枠03への変更を試せます"
           >
             <span class="ticket__notch" aria-hidden="true"></span>
             <span class="hole ticket__hole" aria-hidden="true"></span>
-            <span class="ticket__lbl mono" data-ticket-lbl>14:00</span>
+            <span class="ticket__lbl mono" data-ticket-lbl>枠02</span>
           </button>
         </div>
 
-        <!-- 3層を貫く軸（位置合わせの穴と連動） -->
+        <!-- 3層を貫く軸 -->
         <div class="axis" aria-hidden="true">
           <span class="axis__cap axis__cap--top"></span>
           <span class="axis__rod"></span>
@@ -136,19 +130,17 @@ import Arrow from "@/components/site/Arrow.astro";
     </div>
   </div>
 
-  <!-- 凡例（色だけに頼らず模様と文字で状態を示す） -->
   <ul class="sim__legend mono" aria-hidden="true">
-    <li><i class="lg lg--orig"></i>現在の予約</li>
-    <li><i class="lg lg--open"></i>空き（変更可能）</li>
-    <li><i class="lg lg--busy"></i>別予約（競合）</li>
+    <li><i class="lg lg--orig"></i>現在の記録</li>
+    <li><i class="lg lg--open"></i>利用可（反映可能）</li>
+    <li><i class="lg lg--busy"></i>使用中（競合）</li>
   </ul>
 
-  <!-- 水平DOMのステータスと操作部 -->
   <div class="sim__panel">
     <div class="sim__status" aria-live="polite">
-      <p class="sim__state" data-sim-headline>14時・担当者A・個室1（変更前）</p>
+      <p class="sim__state" data-sim-headline>枠02・反映先A（変更前）</p>
       <p class="sim__reason" data-sim-reason>
-        15時は担当者Aが空いていますが、個室1は別予約で埋まっています。
+        枠03は業務ルールの確認を通過しますが、反映先Aは使用中です。
       </p>
     </div>
 
@@ -156,18 +148,18 @@ import Arrow from "@/components/site/Arrow.astro";
       <button
         type="button"
         class="btn btn--solid sim__btn"
-        data-sim-action="try-15"
+        data-sim-action="try-03"
       >
-        15時に変更してみる
+        枠03へ変更してみる
         <Arrow />
       </button>
       <button
         type="button"
         class="btn btn--solid sim__btn"
-        data-sim-action="move-room2"
+        data-sim-action="move-destB"
         hidden
       >
-        個室2で変更する
+        反映先Bで確定する
         <Arrow />
       </button>
       <button
@@ -190,8 +182,8 @@ import Arrow from "@/components/site/Arrow.astro";
   </div>
 
   <p class="sim__bridge">
-    <a class="sim__bridge-lnk" href="/approach#reservation-check">
-      変更先が埋まっていたら、元の予約を残す。この条件をどう確かめるか
+    <a class="sim__bridge-lnk" href="/approach#integrity-check">
+      変更先が使用中なら、元のデータを残す。この条件をどう確かめるか
       <span aria-hidden="true">→</span>
     </a>
   </p>
@@ -199,11 +191,11 @@ import Arrow from "@/components/site/Arrow.astro";
 
 <script>
   import {
-    attemptMoveTo15,
+    attemptMoveTo03,
     createInitialState,
-    moveToRoom2At15,
-    resetReservation,
-    type ReservationState,
+    moveToDestBAt03,
+    resetChange,
+    type ChangeState,
   } from "@/lib/reservationSim";
 
   document.querySelectorAll<HTMLElement>("[data-res-sim]").forEach(root => {
@@ -212,11 +204,11 @@ import Arrow from "@/components/site/Arrow.astro";
     const viewport = root.querySelector<HTMLElement>("[data-sim-viewport]");
     const ticket = root.querySelector<HTMLButtonElement>("[data-sim-ticket]");
     const ticketLbl = root.querySelector<HTMLElement>("[data-ticket-lbl]");
-    const btnTry15 = root.querySelector<HTMLButtonElement>(
-      '[data-sim-action="try-15"]',
+    const btnTry = root.querySelector<HTMLButtonElement>(
+      '[data-sim-action="try-03"]',
     );
-    const btnRoom2 = root.querySelector<HTMLButtonElement>(
-      '[data-sim-action="move-room2"]',
+    const btnAlt = root.querySelector<HTMLButtonElement>(
+      '[data-sim-action="move-destB"]',
     );
     const btnCancel = root.querySelector<HTMLButtonElement>(
       '[data-sim-action="cancel"]',
@@ -225,55 +217,54 @@ import Arrow from "@/components/site/Arrow.astro";
       '[data-sim-action="reset"]',
     );
 
-    let state: ReservationState = createInitialState("fixed");
+    let state: ChangeState = createInitialState("fixed");
 
-    const render = (next: ReservationState): void => {
+    const render = (next: ChangeState): void => {
       state = next;
       root.dataset.phase = state.phase;
       if (headline) headline.textContent = state.headline;
       if (reason) reason.textContent = state.reason;
       if (ticketLbl) {
-        ticketLbl.textContent = state.phase === "moved" ? "15:00" : "14:00";
+        ticketLbl.textContent = state.phase === "moved" ? "枠03" : "枠02";
       }
       if (viewport) {
         const desc =
           state.phase === "initial"
-            ? "14時・担当者A・個室1の予約が3層を貫いています。"
+            ? "枠02・反映先Aの記録が3層を貫いています。"
             : state.phase === "conflict"
-              ? "15時の個室1が別予約と競合したため、個室の層が停止し、14時の元予約を保持しています。"
-              : "15時・担当者A・個室2に3層の軸が揃って変更が完了し、14時の元枠が空きました。";
+              ? "枠03の反映先Aが競合したため反映先の層が停止し、枠02の元データを保持しています。"
+              : "枠03・反映先Bに3層の軸が揃って反映が完了し、枠02の元枠が解放されました。";
         viewport.setAttribute("aria-label", desc);
       }
-      if (btnTry15) btnTry15.hidden = state.phase !== "initial";
-      if (btnRoom2) btnRoom2.hidden = state.phase !== "conflict";
+      if (btnTry) btnTry.hidden = state.phase !== "initial";
+      if (btnAlt) btnAlt.hidden = state.phase !== "conflict";
       if (btnCancel) btnCancel.hidden = state.phase !== "conflict";
       if (btnReset) btnReset.hidden = state.phase !== "moved";
     };
 
-    btnTry15?.addEventListener("click", () => {
-      render(attemptMoveTo15(state, "fixed"));
+    btnTry?.addEventListener("click", () => {
+      render(attemptMoveTo03(state, "fixed"));
     });
-    btnRoom2?.addEventListener("click", () => {
-      render(moveToRoom2At15(state));
+    btnAlt?.addEventListener("click", () => {
+      render(moveToDestBAt03(state));
     });
     btnCancel?.addEventListener("click", () => {
-      render(resetReservation("fixed"));
+      render(resetChange("fixed"));
     });
     btnReset?.addEventListener("click", () => {
-      render(resetReservation("fixed"));
+      render(resetChange("fixed"));
     });
 
-    // 予約票のキーボード操作とドラッグ補助（スマホの縦スクロールは奪わない）
     ticket?.addEventListener("click", () => {
-      if (state.phase === "initial") render(attemptMoveTo15(state, "fixed"));
+      if (state.phase === "initial") render(attemptMoveTo03(state, "fixed"));
     });
     ticket?.addEventListener("keydown", event => {
       if (event.key === "ArrowRight" && state.phase === "initial") {
         event.preventDefault();
-        render(attemptMoveTo15(state, "fixed"));
+        render(attemptMoveTo03(state, "fixed"));
       } else if (event.key === "ArrowLeft" && state.phase !== "initial") {
         event.preventDefault();
-        render(resetReservation("fixed"));
+        render(resetChange("fixed"));
       }
     });
 
@@ -288,7 +279,7 @@ import Arrow from "@/components/site/Arrow.astro";
       const dx = event.clientX - dragStartX;
       if (dx > 28) {
         dragStartX = null;
-        render(attemptMoveTo15(state, "fixed"));
+        render(attemptMoveTo03(state, "fixed"));
       }
     });
     const endDrag = (): void => {
@@ -324,7 +315,6 @@ import Arrow from "@/components/site/Arrow.astro";
     color: var(--ink-2);
   }
 
-  /* 背後に枠パネルは置かず、和紙の地の上に物体が浮かぶように見せる */
   .sim__scene {
     position: relative;
     margin-top: 8px;
@@ -372,26 +362,21 @@ import Arrow from "@/components/site/Arrow.astro";
     touch-action: pan-y;
   }
 
-  /* 3層薄板の座標系（幅 396px × 奥行 176px、左ラベル列 52px + 4時刻列 × 86px） */
   .stack {
     --w: 396px;
     --d: 176px;
     --z-gap: 78px;
-    --label-w: 52px;
+    --label-w: 58px;
     --col-w: calc((var(--w) - 24px - var(--label-w)) / 4);
-    /* 列中央の X 座標（14:00 = index 1, 15:00 = index 2） */
-    --x-14: calc(12px + var(--label-w) + var(--col-w) * 1.5);
-    --x-15: calc(12px + var(--label-w) + var(--col-w) * 2.5);
-    /* レーン中央の Y 座標（個室1＝奥 25%, 個室2＝手前 75%） */
+    --x-02: calc(12px + var(--label-w) + var(--col-w) * 1.5);
+    --x-03: calc(12px + var(--label-w) + var(--col-w) * 2.5);
     --y-r1: calc(var(--d) * 0.3);
     --y-r2: calc(var(--d) * 0.72);
-    /* 状態依存の軸座標 */
-    --axis-x: var(--x-14);
+    --axis-x: var(--x-02);
     --axis-y: var(--y-r1);
     --axis-color: var(--teal);
     --axis-h: calc(var(--z-gap) * 2 + 12px);
     --runner-x: 0px;
-    --runner-y: 0px;
     position: relative;
     width: var(--w);
     height: var(--d);
@@ -400,9 +385,8 @@ import Arrow from "@/components/site/Arrow.astro";
     transition: transform 0.85s var(--ease);
   }
 
-  /* 衝突時: カメラをわずかに傾けて個室1の衝突箇所を見せる */
   .sim[data-phase="conflict"] .stack {
-    --axis-x: var(--x-15);
+    --axis-x: var(--x-03);
     --axis-y: var(--y-r1);
     --axis-color: var(--ochre);
     --axis-h: calc(var(--z-gap) + 52px);
@@ -410,14 +394,12 @@ import Arrow from "@/components/site/Arrow.astro";
     transform: rotateX(50deg) rotateZ(-16deg) translateZ(4px);
   }
 
-  /* 変更確定時: 別の溝（個室2）に軸が通り、3層が1度の動きで揃う */
   .sim[data-phase="moved"] .stack {
-    --axis-x: var(--x-15);
+    --axis-x: var(--x-03);
     --axis-y: var(--y-r2);
     --axis-color: var(--teal-deep);
     --axis-h: calc(var(--z-gap) * 2 + 12px);
     --runner-x: var(--col-w);
-    --runner-y: calc(var(--y-r2) - var(--y-r1));
     transform: rotateX(56deg) rotateZ(-24deg) translateZ(0);
   }
 
@@ -455,16 +437,13 @@ import Arrow from "@/components/site/Arrow.astro";
   .plate--l1 {
     transform: translateZ(var(--z-gap));
   }
-
   .plate--l2 {
     transform: translateZ(0);
   }
-
   .plate--l3 {
     transform: translateZ(calc(var(--z-gap) * -1));
   }
 
-  /* 初回2秒ほど三層がわずかに離れて揃う（操作を止めない CSS 演出） */
   @keyframes settle-top {
     0% {
       transform: translateZ(calc(var(--z-gap) + 28px));
@@ -490,7 +469,6 @@ import Arrow from "@/components/site/Arrow.astro";
     }
   }
 
-  /* 光を受ける薄板の厚み端面 */
   .plate__rim {
     position: absolute;
     pointer-events: none;
@@ -519,7 +497,6 @@ import Arrow from "@/components/site/Arrow.astro";
     transform: rotateY(90deg);
   }
 
-  /* 印刷物の位置合わせ印（レジストレーションマーク） */
   .plate__reg {
     position: absolute;
     width: 8px;
@@ -591,7 +568,6 @@ import Arrow from "@/components/site/Arrow.astro";
     border: 1.5px solid var(--teal);
   }
 
-  /* 移動後は14時の元枠が空く */
   .sim[data-phase="moved"] .slot--orig {
     background: rgba(255, 255, 255, 0.28);
     border: 1px dashed rgba(25, 24, 22, 0.22);
@@ -683,7 +659,6 @@ import Arrow from "@/components/site/Arrow.astro";
     opacity: 1;
   }
 
-  /* 担当者層のスライドバー */
   .runner {
     position: absolute;
     left: calc(12px + var(--label-w) + var(--col-w) + 6px);
@@ -707,7 +682,6 @@ import Arrow from "@/components/site/Arrow.astro";
     border-color: var(--ochre);
   }
 
-  /* 操作可能な予約票（Layer 1） */
   .ticket {
     position: absolute;
     left: calc(12px + var(--label-w) + var(--col-w) + 6px);
@@ -760,7 +734,6 @@ import Arrow from "@/components/site/Arrow.astro";
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    margin-top: 0;
     color: var(--ink);
     font-weight: var(--fw-bold);
     background: rgba(246, 243, 236, 0.94);
@@ -777,7 +750,6 @@ import Arrow from "@/components/site/Arrow.astro";
     );
   }
 
-  /* 3層を貫く軸ピン */
   .axis {
     position: absolute;
     left: 0;
@@ -830,7 +802,6 @@ import Arrow from "@/components/site/Arrow.astro";
     bottom: -4px;
   }
 
-  /* 凡例 */
   .sim__legend {
     display: flex;
     flex-wrap: wrap;
@@ -868,7 +839,6 @@ import Arrow from "@/components/site/Arrow.astro";
     border: 1.5px solid var(--ochre);
   }
 
-  /* ステータスと操作ボタン */
   .sim__panel {
     margin-top: 16px;
     padding-top: 16px;
@@ -921,7 +891,6 @@ import Arrow from "@/components/site/Arrow.astro";
     margin-left: 6px;
   }
 
-  /* 3D 非対応ブラウザ用フラット表示フォールバック */
   @supports not (transform-style: preserve-3d) {
     .stack {
       transform: none;
