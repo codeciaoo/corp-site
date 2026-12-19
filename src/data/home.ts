@@ -26,17 +26,9 @@ export const BEFORE_AFTER: BeforeAfter[] = [
   },
   {
     before: "手作業のgrepと|Excelの影響調査",
-    after: "AIが根拠を残す|影響調査",
-    field: "システムの移行",
+    after: "根拠が残り再現できる|移行支援パイプライン",
+    field: "大規模Java移行",
     href: "/projects/java-migration-tools",
-    draft: true,
-  },
-  {
-    before: "レガシーな|JavaとStruts",
-    after: "現行の|JavaとJSTL",
-    field: "フレームワーク移行",
-    href: "/projects/java-migration-tools",
-    draft: true,
   },
   {
     before: "目視のみの|レビュー",
@@ -80,15 +72,10 @@ export const SERVICES: Service[] = [
   {
     verb: "移行",
     en: "Migrate",
-    title: "クラウド移行・刷新",
-    // 代表の確認後に戻す候補（Java の移行の案件を公開に戻すとき）:
-    //   body: "古いJavaやフレームワーク、サーバーを新しい基盤へ移します。影響の調査とテスト設計はAIが実行し、判断の根拠を記録します。その結果を担当者が確かめます。",
-    //   tags: ["Java / Jakarta EE", "Struts → JSTL", "EC2 → ECS", "IaC"],
-    //   related: { href: "/projects/java-migration-tools" },
-    // 書いている事実の出どころ: src/content/projects/ec2-to-ecs.md と aws-account-platform.md
-    body: "EC2などで稼働中のサービスを、無停止でコンテナ基盤へ移行します。複数環境やAWSアカウントの管理も、承認フローと監視の仕組みまでまとめて整えます。",
-    tags: ["EC2 → ECS", "AWS", "IaC"],
-    related: { href: "/projects/ec2-to-ecs" },
+    title: "Java移行・クラウド刷新",
+    body: "Java・Jakarta EE・Struts移行の調査やテスト設計から、EC2からECSへの無停止移行まで対応します。影響調査やタグ変換を仕組み化し、根拠の残る形で進めます。",
+    tags: ["Java / Jakarta EE", "Struts → JSTL", "EC2 → ECS", "AWS / IaC"],
+    related: { href: "/projects/java-migration-tools" },
   },
   {
     verb: "定着支援",

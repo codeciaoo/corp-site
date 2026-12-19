@@ -1,7 +1,7 @@
 ---
 // 04 / 実績。
 // 繊細な罫線と余白で組んだ図録レイアウト。
-// 主力 SaaS（開発中）の約190画面は、和紙に押したような19×10の輪の図で表現する。
+// 主力 SaaSの約190画面は、和紙に押したような19×10の輪の図で表現する。
 import Arrow from "@/components/site/Arrow.astro";
 import Figures from "@/components/site/Figures.astro";
 import Phrases from "@/components/site/Phrases.astro";
@@ -47,12 +47,12 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
         <figure class="plate" data-constel>
           <figcaption class="plate__head mono">
             <span>Fig. / 設計画面数 約190</span>
-            <span class="plate__read" data-constel-read>開発中</span>
+            <span class="plate__read" data-constel-read>19ドメイン</span>
           </figcaption>
           <div
             class="plate__grid"
             role="img"
-            aria-label="設計書上の約190画面を、1つの丸につき1画面として19列10行に並べた図。リリース前のため中抜きで表示しています。"
+            aria-label="設計書上の約190画面を、1つの丸につき1画面として19列10行に並べた図。"
           >
             {
               nodes.map(n => (
@@ -66,7 +66,7 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
           </div>
           <p class="plate__cap">
             <i class="plate__ic" aria-hidden="true"></i>
-            <span class="mono">リリースに向けて開発中（1点1画面）</span>
+            <span class="mono">設計書ベースの画面構成（1点1画面）</span>
           </p>
         </figure>
       </div>
@@ -148,7 +148,7 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
 
     grid?.addEventListener("pointerleave", () => {
       nodes.forEach(node => node.style.setProperty("--h", "0"));
-      if (read) read.textContent = "開発中";
+      if (read) read.textContent = "19ドメイン";
     });
   }
 </script>

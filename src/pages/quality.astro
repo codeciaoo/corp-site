@@ -12,10 +12,11 @@ export const prerender = true;
 
 const SECTIONS = [
   { no: "01", href: "#concerns", en: "Concerns", title: "よくある懸念への対策" },
-  { no: "02", href: "#evidence", en: "Evidence", title: "開発中の記録" },
-  { no: "03", href: "#human", en: "Human", title: "人が判断する領域" },
-  { no: "04", href: "#honesty", en: "Policy", title: "数値と実績の公開方針" },
-  { no: "05", href: "#handover", en: "Hand over", title: "引き継ぎ成果物" },
+  { no: "02", href: "#evidence", en: "Evidence", title: "検証・改善の記録" },
+  { no: "03", href: "#security", en: "Security", title: "セキュリティ対策の5層" },
+  { no: "04", href: "#human", en: "Human", title: "人が判断する領域" },
+  { no: "05", href: "#honesty", en: "Policy", title: "数値と実績の公開方針" },
+  { no: "06", href: "#handover", en: "Hand over", title: "体制と引き継ぎ成果物" },
 ];
 
 const CONCERNS = [
@@ -33,7 +34,7 @@ const CONCERNS = [
   },
   {
     q: "権限やデータ分離は検証していますか",
-    a: "管理者権限ではなく、本番と同じ権限で結合テストを実行します。他事業者のデータへアクセスできないことを、リリース前に確認しています。",
+    a: "管理者権限ではなく、本番と同じ権限で結合テストを実行します。他事業者のデータへアクセスできないことを、導入前に確認しています。",
   },
   {
     q: "納品後に社内で保守できなくなりませんか",
@@ -45,7 +46,7 @@ const EVIDENCE = [
   {
     value: "261 → 1",
     label: "管理者権限で接続する結合テストのクラス数",
-    note: "開発中の業務基幹SaaSで、本番と同じ権限によるデータ分離検証へ切り替えました。",
+    note: "多店舗向け業務基幹SaaSの案件で、本番と同じ権限によるデータ分離検証へ切り替えました。",
   },
   {
     value: "25分 → 2分",
@@ -55,12 +56,40 @@ const EVIDENCE = [
   {
     value: "16.6% → 9.3%",
     label: "人がAIの作業を訂正した割合",
-    note: "開発中の業務基幹SaaSにおける7月と9月の記録です。会話ログを人が読んで分類した値です。",
+    note: "多店舗向け業務基幹SaaSの案件における7月と9月の記録です。会話ログを人が読んで分類した値です。",
   },
   {
     value: "30分 → 5分",
     label: "デプロイ所要時間",
     note: "不動産ポータルサイトのEC2からECSへの移行実績です。コンテナ検査と人の承認フローを組み込みました。",
+  },
+];
+
+const SECURITY_LAYERS = [
+  {
+    layer: "アプリ",
+    scope: "認証・認可・AI機能",
+    body: "すべてのAPIでサーバー側がデータの持ち主を確認し、ID差し替え試験を自動化します。管理者の多要素認証や、AI機能への外部入力の分離も設計に含めます。",
+  },
+  {
+    layer: "インフラ",
+    scope: "AWS・ネットワーク",
+    body: "公開入口を1本に絞ってWAFを通し、DBや内部基盤は非公開にします。最小権限と期限付き権限を徹底し、開発・検証環境に本番の個人データを置きません。",
+  },
+  {
+    layer: "CI/CD",
+    scope: "ライブラリ・供給網",
+    body: "依存関係とGitHub Actionsをハッシュ値で固定し、長期キーを持たないOIDC連携を使います。秘密情報・脆弱性・静的解析の検査をPRごとに必須化します。",
+  },
+  {
+    layer: "監視・運用",
+    scope: "ログ・検知・初動",
+    body: "改ざんできない形で監査ログを残し、重大度別に通知先を分けます。脆弱性公表時の修正期限や、侵害疑い時の遮断・保全・報告の手順を事前に整えます。",
+  },
+  {
+    layer: "試験・検証",
+    scope: "診断・AIレビュー",
+    body: "ルール型の自動検査でマージ条件を判定し、節目に動的診断や再試験を行います。AIによるセキュリティレビューの指摘は、人が再現と差分を確認してから反映します。",
   },
 ];
 
@@ -78,8 +107,8 @@ const LIMITS = [
     body: "一般的な生産性向上率や、裏付けのない削減率は出しません。案件ごとの集計時期と前提条件をあわせて示します。",
   },
   {
-    title: "開発中と稼働済みを分ける",
-    body: "主力の業務基幹SaaSはまだリリース前です。本番運用後の障害状況などは、稼働後に確認できた範囲から記録します。",
+    title: "集計条件と前提を明記する",
+    body: "各数値の対象範囲・集計時期・分類方法をあわせて示します。運用後に確認できる指標は、実測が取れ次第順次公開します。",
   },
   {
     title: "守秘義務を徹底する",
@@ -91,14 +120,18 @@ const DELIVERABLES = [
   { en: "Design Doc", title: "設計書", body: "Markdownで管理した設計書を、仕様の基準として納品します。" },
   { en: "Runbook", title: "手順書と引き継ぎ資料", body: "日々の運用や障害対応を別の担当者が続けられる形で整理します。" },
   { en: "Video", title: "解説動画", body: "システム構成や意思決定の背景を動画で残し、新規メンバーにも共有できます。" },
-  { en: "Training", title: "研修と伴走", body: "実務に近い課題を使い、AIへの指示出しと検証の進め方をチームへ定着させます。" },
+  {
+    en: "Training",
+    title: "研修・セキュリティ講習",
+    body: "クラウドセキュリティ講習やAI駆動開発の実務研修を実施し、教材とあわせてチームへ定着させます。",
+  },
 ];
 ---
 
 <Base
   darkHero
   title="品質保証"
-  description="設計書基準、独立したAIレビュー、自動チェック、人による最終承認を組み合わせた品質保証の仕組みと、開発中の検証記録を紹介します。"
+  description="設計書基準、独立したAIレビュー、自動チェック、人による最終承認を組み合わせた品質保証の仕組みと、検証・改善の記録を紹介します。"
 >
   <PageHero
     theme="dark"
@@ -127,9 +160,9 @@ const DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 02 開発中の記録 -->
+  <!-- 02 検証・改善の記録 -->
   <section class="sec sec--ink grid" id="evidence" aria-labelledby="h-evidence">
-    <SectionHead no="02" en="Evidence" title="開発中の記録" id="h-evidence" />
+    <SectionHead no="02" en="Evidence" title="検証・改善の記録" id="h-evidence" />
     <div class="body">
       <p class="lead-copy phrase">
         良い結果だけを切り取らず、開発の中で実際に記録した変化を前提条件とあわせて公開しています。
@@ -157,9 +190,40 @@ const DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 03 人が判断する領域 -->
-  <section class="sec grid" id="human" aria-labelledby="h-human">
-    <SectionHead no="03" en="Human" title="人が判断する領域" id="h-human" />
+  <!-- 03 セキュリティ対策の5層 -->
+  <section class="sec grid" id="security" aria-labelledby="h-security">
+    <SectionHead
+      no="03"
+      en="Security"
+      title="セキュリティ対策の5層"
+      id="h-security"
+    />
+    <div class="body">
+      <p class="lead-copy phrase">
+        案件ごとに守る場所と検査方法を整理します。人が基準を決め、ルール型の自動検査とAIレビューで継続的に確認する方針です。
+      </p>
+      <dl class="sc-list">
+        {
+          SECURITY_LAYERS.map(item => (
+            <div class="sc-row">
+              <dt class="sc-head">
+                <span class="sc-layer">{item.layer}</span>
+                <span class="mono sc-scope">{item.scope}</span>
+              </dt>
+              <dd class="sc-body">{item.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="sc-note">
+        クラウドセキュリティの仕組みや対策を扱う社内講習の設計・実施にも対応しています。
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 人が判断する領域 -->
+  <section class="sec sec--tint grid" id="human" aria-labelledby="h-human">
+    <SectionHead no="04" en="Human" title="人が判断する領域" id="h-human" />
     <div class="body">
       <p class="lead-copy phrase">
         自動チェックと独立検証を通過したあと、次の5領域は担当者が自分の目で確認して判断します。
@@ -179,9 +243,9 @@ const DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 04 数値と実績の公開方針 -->
-  <section class="sec sec--tint grid" id="honesty" aria-labelledby="h-honesty">
-    <SectionHead no="04" en="Policy" title="数値と実績の公開方針" id="h-honesty" />
+  <!-- 05 数値と実績の公開方針 -->
+  <section class="sec grid" id="honesty" aria-labelledby="h-honesty">
+    <SectionHead no="05" en="Policy" title="数値と実績の公開方針" id="h-honesty" />
     <div class="body">
       <ul class="lm-grid">
         {
@@ -196,15 +260,18 @@ const DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 05 引き継ぎ成果物 -->
-  <section class="sec grid" id="handover" aria-labelledby="h-handover">
+  <!-- 06 体制と引き継ぎ成果物 -->
+  <section class="sec sec--tint grid" id="handover" aria-labelledby="h-handover">
     <SectionHead
-      no="05"
+      no="06"
       en="Hand over"
-      title="引き継ぎ成果物"
+      title="体制と引き継ぎ成果物"
       id="h-handover"
     />
     <div class="body">
+      <p class="lead-copy phrase">
+        案件ごとに代表取締役の田原 翼が責任者として窓口と進行を担います。納品後も社内で保守・運用できるよう、次の成果物と支援を用意します。
+      </p>
       <ul class="dl-grid">
         {
           DELIVERABLES.map(item => (
@@ -216,6 +283,16 @@ const DELIVERABLES = [
           ))
         }
       </ul>
+      <div class="dl-links">
+        <a class="link" href="/members">
+          メンバーの経歴を見る
+          <Arrow />
+        </a>
+        <a class="link" href="/partners">
+          協業のご案内を見る
+          <Arrow />
+        </a>
+      </div>
     </div>
   </section>
 
@@ -261,7 +338,7 @@ const DELIVERABLES = [
     line-height: var(--lh-body);
   }
 
-  /* 02 開発中の記録 */
+  /* 02 検証・改善の記録 */
   .ev-list {
     margin-top: clamp(32px, 4.4vw, 52px);
     border-top: 1px solid var(--ink-dark);
@@ -317,7 +394,51 @@ const DELIVERABLES = [
     color: var(--ink-dark);
   }
 
-  /* 03 人が決めること */
+  /* 03 セキュリティ対策の5層 */
+  .sc-list {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .sc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
+    column-gap: clamp(20px, 3vw, 44px);
+    row-gap: 10px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .sc-head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .sc-layer {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.35;
+  }
+
+  .sc-scope {
+    color: var(--teal);
+  }
+
+  .sc-body {
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  .sc-note {
+    margin-top: 20px;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
+  /* 04 人が決めること */
   .hm-list {
     margin-top: clamp(28px, 3.6vw, 44px);
     border-top: 1px solid var(--ink);
@@ -366,8 +487,9 @@ const DELIVERABLES = [
     color: var(--ink-2);
   }
 
-  /* 05 引き継ぎと継続性 */
+  /* 06 引き継ぎと継続性 */
   .dl-grid {
+    margin-top: clamp(28px, 3.6vw, 44px);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 1px solid var(--ink);
@@ -403,6 +525,26 @@ const DELIVERABLES = [
     line-height: var(--lh-body);
   }
 
+  .dl-links {
+    margin-top: clamp(24px, 3vw, 34px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .dl-links :global(.arw) {
+    width: 14px;
+    height: 10px;
+    flex: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .dl-links .link:hover :global(.arw) {
+      transform: translateX(4px);
+    }
+  }
+
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -410,6 +552,7 @@ const DELIVERABLES = [
 
     .cn-row,
     .ev-item,
+    .sc-row,
     .lm-grid {
       grid-template-columns: 1fr;
     }

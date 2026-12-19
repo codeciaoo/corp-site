@@ -44,13 +44,16 @@ import Glyph from "@/components/site/Glyph.astro";
           </span>
         </h1>
 
+        <p class="hero__pos phrase">
+          複雑な業務システムを、AIで速く、確かにつくる。
+        </p>
         <p class="hero__lead phrase">
-          複雑な業務システムを、AIで速く、確かにつくります。設計から自動検証、引き継ぎまでを一貫して担う開発会社です。
+          設計から自動検証、セキュリティ対策、引き継ぎまでを一貫して担う開発会社です。
         </p>
 
         <div class="hero__actions">
           <a class="btn btn--lg btn--solid" href="/contact">
-            相談する
+            開発・協業を相談する
             <Arrow />
           </a>
           <a class="link hero__sub" href="#approach">
@@ -145,9 +148,9 @@ import Glyph from "@/components/site/Glyph.astro";
 
   .hero__h1 {
     display: grid;
-    gap: clamp(10px, 1.5vh, 18px);
+    gap: clamp(8px, 1.3vh, 16px);
     font-weight: inherit;
-    min-height: 2.8em;
+    min-height: 2.6em;
   }
 
   .pair {
@@ -211,16 +214,28 @@ import Glyph from "@/components/site/Glyph.astro";
     --stroke: 0.85px;
   }
 
+  .hero__pos {
+    margin-top: clamp(14px, 2vh, 22px);
+    max-width: 26em;
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.45;
+    letter-spacing: var(--ls-heading);
+    color: var(--ink);
+  }
+
   .hero__lead {
-    margin-top: clamp(16px, 2.2vh, 26px);
-    max-width: 31em;
+    margin-top: 8px;
+    max-width: 34em;
     font-size: var(--fs-lead);
-    line-height: 1.88;
+    line-height: 1.78;
     color: var(--ink-2);
   }
 
   .hero__actions {
-    margin-top: clamp(18px, 2.4vh, 26px);
+    margin-top: clamp(16px, 2vh, 22px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;

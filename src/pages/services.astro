@@ -21,8 +21,44 @@ const projectTitles = new Map(
 const SECTIONS = [
   { no: "01", href: "#strengths", en: "Strengths", title: "5つの強み" },
   { no: "02", href: "#offerings", en: "Offerings", title: "対応領域" },
-  { no: "03", href: "#contracts", en: "Contracts", title: "契約形態と流れ" },
-  { no: "04", href: "#related", en: "Related", title: "関連ページ" },
+  { no: "03", href: "#migration", en: "Migration", title: "重点テーマ（移行・刷新）" },
+  { no: "04", href: "#contracts", en: "Contracts", title: "契約形態と流れ" },
+  { no: "05", href: "#related", en: "Related", title: "関連ページ" },
+];
+
+const MIGRATION_TRACKS = [
+  {
+    en: "Java / Jakarta EE / Struts",
+    title: "Javaバージョンアップ・移行支援",
+    summary:
+      "JDK 9〜25・Jakarta EE 10・Struts 1.x移行を対象に、調査から変換・テスト設計まで仕組み化して支援します。",
+    steps: [
+      "公式リリースノート（LTSパッチ版含む）・OpenJDK JEP・削除API一覧の走査と分析",
+      "ripgrepによる3層検出（確定・候補・網羅）で誤検出ノイズを抑えつつ全件調査",
+      "全体方針・UT・ITa・ITb・画面影響・用語定義のテスト設計Excel生成",
+      "設計書がない資産からの設計書・UI設計書・JUnit特性化テスト復元",
+      "Strutsタグの決定的な機械変換と、Open Liberty・画像・DOM突合による検証",
+      "閉域環境（Amazon Bedrock＋VPCエンドポイント）での導入と手順書整備",
+    ],
+    href: "/projects/java-migration-tools",
+    linkLabel: "Java移行の取り組みを見る",
+  },
+  {
+    en: "EC2 → ECS Fargate",
+    title: "EC2からECSへのリプレイス",
+    summary:
+      "OS更新や手動リリースの負担を抱えたEC2基盤を、無停止更新と自動検査を備えたECS Fargate環境へ刷新します。",
+    steps: [
+      "現行構成の棚卸しとDockerコンテナ化、全環境で同一イメージを使う構成への統一",
+      "CloudFormation・AWS CDKによるIaC化と、再現しやすい環境構築",
+      "CodePipeline・CodeBuild・CodeDeployと本番承認ゲートを備えたCI/CD構築",
+      "ALB・Route 53を使ったブルーグリーンデプロイで無停止更新と即時切り戻し",
+      "ECRとAqua Securityによるコンテナ脆弱性スキャンの自動化",
+      "CloudWatch・Datadog監視とオートスケーリングで属人運用を解消",
+    ],
+    href: "/projects/ec2-to-ecs",
+    linkLabel: "EC2→ECS移行の取り組みを見る",
+  },
 ];
 
 const PILLARS = [
@@ -44,7 +80,7 @@ const PILLARS = [
   {
     en: "Engineering",
     title: "技術力",
-    body: "JavaやTypeScriptでの設計をはじめ、AWS基盤・認証とデータ分離・RAGの組み込みまで本番運用を前提に構成します。",
+    body: "JavaやJakarta EE移行・TypeScript設計・AWS基盤・認証とデータ分離・RAGの組み込みまで本番運用を前提に構成します。",
   },
   {
     en: "Continuity",
@@ -57,7 +93,7 @@ const RELATED = [
   {
     en: "Quality",
     title: "品質保証の仕組み",
-    body: "よくある懸念への取り組みと、開発中に記録した検証データをまとめています。",
+    body: "よくある懸念への対策、セキュリティの5層、案件の検証記録をまとめています。",
     href: "/quality",
     external: false,
   },
@@ -87,13 +123,13 @@ const RELATED = [
 
 <Base
   title="開発サービス"
-  description="複雑な業務システムの新規開発、生成AIの業務組み込み、クラウド移行、AI駆動開発の導入支援に対応しています。"
+  description="複雑な業務システムの新規開発、生成AIの業務組み込み、Java・クラウド移行、AI駆動開発の導入支援に対応しています。"
 >
   <PageHero
     en="Services"
     label="開発サービス"
     title="複雑な業務を|AIで速く確かに"
-    lead="新規開発から生成AIの組み込み、クラウド移行、AI駆動開発の導入支援まで4つの領域に対応しています。"
+    lead="新規開発から生成AIの組み込み、Java・クラウド移行、AI駆動開発の導入支援まで4つの領域に対応しています。"
   >
     <PageIndex items={SECTIONS} />
   </PageHero>
@@ -162,9 +198,52 @@ const RELATED = [
     </div>
   </section>
 
-  <!-- 03 契約形態と流れ -->
-  <section class="sec grid" id="contracts" aria-labelledby="h-contracts">
-    <SectionHead no="03" en="Contracts" title="契約形態と流れ" id="h-contracts" />
+  <!-- 03 重点テーマ（移行・刷新） -->
+  <section class="sec grid" id="migration" aria-labelledby="h-migration">
+    <SectionHead
+      no="03"
+      en="Migration"
+      title="重点テーマ（移行・刷新）"
+      id="h-migration"
+    />
+    <div class="body">
+      <p class="lead-copy phrase">
+        ご相談の多いJavaバージョンアップとEC2からECSへのリプレイスは、調査から検証・引き継ぎまで具体的な手順として整備しています。
+      </p>
+      <div class="mg-grid">
+        {
+          MIGRATION_TRACKS.map((track, index) => (
+            <article class="mg-card">
+              <div class="mg-top">
+                <span class="mono mg-no">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="serif-it mg-en">{track.en}</span>
+              </div>
+              <h3 class="mg-ttl">{track.title}</h3>
+              <p class="mg-sum">{track.summary}</p>
+              <ul class="dots mg-steps">
+                {track.steps.map(step => (
+                  <li>{step}</li>
+                ))}
+              </ul>
+              <a class="of-rel mg-link" href={track.href}>
+                <span class="of-rel-lab mono">Case Study</span>
+                <span class="of-rel-txt">{track.linkLabel}</span>
+                <span class="of-rel-go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 契約形態と流れ -->
+  <section class="sec sec--tint grid" id="contracts" aria-labelledby="h-contracts">
+    <SectionHead no="04" en="Contracts" title="契約形態と流れ" id="h-contracts" />
     <div class="body">
       <p class="lead-copy phrase">
         案件のフェーズや要件の決まり具合に合わせて、2つの契約形態から選べます。どちらの契約でも、成果物と引き継ぎ資料まで含めて対応します。
@@ -208,9 +287,9 @@ const RELATED = [
     </div>
   </section>
 
-  <!-- 04 関連ページ -->
-  <section class="sec sec--tint grid" id="related" aria-labelledby="h-related">
-    <SectionHead no="04" en="Related" title="関連ページ" id="h-related" />
+  <!-- 05 関連ページ -->
+  <section class="sec grid" id="related" aria-labelledby="h-related">
+    <SectionHead no="05" en="Related" title="関連ページ" id="h-related" />
     <div class="body">
       <ul class="rl-list">
         {
@@ -422,7 +501,69 @@ const RELATED = [
     height: 9px;
   }
 
-  /* 03 契約の形と流れ */
+  /* 03 重点テーマ（移行・刷新） */
+  .mg-grid {
+    margin-top: clamp(32px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .mg-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px) clamp(20px, 2.8vw, 36px) clamp(28px, 3vw, 40px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mg-card + .mg-card {
+    padding-left: clamp(20px, 2.8vw, 36px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .mg-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .mg-no {
+    color: var(--ink-2);
+  }
+
+  .mg-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .mg-ttl {
+    margin-top: 14px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.38;
+  }
+
+  .mg-sum {
+    margin-top: 12px;
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  .mg-steps {
+    margin-top: 20px;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+  }
+
+  .mg-link {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  /* 04 契約形態と流れ */
   .ct-grid {
     margin-top: clamp(32px, 4vw, 48px);
     display: grid;
@@ -623,6 +764,7 @@ const RELATED = [
     }
 
     .of-grid,
+    .mg-grid,
     .ct-grid,
     .fl-list {
       grid-template-columns: 1fr;
@@ -630,6 +772,8 @@ const RELATED = [
 
     .of-card,
     .of-card:nth-child(even),
+    .mg-card,
+    .mg-card + .mg-card,
     .ct-card,
     .ct-card + .ct-card {
       padding: 26px 0;

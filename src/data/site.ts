@@ -10,7 +10,7 @@ export const SITE_URL = "https://code-ciao.com";
 export const CONTACT_EMAIL = "assistant@codeciao.com";
 
 export const SITE_DESCRIPTION =
-  "複雑な業務システムを、AIで速く、確かにつくる開発会社です。新規開発、生成AIの業務組み込み、クラウド移行、AI駆動開発の導入支援に対応しています。";
+  "複雑な業務システムを、AIで速く、確かにつくる開発会社です。新規開発、生成AIの業務組み込み、Java・クラウド移行、AI駆動開発の導入支援に対応しています。";
 
 export const NAV: NavItem[] = [
   { label: "サービス", href: "/services", en: "Services" },

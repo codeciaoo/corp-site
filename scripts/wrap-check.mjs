@@ -33,8 +33,8 @@ const ROUTES = [
   "/approach",
   "/projects",
   "/projects/core-saas",
+  "/projects/java-migration-tools",
   "/projects/safety-ai",
-  // java-migration-tools は draft（代表の確認待ち）なので、ページが無い
   "/projects/aws-account-platform",
   "/projects/ec2-to-ecs",
   "/about",
