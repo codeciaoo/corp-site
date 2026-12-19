@@ -25,6 +25,7 @@ const ROUTES = [
   "/services",
   "/approach",
   "/quality",
+  "/engineering",
   "/projects",
   ...projectSlugs,
   "/partners",

@@ -36,6 +36,9 @@ export const prerender = true;
         <a class="link" href="/quality">
           品質保証の仕組みと検証・改善の記録を見る
         </a>
+        <a class="link" href="/engineering">
+          技術ノートを読む
+        </a>
       </p>
     </div>
   </section>
@@ -60,7 +63,10 @@ export const prerender = true;
 
   .ap-demo__more {
     margin-top: 24px;
-    text-align: right;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 28px;
   }
 
   .ap-demo__more :global(.link) {

@@ -23,6 +23,7 @@ export const NAV: NavItem[] = [
 export const FOOTER_NAV: NavItem[] = [
   ...NAV,
   { label: "品質保証", href: "/quality", en: "Quality" },
+  { label: "技術ノート", href: "/engineering", en: "Engineering" },
   {
     label: "技術ブログ",
     href: "https://zenn.dev/p/codeciao",

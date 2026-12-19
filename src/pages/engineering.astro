@@ -1,0 +1,555 @@
+---
+// 技術ノート（ローカル案）。
+// 過去の記事はZennに残し、これからの記事は自社サイトで発信する前提の構成。
+import Arrow from "@/components/site/Arrow.astro";
+import Cta from "@/components/site/Cta.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import PageIndex from "@/components/site/PageIndex.astro";
+import SectionHead from "@/components/site/SectionHead.astro";
+import {
+  ARTICLE_PLANS,
+  CONSULT_CASES,
+  PUBLISHING_RULES,
+  SECTIONS,
+  STANCE_POINTS,
+  THEMES,
+} from "@/data/engineering";
+import Base from "@/layouts/Base.astro";
+
+export const prerender = true;
+---
+
+<Base
+  darkHero
+  title="技術ノート"
+  description="大規模業務システムにおけるAI駆動開発、DDDとアーキテクチャ、自動テスト、独立検証、少人数体制について、実践と考え方をまとめています。"
+>
+  <PageHero
+    theme="dark"
+    en="Engineering"
+    label="技術ノート"
+    title="設計と検証を|仕組みで解く"
+    lead="大規模業務システムをAIエージェントで開発・刷新するときに大切にしている論点をまとめています。これまでの記事はZennに残し、これからの記事は自社サイトで発信していきます。"
+  >
+    <div class="ph-actions">
+      <a class="btn btn--lg btn--solid" href="/contact">
+        技術的な課題を相談する
+        <Arrow />
+      </a>
+      <a class="link ph-sub" href="#themes">
+        <span class="dot" aria-hidden="true"></span>
+        6つのテーマを見る
+      </a>
+    </div>
+    <PageIndex items={SECTIONS} />
+  </PageHero>
+
+  <!-- 01 基本姿勢 -->
+  <section class="sec grid" id="stance" aria-labelledby="h-stance">
+    <SectionHead no="01" en="Stance" title="基本姿勢" id="h-stance" />
+    <div class="body">
+      <p class="hyp-ttl">
+        コード作成コストが下がるほど 設計と検証の価値が高まる
+      </p>
+      <p class="lead-copy phrase">
+        実装そのものの時間は短くなる一方、誤った要件理解や曖昧な境界も同じ速さで広がります。だからこそ設計の局所化と多層的な検証に力を注いでいます。
+      </p>
+      <ul class="hyp-grid">
+        {
+          STANCE_POINTS.map(point => (
+            <li class="hyp-card">
+              <span class="serif-it hyp-en">{point.en}</span>
+              <h3 class="hyp-lab">{point.label}</h3>
+              <p class="hyp-body">{point.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="sec-links">
+        <a class="link" href="/contact">
+          自社の設計・検証課題を相談する
+          <Arrow />
+        </a>
+        <a class="link" href="/approach">
+          開発手法を見る
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 6つの技術テーマ -->
+  <section class="sec sec--tint grid" id="themes" aria-labelledby="h-themes">
+    <SectionHead no="02" en="Themes" title="6つの技術テーマ" id="h-themes" />
+    <div class="body">
+      <p class="lead-copy phrase">
+        現場での実践と、設計・検証で重視している観点を6つのテーマに整理しました。各テーマから関連する実績や相談の観点へ進めます。
+      </p>
+      <ol class="th-list">
+        {
+          THEMES.map(theme => (
+            <li class="th-item" id={theme.id}>
+              <div class="th-head">
+                <span class="mono th-no" aria-hidden="true">
+                  {theme.no}
+                </span>
+                <span class="serif-it th-en">{theme.en}</span>
+              </div>
+              <h3 class="th-ttl">{theme.title}</h3>
+              <dl class="th-cols">
+                <div class="th-col">
+                  <dt class="mono th-k">実践していること</dt>
+                  <dd class="th-v">{theme.practice}</dd>
+                </div>
+                <div class="th-col">
+                  <dt class="mono th-k">重視している観点</dt>
+                  <dd class="th-v">{theme.perspective}</dd>
+                </div>
+                <div class="th-col">
+                  <dt class="mono th-k">ご相談いただける課題</dt>
+                  <dd class="th-v">{theme.inquiryTrigger}</dd>
+                </div>
+              </dl>
+              <a class="link th-link" href={theme.linkHref}>
+                {theme.linkLabel}
+                <Arrow />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 連載予定のテーマ -->
+  <section class="sec sec--ink grid" id="articles" aria-labelledby="h-articles">
+    <SectionHead
+      no="03"
+      en="Articles"
+      title="連載予定のテーマ"
+      id="h-articles"
+    />
+    <div class="body">
+      <p class="lead-copy phrase">
+        これまでの技術記事はZennにまとめています。これからは次のテーマを中心に、自社サイトで設計・検証の記録と学びを順次公開します。
+      </p>
+      <ul class="ar-list">
+        {
+          ARTICLE_PLANS.map(article => (
+            <li class="ar-row">
+              <span class="mono ar-no" aria-hidden="true">
+                {article.no}
+              </span>
+              <div class="ar-main">
+                <p class="mono ar-aud">{article.audience}</p>
+                <h3 class="ar-ttl">{article.title}</h3>
+                <p class="ar-sum">{article.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="ar-actions">
+        <a
+          class="btn btn--lg"
+          href="https://zenn.dev/p/codeciao"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          過去の記事を見る（Zenn）
+          <Arrow />
+        </a>
+        <a class="link ar-sub" href="/quality">
+          品質保証と検証記録を見る
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 技術相談のテーマ -->
+  <section class="sec grid" id="consult" aria-labelledby="h-consult">
+    <SectionHead
+      no="04"
+      en="Discuss"
+      title="技術相談のテーマ"
+      id="h-consult"
+    />
+    <div class="body">
+      <p class="lead-copy phrase">
+        要件が固まる前でも、設計・テスト・検証プロセス・開発体制の観点から現状整理をご相談いただけます。
+      </p>
+      <ul class="cs-grid">
+        {
+          CONSULT_CASES.map(item => (
+            <li class="cs-card">
+              <span class="serif-it cs-en">{item.en}</span>
+              <h3 class="cs-ttl">{item.title}</h3>
+              <p class="cs-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="sec-links">
+        <a class="link" href="/contact">
+          お問い合わせフォームへ進む
+          <Arrow />
+        </a>
+        <a class="link" href="/partners">
+          協業のご案内を見る
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 発信の方針 -->
+  <section class="sec sec--tint grid" id="policy" aria-labelledby="h-policy">
+    <SectionHead no="05" en="Policy" title="発信の方針" id="h-policy" />
+    <div class="body">
+      <ul class="pl-grid">
+        {
+          PUBLISHING_RULES.map(rule => (
+            <li class="pl-card">
+              <h3 class="pl-ttl">{rule.title}</h3>
+              <p class="pl-body">{rule.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cta lead="設計・テスト・AI検証・少人数体制について、具体的な課題をヒアリングから2日以内に整理します。" />
+</Base>
+
+<style>
+  .ph-actions {
+    margin-top: clamp(22px, 2.8vw, 32px);
+    margin-left: calc((100% - var(--g) * 11) / 12 * 7 + var(--g) * 7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+
+  .ph-sub {
+    color: var(--ink-dark);
+  }
+
+  .body {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .lead-copy {
+    max-width: 38em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
+  }
+
+  .sec--ink .lead-copy {
+    color: var(--ink-dark-2);
+  }
+
+  /* 01 基本姿勢 */
+  .hyp-ttl {
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-d3);
+    line-height: 1.38;
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .hyp-ttl + .lead-copy {
+    margin-top: 18px;
+  }
+
+  .hyp-grid {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.8vw, 36px);
+    row-gap: 24px;
+    border-top: 1px solid var(--ink);
+    padding-top: 26px;
+  }
+
+  .hyp-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .hyp-lab {
+    margin-top: 8px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+  }
+
+  .hyp-body {
+    margin-top: 10px;
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  /* 02 6つのテーマ */
+  .th-list {
+    margin-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .th-item {
+    padding: clamp(28px, 3.4vw, 42px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .th-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+  }
+
+  .th-no {
+    color: var(--ochre);
+  }
+
+  .th-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .th-ttl {
+    margin-top: 12px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+  }
+
+  .th-cols {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(18px, 2.6vw, 32px);
+    row-gap: 18px;
+  }
+
+  .th-k {
+    color: var(--ink-2);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .th-v {
+    margin-top: 10px;
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  .th-link {
+    margin-top: 18px;
+    color: var(--ink);
+  }
+
+  /* 03 連載予定のテーマ */
+  .ar-list {
+    margin-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--ink-dark);
+  }
+
+  .ar-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: var(--g);
+    align-items: baseline;
+    padding: clamp(22px, 2.8vw, 30px) 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .ar-no {
+    color: var(--signal);
+  }
+
+  .ar-aud {
+    color: var(--ink-dark-2);
+  }
+
+  .ar-ttl {
+    margin-top: 8px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.45;
+    color: var(--ink-dark);
+  }
+
+  .ar-sum {
+    margin-top: 8px;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-dark-2);
+  }
+
+  .ar-actions {
+    margin-top: clamp(30px, 4vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+
+  .ar-sub {
+    color: var(--ink-dark);
+  }
+
+  /* 04 相談テーマ */
+  .cs-grid {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .cs-card {
+    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.8vw, 32px) clamp(26px, 3vw, 36px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cs-card:nth-child(even) {
+    padding-left: clamp(20px, 2.8vw, 32px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .cs-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .cs-ttl {
+    margin-top: 10px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+  }
+
+  .cs-body {
+    margin-top: 10px;
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  /* 05 発信の方針 */
+  .pl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .pl-card {
+    padding: clamp(24px, 3vw, 34px) clamp(20px, 2.8vw, 32px) clamp(24px, 3vw, 34px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pl-card:nth-child(even) {
+    padding-left: clamp(20px, 2.8vw, 32px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .pl-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+  }
+
+  .pl-body {
+    margin-top: 10px;
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  /* 共通リンクと矢印 */
+  .sec-links {
+    margin-top: clamp(24px, 3vw, 34px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .sec-links :global(.arw),
+  .th-link :global(.arw) {
+    width: 14px;
+    height: 10px;
+    flex: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .sec-links .link:hover :global(.arw),
+    .th-link:hover :global(.arw) {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .ph-actions {
+      margin-left: calc((100% - var(--g) * 11) / 12 * 3 + var(--g) * 3);
+    }
+
+    .th-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .ph-actions {
+      margin-left: 0;
+    }
+
+    .body {
+      grid-column: 1 / -1;
+    }
+
+    .hyp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cs-grid,
+    .pl-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cs-card,
+    .cs-card:nth-child(even),
+    .pl-card,
+    .pl-card:nth-child(even) {
+      padding: 24px 0;
+      border-right: 0;
+    }
+
+    .ar-row {
+      grid-template-columns: 1fr;
+      row-gap: 6px;
+    }
+
+    .ph-actions .btn,
+    .ar-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

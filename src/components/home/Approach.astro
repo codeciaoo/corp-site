@@ -38,10 +38,16 @@ import SectionHead from "@/components/site/SectionHead.astro";
       <VerificationStudio />
     </div>
 
-    <a class="btn btn--lg ap__link" href="/approach">
-      開発手法を詳しく見る
-      <Arrow />
-    </a>
+    <div class="ap__actions">
+      <a class="btn btn--lg ap__link" href="/approach">
+        開発手法を詳しく見る
+        <Arrow />
+      </a>
+      <a class="link ap__sub" href="/engineering">
+        技術ノートを読む
+        <Arrow />
+      </a>
+    </div>
   </div>
 </section>
 
@@ -94,8 +100,29 @@ import SectionHead from "@/components/site/SectionHead.astro";
     margin-top: clamp(44px, 5.6vw, 72px);
   }
 
-  .ap__link {
+  .ap__actions {
     margin-top: clamp(36px, 4.4vw, 52px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .ap__sub {
+    color: var(--ink-dark);
+  }
+
+  .ap__sub :global(.arw) {
+    width: 14px;
+    height: 10px;
+    flex: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .ap__sub:hover :global(.arw) {
+      transform: translateX(4px);
+    }
   }
 
   @media (max-width: 899px) {
