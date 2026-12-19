@@ -11,6 +11,7 @@ export const SERVICE_OPTIONS: readonly Option[] = [
   { value: "ai", label: "生成AIの組み込み" },
   { value: "migrate", label: "移行・刷新" },
   { value: "handover", label: "AI駆動開発の導入" },
+  { value: "partner", label: "開発パートナー・協業の相談" },
   { value: "other", label: "その他" },
 ];
 

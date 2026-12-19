@@ -19,6 +19,8 @@ interface Props {
   rows?: number;
   /** URL の ?name=value で、あらかじめ選んでおく（type="select" のみ） */
   prefill?: boolean;
+  /** prefill に使うクエリ名（未指定時は name と同じ） */
+  prefillParam?: string;
   /** 未入力のときに出す文 */
   missing?: string;
   /** 形式が違うときに出す文 */
@@ -37,6 +39,7 @@ const {
   hint,
   rows = 6,
   prefill = false,
+  prefillParam,
   missing,
   invalid,
 } = Astro.props;
@@ -81,7 +84,7 @@ const common = {
           class="fd__in"
           {...common}
           autocomplete={autocomplete}
-          data-prefill={prefill ? "" : undefined}
+          data-prefill={prefill ? (prefillParam ?? "") : undefined}
         >
           <option value="">選んでください</option>
           {options.map(option => (

@@ -1,6 +1,5 @@
 ---
-// 品質保証のご案内（検証記録・セキュリティ・品質管理の正）。
-// 開発手法の仕組みを「発注側の安心」へ翻訳し、実測記録は前提条件と限界を含めて公開する。
+// 品質保証のご案内（検証記録・セキュリティ・AI利用条件・公開方針の正）。
 import Arrow from "@/components/site/Arrow.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -13,7 +12,7 @@ export const prerender = true;
 const SECTIONS = [
   { no: "01", href: "#concerns", en: "Concerns", title: "発注前の懸念と回答" },
   { no: "02", href: "#evidence", en: "Evidence", title: "検証・改善の記録" },
-  { no: "03", href: "#security", en: "Security", title: "セキュリティ対策の5層" },
+  { no: "03", href: "#security", en: "Security", title: "セキュリティとAI利用条件" },
   { no: "04", href: "#policy", en: "Policy", title: "数値と実績の公開方針" },
 ];
 
@@ -25,23 +24,25 @@ const CONCERNS = [
   },
   {
     q: "将来の機能追加や改修で障害が増えませんか",
-    tech: "DDD・約28,000件の自動テスト",
-    a: "業務ルールをドメインモデルに集め、モジュール間の依存を自動テストで検査します。単体・結合・E2Eの回帰検証で、既存機能への波及を早期に検出します。",
+    tech: "DDD・自動テスト（多店舗向け業務基幹SaaS案件）",
+    a: "業務ルールをドメインモデルに集め、モジュール間の依存を自動テストで検査します。多店舗向け業務基幹SaaS（開発中・リリース前）では約28,000件の自動テストを運用し、既存機能への波及を早期に検出します。",
+    href: "/projects/core-saas",
+    linkLabel: "業務基幹SaaSの実績を見る",
   },
   {
     q: "AI開発を安心して任せられますか",
-    tech: "独立検証・品質ゲート",
-    a: "実装したAIの報告だけで完了にしません。会話履歴を共有しない別セッションのレビュー、差分に基づく自動チェック、担当者による最終承認を組み合わせます。",
+    tech: "別セッション検証・品質ゲート",
+    a: "実装したAIの報告だけで完了にしません。同じ会話履歴を引き継がない別セッションでのレビュー、差分に基づく自動チェック、担当者による最終確認を組み合わせます。第三者監査や別モデルではなく、書き手と確認役を分ける運用です。",
   },
   {
     q: "権限やデータ分離は本番相当で確認していますか",
     tech: "本番同等権限の結合テスト",
-    a: "管理者権限ではなく本番と同じ権限で結合テストを実行します。他事業者のデータへアクセスできないことを、導入前に機械的に検証します。",
+    a: "管理者権限で接続する結合テストクラスを261から1へ減らし、本番同等の権限による結合テストへ切り替えました。他事業者のデータへアクセスできないことを、導入前に機械的に検証します。",
   },
   {
     q: "将来別の会社や社内チームへ引き継げますか",
     tech: "設計書更新・手順書・解説動画",
-    a: "Markdownの設計書・テスト結果・手順書・解説動画をリポジトリで管理します。特定個人に知識を閉じ込めない形で納品するため、後任の保守が可能です。",
+    a: "Markdownの設計書・テスト結果・手順書・解説動画をリポジトリで管理します。特定個人に知識を閉じ込めない形で納品するため、後任の保守時にも同じ記録を参照できます。",
   },
 ];
 
@@ -49,22 +50,22 @@ const EVIDENCE = [
   {
     value: "261 → 1",
     label: "管理者権限で接続する結合テストのクラス数",
-    note: "多店舗向け業務基幹SaaSの案件で、本番と同じ権限によるデータ分離検証へ切り替えました。件数そのものではなく検証条件の是正を示す記録です。",
+    note: "多店舗向け業務基幹SaaS（開発中・リリース前）の記録です。本番同等の権限によるデータ分離検証へ切り替えました。件数そのものではなく検証条件の是正を示す記録です。",
   },
   {
     value: "25分 → 2分",
     label: "データ移行の結合テスト所要時間",
-    note: "移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。検証の待ち時間を抑え回帰テストを回しやすくしました。",
+    note: "多店舗向け業務基幹SaaS（開発中・リリース前）で、移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。待ち時間を抑え回帰テストを回しやすくした記録です。",
   },
   {
     value: "16.6% → 9.3%",
-    label: "人がAIの作業を訂正した割合",
-    note: "多店舗向け業務基幹SaaSの案件における7月と9月の記録です。会話ログを人が読んで分類した値であり、時期ごとの作業内容の違いも影響します。",
+    label: "人がAIの作業を訂正した割合（観測値）",
+    note: "多店舗向け業務基幹SaaS（開発中・リリース前）における7月と9月の観測値です。会話ログを人が読んで分類した値であり、時期ごとの作業内容の違いも影響します。障害率や品質改善率には転用できません。",
   },
   {
     value: "30分 → 5分",
-    label: "デプロイ所要時間",
-    note: "不動産ポータルサイトのEC2からECSへの移行実績です。コンテナの自動検査と人の承認フローを組み込み、運用作業を月に約40時間削減しました。",
+    label: "デプロイ所要時間（EC2からECSへの移行）",
+    note: "不動産ポータルサイトの移行実績（完了）です。コンテナの自動検査と人の承認フローを組み込みました。OS更新などの運用作業はデプロイ時間とは別に月に約40時間削減しています。",
   },
 ];
 
@@ -96,6 +97,34 @@ const SECURITY_LAYERS = [
   },
 ];
 
+const AI_CONDITIONS = [
+  {
+    item: "製品内の生成AIと開発支援AI",
+    detail:
+      "システムに組み込む生成AI機能（RAGなど）と、設計・実装・レビューで使う開発支援AIは分けて管理します。",
+  },
+  {
+    item: "対象データ",
+    detail:
+      "本番の個人データは開発・検証環境に置きません。ソースコード・設計書・業務ログを外部AIへ入力できるかは、案件着手前に確認します。",
+  },
+  {
+    item: "利用サービス・保存と学習条件",
+    detail:
+      "利用するAIサービスや、入力データの保存・学習利用の条件は、ご指定の要件に合わせて案件ごとに合意します。",
+  },
+  {
+    item: "顧客指定環境・AI利用制限",
+    detail:
+      "ご相談時に、生成AIの利用制限や指定の開発環境があればお知らせください。Java移行支援ツールでは閉域環境（Amazon Bedrock＋VPCエンドポイント）での構築手順を整備しています。",
+  },
+  {
+    item: "承認と事前確認",
+    detail:
+      "扱うデータの範囲や外部送信の可否は、案件着手前に双方の担当者間で確認して決定します。",
+  },
+];
+
 const LIMITS = [
   {
     title: "実測していない数値は掲載しない",
@@ -115,7 +144,7 @@ const LIMITS = [
 <Base
   darkHero
   title="品質保証"
-  description="発注前の懸念への回答、検証・改善の記録、セキュリティ対策の5層、数値と実績の公開方針をまとめています。"
+  description="発注前の懸念への回答、検証・改善の記録、セキュリティ対策の5層、生成AI利用とデータ管理の条件、公開方針をまとめています。"
 >
   <PageHero
     theme="dark"
@@ -124,6 +153,11 @@ const LIMITS = [
     title="確かめてから|届ける"
     lead="AIが書いたコードをAIが正しいと言っただけで納品しません。発注前の懸念と、現場で記録した検証データを公開しています。"
   >
+    <div class="ph-quick">
+      <a class="link" href="#evidence">検証・改善の記録を見る</a>
+      <a class="link" href="#ai-data">AI利用とデータ管理の条件へ</a>
+      <a class="link" href="/partners">協業のご案内を見る</a>
+    </div>
     <PageIndex items={SECTIONS} />
   </PageHero>
 
@@ -144,7 +178,15 @@ const LIMITS = [
                 <span class="cn-q">{item.q}</span>
                 <span class="mono cn-tech">{item.tech}</span>
               </dt>
-              <dd class="cn-a">{item.a}</dd>
+              <dd class="cn-a">
+                <p>{item.a}</p>
+                {item.href && item.linkLabel && (
+                  <a class="cn-lnk" href={item.href}>
+                    {item.linkLabel}
+                    <Arrow />
+                  </a>
+                )}
+              </dd>
             </div>
           ))
         }
@@ -191,12 +233,12 @@ const LIMITS = [
     </div>
   </section>
 
-  <!-- 03 セキュリティ対策の5層 -->
+  <!-- 03 セキュリティとAI利用条件 -->
   <section class="sec grid" id="security" aria-labelledby="h-security">
     <SectionHead
       no="03"
       en="Security"
-      title="セキュリティ対策の5層"
+      title="セキュリティとAI利用条件"
       id="h-security"
     />
     <div class="body">
@@ -219,6 +261,21 @@ const LIMITS = [
       <p class="sc-note">
         クラウドセキュリティの仕組みや対策を扱う社内講習の設計・実施にも対応しています。
       </p>
+
+      <div class="ai-box" id="ai-data">
+        <p class="mono ai-box__lab">AI Policy / 生成AI利用とデータ管理の条件</p>
+        <h3 class="ai-box__ttl">ご相談時に、生成AIの利用制限や指定の開発環境があればお知らせください</h3>
+        <dl class="ai-tbl">
+          {
+            AI_CONDITIONS.map(row => (
+              <div class="ai-row">
+                <dt class="ai-k">{row.item}</dt>
+                <dd class="ai-v">{row.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -262,10 +319,23 @@ const LIMITS = [
     </div>
   </section>
 
-  <Cta lead="品質基準やテストの進め方について、具体的な案件に合わせてご説明できます。" />
+  <Cta lead="品質基準やAI利用制限、テストの進め方について、具体的な案件に合わせてご説明できます。" />
 </Base>
 
 <style>
+  .ph-quick {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .ph-quick :global(.link) {
+    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
   .body {
     grid-column: 4 / -1;
     min-width: 0;
@@ -316,6 +386,24 @@ const LIMITS = [
   .cn-a {
     color: var(--ink-2);
     line-height: var(--lh-body);
+  }
+
+  .cn-lnk {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  .cn-lnk :global(.arw) {
+    width: 13px;
+    height: 9px;
   }
 
   /* 02 検証・改善の記録 */
@@ -418,6 +506,54 @@ const LIMITS = [
     color: var(--ink-2);
   }
 
+  /* 生成AI利用条件表 */
+  .ai-box {
+    margin-top: clamp(44px, 5vw, 68px);
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 2px solid var(--ink);
+    scroll-margin-top: calc(var(--hd) + 28px);
+  }
+
+  .ai-box__lab {
+    color: var(--teal-deep);
+  }
+
+  .ai-box__ttl {
+    margin-top: 8px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .ai-tbl {
+    margin-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ai-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: var(--g);
+    row-gap: 6px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ai-k {
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-small);
+    color: var(--ink);
+  }
+
+  .ai-v {
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
   /* 04 公開方針 */
   .lm-grid {
     display: grid;
@@ -470,6 +606,7 @@ const LIMITS = [
     .cn-row,
     .ev-item,
     .sc-row,
+    .ai-row,
     .lm-grid {
       grid-template-columns: 1fr;
     }

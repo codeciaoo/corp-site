@@ -1,6 +1,6 @@
 ---
 // 協業・パートナーのご案内（ITコンサルティング会社・SIer向け）。
-// 「どのように一緒に仕事ができるのか（役割分担・協業形態・FAQ）」に絞る。
+// 営業メールからURLを1本転送された開発PMが、30秒で「任せられる範囲・窓口・成果物・実績の段階・次の行動」を把握できる構成にする。
 import Arrow from "@/components/site/Arrow.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -8,34 +8,64 @@ import PageIndex from "@/components/site/PageIndex.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import StatusPill from "@/components/site/StatusPill.astro";
+import { TEAM } from "@/data/site";
 import Base from "@/layouts/Base.astro";
 import { getPublishedProjects } from "@/lib/projects";
 
 export const prerender = true;
 
-const projects = await getPublishedProjects();
+const allProjects = await getPublishedProjects();
+// 開発中SaaSと完了したECS移行を先頭に並べて直接比較できるようにする
+const priorityOrder = [
+  "core-saas",
+  "ec2-to-ecs",
+  "java-migration-tools",
+  "safety-ai",
+  "aws-account-platform",
+];
+const projects = [...allProjects].sort((a, b) => {
+  const ia = priorityOrder.indexOf(a.id);
+  const ib = priorityOrder.indexOf(b.id);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
 
 const SECTIONS = [
-  { no: "01", href: "#roles", en: "Roles", title: "協業スタイルと役割分担" },
-  { no: "02", href: "#scope", en: "Scope", title: "対応領域と契約形態" },
+  { no: "01", href: "#roles", en: "Roles", title: "担当範囲と役割分担" },
+  { no: "02", href: "#scope", en: "Scope", title: "対応領域と体制" },
   { no: "03", href: "#cases", en: "Work", title: "主な開発実績" },
   { no: "04", href: "#faq", en: "FAQ", title: "よくあるご質問" },
+];
+
+const EXAMPLES = [
+  {
+    case: "予約機能の追加",
+    input: "業務フロー・既存API仕様",
+    output: "例外条件一覧、API設計、実装、テスト結果",
+    decide: "予約重複時の扱い・受入条件",
+  },
+  {
+    case: "Java移行の事前調査",
+    input: "対象バージョン・依存一覧",
+    output: "非互換箇所、変換例、回帰試験計画",
+    decide: "自動変換の範囲・手動対応の優先順位",
+  },
 ];
 
 const ROLE_PAIRS = [
   {
     phase: "課題の整理",
-    codeciao: "顧客ヒアリングの同席・進行、現行調査、論点整理、実現方式の提案",
+    codeciao: "顧客定例への同席・進行、現行調査、論点整理、実現方式の提案",
     partner: "営業方針や重視する顧客課題の共有",
   },
   {
     phase: "企画・構想 / 要件定義",
     codeciao: "要件の言語化、業務フロー・設計書・テスト計画の作成、選択肢の提示",
-    partner: "事業判断・投資優先度の最終承認",
+    partner: "顧客側の決裁者・確認経路の共有",
   },
   {
     phase: "開発・検証",
-    codeciao: "設計、AI実装、独立検証、自動チェック、顧客定例の進行管理",
+    codeciao:
+      "設計、AIエージェントによる実装、別セッションでの独立検証、自動チェック、顧客定例の進行管理",
     partner: "業務仕様に関する最終確認（必要時）",
   },
   {
@@ -56,30 +86,31 @@ const SCOPE_ROWS = [
   {
     label: "契約形態",
     value:
-      "一括開発（請負契約）とチーム伴走（準委任契約・3か月から）。ヒアリングから2日以内に提案と見積を出し、最短1週間で着手できます。",
+      "一括開発（請負契約）とチーム伴走（準委任契約・3か月から）。ヒアリング後に、対象範囲と見積もりの提出時期をご案内します。",
     href: "/services#contracts",
     linkLabel: "契約と開始",
   },
   {
-    label: "品質・セキュリティ",
+    label: "品質・AI利用条件",
     value:
-      "開発・検証環境に本番の個人データを持ち込まず、独立検証と自動検査を標準化しています。社名非公開での協業にも対応します。",
-    href: "/quality",
-    linkLabel: "品質保証",
+      "開発・検証環境に本番の個人データを持ち込まず、別セッション検証と自動チェックを組み合わせています。ご相談時に、生成AIの利用制限や指定の開発環境があればお知らせください。",
+    href: "/quality#ai-data",
+    linkLabel: "品質保証とAI利用条件",
   },
   {
-    label: "体制・継続性",
-    value:
-      "代表取締役の田原 翼が技術責任者として窓口と進行を担います。設計書・手順書・解説動画をリポジトリで管理し引き継げる形を保ちます。",
+    label: "開発体制・継続性",
+    value: `${TEAM.partnerSummary}設計書・手順書・解説動画をリポジトリで管理し、引き継げる形を保ちます。`,
     href: "/about#continuity",
     linkLabel: "体制と継続性",
+    extraHref: "/members",
+    extraLabel: "中核メンバー",
   },
 ];
 
 const FAQS = [
   {
     q: "顧客との打ち合わせや要件定義から任せられますか",
-    a: "はい、対応できます。コンサルティング会社出身のメンバーが、貴社チームの一員として顧客定例の進行や論点整理、要件定義から自律的に動けます。",
+    a: "はい、対応できます。顧客定例への同席・進行や論点整理、要件定義について、貴社と合意した役割に沿って担当します。",
   },
   {
     q: "要件が固まる前でも相談できますか",
@@ -87,15 +118,15 @@ const FAQS = [
   },
   {
     q: "社名非公開のまま協業できますか",
-    a: "はい、可能です。公開実績でも顧客社名や業種の詳細は伏せ、置き換えた業務内容と開発の進め方だけを紹介しています。",
+    a: "公開実績の匿名化には対応しています。実績ページでは顧客社名や業種の詳細を伏せ、置き換えた業務内容と開発の進め方だけを紹介しています。案件中に顧客へ社名を出すかなどの名乗り方は、契約前にお打ち合わせで取り決めます。",
   },
   {
     q: "小さな機能単位から試せますか",
-    a: "はい、対応できます。まずは範囲を絞った開発や改善から始め、品質と進め方をご確認いただいたうえで広げることも可能です。",
+    a: "はい、範囲を絞った開発や事前調査からご相談いただけます。契約形態（請負契約・準委任契約）や最低期間は、対象範囲と進め方を伺ったうえでご案内します。",
   },
   {
     q: "AIが書いたコードの品質はどう確かめますか",
-    a: "実装と検証を分離し、差分に基づく自動チェックと独立レビューを組み合わせています。実測記録と前提条件は品質保証ページで公開しています。",
+    a: "実装と検証を分け、同じ会話履歴を引き継がない別セッションでの確認、差分に基づく自動チェック、担当者による最終確認を組み合わせています。実測記録と前提条件は品質保証ページで公開しています。",
   },
 ];
 ---
@@ -103,49 +134,113 @@ const FAQS = [
 <Base
   darkHero
   title="協業のご案内"
-  description="ITコンサルティング会社やSIer向けに、課題整理・要件定義から開発・検証・導入まで自律的に担う協業形態と役割分担を紹介します。"
+  description="ITコンサルティング会社やSIer向けに、業務システムの一部の設計からテストまで、担当範囲・成果物・開発体制・協業FAQをまとめています。"
 >
   <PageHero
     theme="dark"
     en="Partners"
     label="協業のご案内"
-    title="上流の整理から|動くシステムまで"
-    lead="課題整理や要件定義から開発・検証・導入推進まで一貫して担えるパートナーです。貴社チームの一員として自律的に動けます。"
+    title="業務システムの一部を|設計からテストまで"
+    lead="予約・会計などの業務領域や、既存Javaシステムの移行調査からご相談いただけます。貴社のPMと担当範囲を整理し、代表の田原が技術面の窓口を務めます。"
   >
     <div class="ph-actions">
-      <a class="btn btn--lg btn--solid" href="/contact">
+      <a class="btn btn--lg ph-outline" href="#roles">
+        担当範囲と成果物を見る
+        <Arrow />
+      </a>
+      <a class="btn btn--lg btn--solid" href="/contact?topic=partner">
         協業について相談する
         <Arrow />
       </a>
-      <a class="link ph-sub" href="/quality">
-        <span class="dot" aria-hidden="true"></span>
-        品質保証と検証記録
-      </a>
     </div>
+
+    <div class="ph-brief">
+      <p class="mono ph-brief__lab">Team / 開発体制と窓口</p>
+      <p class="ph-brief__txt">{TEAM.partnerSummary}</p>
+      <div class="ph-brief__links">
+        <a class="link ph-brief__link" href="/members">中核メンバー</a>
+        <a class="link ph-brief__link" href="/about">会社概要</a>
+        <a class="link ph-brief__link" href="/quality#ai-data">品質保証・AI利用条件</a>
+      </div>
+    </div>
+
     <PageIndex items={SECTIONS} />
   </PageHero>
 
-  <!-- 01 協業スタイルと役割分担 -->
+  <!-- 01 担当範囲と役割分担 -->
   <section class="sec grid" id="roles" aria-labelledby="h-roles">
     <SectionHead
       no="01"
       en="Roles"
-      title="協業スタイルと役割分担"
+      title="担当範囲と役割分担"
       id="h-roles"
     />
-    <div class="body">
-      <p class="lead-copy phrase">
-        要件定義を済ませてから渡していただく必要はありません。貴社の顔として上流の整理から開発・検証まで推進できます。
+    <div class="body" data-partner-roles>
+      <div class="phase-flt" role="group" aria-label="工程で絞り込む">
+        <span class="mono phase-flt__lab">工程で強調表示</span>
+        <div class="phase-flt__btns">
+          <button type="button" class="phase-flt__btn" aria-pressed="true" data-phase-btn="all">すべて</button>
+          {
+            ROLE_PAIRS.map((pair, idx) => (
+              <button
+                type="button"
+                class="phase-flt__btn"
+                aria-pressed="false"
+                data-phase-btn={String(idx)}
+              >
+                {pair.phase}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="ex-block">
+        <p class="mono ex-head">Examples / 依頼例（案件に応じて個別に範囲を整理します）</p>
+        <div class="ex-tbl" role="table" aria-label="協業時の依頼例">
+          <div class="ex-row ex-row--head mono" role="row">
+            <span role="columnheader">相談例</span>
+            <span role="columnheader">最初に共有いただくもの</span>
+            <span role="columnheader">お渡しするものの例</span>
+            <span role="columnheader">貴社と決めること</span>
+          </div>
+          {
+            EXAMPLES.map(item => (
+              <div class="ex-row" role="row">
+                <span class="ex-case" role="rowheader">{item.case}</span>
+                <span class="ex-cell" role="cell">
+                  <b class="ex-m mono" aria-hidden="true">最初に共有いただくもの</b>
+                  <span>{item.input}</span>
+                </span>
+                <span class="ex-cell" role="cell">
+                  <b class="ex-m mono" aria-hidden="true">お渡しするものの例</b>
+                  <span>{item.output}</span>
+                </span>
+                <span class="ex-cell" role="cell">
+                  <b class="ex-m mono" aria-hidden="true">貴社と決めること</b>
+                  <span>{item.decide}</span>
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="ex-note">
+          上記は依頼例です。品質管理・検証記録・生成AI利用の考え方は<a class="inline-lnk" href="/quality">品質保証ページ</a>で確認できます。
+        </p>
+      </div>
+
+      <p class="lead-copy phrase roles-intro">
+        要件定義を済ませてから渡していただく必要はありません。顧客定例への同席・進行は、貴社と合意した役割に沿って担当します。
       </p>
       <div class="roles-tbl" role="table" aria-label="協業時の役割分担">
         <div class="roles-row roles-head mono" role="row">
           <span role="columnheader">工程</span>
-          <span role="columnheader">CodeCiaoが自律的に担えること</span>
+          <span role="columnheader">CodeCiaoが担えること</span>
           <span role="columnheader">貴社にお願いすること（目安）</span>
         </div>
         {
-          ROLE_PAIRS.map(pair => (
-            <div class="roles-row" role="row">
+          ROLE_PAIRS.map((pair, idx) => (
+            <div class="roles-row" role="row" data-phase-row={String(idx)}>
               <span class="roles-phase" role="rowheader">{pair.phase}</span>
               <span class="roles-cc" role="cell">
                 <i class="dot is-on" aria-hidden="true" />
@@ -157,17 +252,17 @@ const FAQS = [
         }
       </div>
       <p class="roles-note">
-        貴社のPMO・コンサルタントと役割を分ける形でも、顧客窓口を含めて上流から一貫してリードする形でも柔軟に対応します。
+        貴社のPMO・コンサルタントと役割を分ける形でも、上流の論点整理から実装・検証まで一貫して担う形でも、合意した範囲に合わせて対応します。
       </p>
     </div>
   </section>
 
-  <!-- 02 対応領域と契約形態 -->
+  <!-- 02 対応領域と体制 -->
   <section class="sec sec--tint grid" id="scope" aria-labelledby="h-scope">
     <SectionHead
       no="02"
       en="Scope"
-      title="対応領域と契約形態"
+      title="対応領域と体制"
       id="h-scope"
     />
     <div class="body">
@@ -182,6 +277,12 @@ const FAQS = [
                   {row.linkLabel}
                   <Arrow />
                 </a>
+                {row.extraHref && row.extraLabel && (
+                  <a class="link" href={row.extraHref}>
+                    {row.extraLabel}
+                    <Arrow />
+                  </a>
+                )}
               </dd>
             </div>
           ))
@@ -194,6 +295,9 @@ const FAQS = [
   <section class="sec grid" id="cases" aria-labelledby="h-cases">
     <SectionHead no="03" en="Work" title="主な開発実績" id="h-cases" />
     <div class="body">
+      <p class="cases-lead">
+        開発中の業務基幹SaaSと、完了済みのECS移行事例を先頭に並べています。
+      </p>
       <ul class="case-list">
         {
           projects.map((project, index) => (
@@ -243,21 +347,90 @@ const FAQS = [
     </div>
   </section>
 
-  <Cta lead="開発パートナーをお探しの方や、案件の一部から試してみたい方は、お気軽にご相談ください。" />
+  <Cta
+    href="/contact?topic=partner"
+    actionLabel="協業について相談する"
+    lead="開発パートナーをお探しの方や、案件の一部から相談してみたい方はご連絡ください。顧客名や予算が未定でもご相談いただけます。"
+  />
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-partner-roles]").forEach(root => {
+    const btns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-phase-btn]"),
+    );
+    const rows = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-phase-row]"),
+    );
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.phaseBtn ?? "all";
+        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        rows.forEach(row => {
+          const match = key === "all" || row.dataset.phaseRow === key;
+          row.classList.toggle("is-dim", !match);
+          row.classList.toggle("is-selected", key !== "all" && match);
+        });
+      });
+    });
+  });
+</script>
 
 <style>
   .ph-actions {
-    margin-top: clamp(22px, 2.8vw, 32px);
-    margin-left: calc((100% - var(--g) * 11) / 12 * 7 + var(--g) * 7);
+    margin-top: clamp(22px, 2.6vw, 30px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 28px;
+    gap: 12px 16px;
   }
 
-  .ph-sub {
+  .ph-outline {
     color: var(--ink-dark);
+    box-shadow: inset 0 0 0 1px var(--signal-dim);
+  }
+
+  .ph-outline::before {
+    background: var(--signal);
+  }
+
+  .ph-outline:hover,
+  .ph-outline:focus-visible,
+  .ph-outline:active {
+    color: var(--void);
+  }
+
+  .ph-brief {
+    margin-top: clamp(22px, 2.6vw, 32px);
+    padding: 18px 20px;
+    max-width: 52em;
+    background: var(--void-2);
+    border: 1px solid var(--rule-dark);
+    border-radius: var(--r-sm);
+  }
+
+  .ph-brief__lab {
+    color: var(--signal);
+  }
+
+  .ph-brief__txt {
+    margin-top: 6px;
+    font-size: var(--fs-small);
+    line-height: 1.75;
+    color: var(--ink-dark);
+  }
+
+  .ph-brief__links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+
+  .ph-brief__link {
+    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
   }
 
   .body {
@@ -265,16 +438,136 @@ const FAQS = [
     min-width: 0;
   }
 
+  .phase-flt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .phase-flt__lab {
+    color: var(--ink-2);
+  }
+
+  .phase-flt__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phase-flt__btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--paper-3);
+    color: var(--ink-2);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+    cursor: pointer;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+
+  .phase-flt__btn[aria-pressed="true"] {
+    background: var(--void);
+    border-color: var(--void);
+    color: var(--ink-dark);
+  }
+
+  .roles-row.is-dim {
+    opacity: 0.42;
+  }
+
+  .roles-row.is-selected {
+    background: var(--paper-2);
+    padding-inline: 12px;
+    margin-inline: -12px;
+  }
+
+  /* 依頼例テーブル */
+  .ex-block {
+    margin-bottom: clamp(40px, 5vw, 64px);
+    scroll-margin-top: calc(var(--hd) + 28px);
+  }
+
+  .ex-head {
+    color: var(--teal-deep);
+    margin-bottom: 12px;
+  }
+
+  .ex-tbl {
+    border-top: 1px solid var(--ink);
+  }
+
+  .ex-row {
+    display: grid;
+    grid-template-columns: 204px minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--g);
+    row-gap: 8px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--fs-small);
+    line-height: 1.65;
+  }
+
+  .ex-row--head {
+    padding: 12px 0;
+    color: var(--ink-2);
+  }
+
+  .ex-case {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h4);
+    color: var(--ink);
+  }
+
+  .ex-cell {
+    color: var(--ink-2);
+  }
+
+  .ex-m {
+    display: none;
+    color: var(--teal-deep);
+    margin-bottom: 2px;
+  }
+
+  .ex-note {
+    margin-top: 14px;
+    font-size: var(--fs-small);
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  .inline-lnk {
+    color: var(--teal-deep);
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
   .lead-copy {
-    max-width: 36em;
+    max-width: 38em;
     font-size: var(--fs-lead);
     line-height: var(--lh-lead);
     color: var(--ink-2);
   }
 
+  .roles-intro {
+    padding-top: clamp(20px, 2.4vw, 32px);
+    border-top: 1px solid var(--rule);
+  }
+
   /* 01 役割分担 */
   .roles-tbl {
-    margin-top: clamp(32px, 4vw, 48px);
+    margin-top: clamp(24px, 3vw, 36px);
     border-top: 1px solid var(--ink);
   }
 
@@ -282,6 +575,7 @@ const FAQS = [
     display: grid;
     grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--g);
+    row-gap: 8px;
     align-items: baseline;
     padding: 20px 0;
     border-bottom: 1px solid var(--rule);
@@ -317,7 +611,7 @@ const FAQS = [
     color: var(--ink-2);
   }
 
-  /* 02 対応領域と契約形態 */
+  /* 02 対応領域と体制 */
   .sp-list {
     border-top: 1px solid var(--ink);
   }
@@ -326,7 +620,7 @@ const FAQS = [
     display: grid;
     grid-template-columns: 170px minmax(0, 1fr) auto;
     column-gap: var(--g);
-    row-gap: 8px;
+    row-gap: 10px;
     align-items: baseline;
     padding: 24px 0;
     border-bottom: 1px solid var(--rule);
@@ -345,6 +639,9 @@ const FAQS = [
   }
 
   .sp-link-wrap {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
     white-space: nowrap;
   }
 
@@ -362,6 +659,12 @@ const FAQS = [
   }
 
   /* 03 主な開発実績 */
+  .cases-lead {
+    margin-bottom: 16px;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+
   .case-list {
     border-top: 1px solid var(--ink);
   }
@@ -480,16 +783,20 @@ const FAQS = [
   }
 
   @media (max-width: 1023px) {
-    .ph-actions {
-      margin-left: calc((100% - var(--g) * 11) / 12 * 3 + var(--g) * 3);
+    .ex-row {
+      grid-template-columns: 1fr;
+    }
+
+    .ex-row--head {
+      display: none;
+    }
+
+    .ex-m {
+      display: block;
     }
   }
 
   @media (max-width: 899px) {
-    .ph-actions {
-      margin-left: 0;
-    }
-
     .body {
       grid-column: 1 / -1;
     }
@@ -502,6 +809,10 @@ const FAQS = [
 
     .roles-head {
       display: none;
+    }
+
+    .sp-link-wrap {
+      justify-items: start;
     }
   }
 

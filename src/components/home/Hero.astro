@@ -1,125 +1,45 @@
 ---
 // トップページの冒頭。
-// 事業内容と実績の規模をファーストビューの主役に据え、
-// 技術構成そのものを和紙・松煙墨・青磁の静かな図版で見せる。
+// 左に事業内容と実績・協業の入口、右に「動く業務設計図（予約変更シミュレーション）」を置く。
 import Arrow from "@/components/site/Arrow.astro";
-
-const HERO_FIGURES = [
-  { value: "19", unit: "ドメイン", label: "業務領域" },
-  { approx: true, value: "190", unit: "画面", label: "設計画面" },
-  { approx: true, value: "28,000", unit: "件", label: "自動テスト" },
-];
-
-const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
-  String(i + 1).padStart(2, "0"),
-);
+import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
 ---
 
 <section class="hero" data-hero aria-label="CodeCiao">
   <canvas class="hero__canvas" data-ink-canvas aria-hidden="true"></canvas>
 
   <div class="hero__in">
-    <div class="hero__top">
-      <div class="hero__copy">
-        <p class="hero__eyebrow">
-          <span class="hero__dot" aria-hidden="true"></span>
-          <span class="serif-it hero__brand">CodeCiao</span>
-          <span class="hero__sep" aria-hidden="true">/</span>
-          <span class="mono">AI-driven Software Engineering</span>
-        </p>
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <span class="hero__dot" aria-hidden="true"></span>
+        <span class="serif-it hero__brand">CodeCiao</span>
+        <span class="hero__sep" aria-hidden="true">/</span>
+        <span class="mono">業務システムの開発・刷新</span>
+      </p>
 
-        <h1 class="hero__h1">
-          <span class="hero__line">複雑な業務システムを</span>
-          <span class="hero__line">AIで速く 確かにつくる</span>
-        </h1>
+      <h1 class="hero__h1">
+        <span class="hero__line">複雑な業務システムを</span>
+        <span class="hero__line">設計から実装まで</span>
+      </h1>
 
-        <p class="hero__lead phrase">
-          予約・会計・在庫管理など、複雑な業務を扱うシステムの設計から開発・検証・移行までを一貫して支援します。
-        </p>
+      <p class="hero__lead phrase">
+        予約、会計、在庫管理。業務の流れと例外を整理し、AIを活用した実装と自動テスト、人のレビューで開発を進めます。
+      </p>
 
-        <div class="hero__actions">
-          <a class="btn btn--lg btn--solid" href="/projects">
-            開発実績を見る
-            <Arrow />
-          </a>
-          <a class="btn btn--lg" href="/contact">
-            相談する
-            <Arrow />
-          </a>
-        </div>
-      </div>
-
-      <figure class="arch" data-slide-in>
-        <figcaption class="arch__head mono">
-          <span>Architecture / 構成イメージ</span>
-          <span class="arch__tag">多店舗向け基幹SaaS</span>
-        </figcaption>
-
-        <div class="arch__frame" role="img" aria-label="19の業務ドメインがOpenAPIとSSOT、自動テスト約28,000件の品質ゲートを通じてSpring BootとPostgreSQL、AWS基盤に接続される構成図">
-          <div class="arch__layer">
-            <div class="arch__row" aria-hidden="true">
-              <span class="arch__k mono">01 / 業務ドメイン</span>
-              <span class="arch__count mono">19領域</span>
-            </div>
-            <ul class="arch__domains" aria-hidden="true">
-              {DOMAIN_NODES.map(no => <li class="mono">{no}</li>)}
-            </ul>
-          </div>
-
-          <div class="arch__conn" aria-hidden="true">
-            <span class="arch__stem"></span>
-            <span class="arch__pill mono">OpenAPI / SSOT 境界検査</span>
-            <span class="arch__stem"></span>
-          </div>
-
-          <div class="arch__layer arch__layer--dark">
-            <div class="arch__row" aria-hidden="true">
-              <span class="mono arch__k-dark">02 / 独立検証と品質ゲート</span>
-              <span class="arch__metric mono">約28,000件</span>
-            </div>
-            <div class="arch__gates" aria-hidden="true">
-              <span><i></i>実装AI</span>
-              <b class="arch__arw">→</b>
-              <span><i></i>差分検証</span>
-              <b class="arch__arw">→</b>
-              <span class="is-on"><i></i>独立レビュー</span>
-              <b class="arch__arw">→</b>
-              <span class="is-human"><i></i>人の承認</span>
-            </div>
-          </div>
-
-          <div class="arch__base mono" aria-hidden="true">
-            <span>Spring Boot</span>
-            <span>TypeScript</span>
-            <span>PostgreSQL</span>
-            <span>AWS / Terraform</span>
-          </div>
-        </div>
-      </figure>
-    </div>
-
-    <div class="hero__stats">
-      <dl class="hstats">
-        {
-          HERO_FIGURES.map(item => (
-            <div class="hstats__item">
-              <dt class="hstats__lab">{item.label}</dt>
-              <dd class="hstats__val t-num">
-                {item.approx && <span class="hstats__pre">約</span>}
-                <span class="hstats__num">{item.value}</span>
-                <span class="hstats__unit">{item.unit}</span>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-      <p class="hero__source mono">
-        <span>多店舗向け業務基幹SaaSの開発実績より（開発中・リリース前）</span>
-        <a class="hero__src-link" href="/quality#evidence">
-          検証記録を見る
+      <div class="hero__actions">
+        <a class="btn btn--lg btn--solid" href="/projects">
+          開発実績を見る
           <Arrow />
         </a>
-      </p>
+        <a class="btn btn--lg" href="/partners">
+          協業の進め方
+          <Arrow />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <ReservationSculpture />
     </div>
   </div>
 </section>
@@ -136,10 +56,8 @@ const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
 <style>
   .hero {
     position: relative;
-    min-height: min(calc(100svh - var(--hd)), 760px);
-    padding: clamp(28px, 4.4vh, 52px) var(--m) clamp(28px, 4vh, 48px);
-    display: flex;
-    flex-direction: column;
+    padding: clamp(28px, 4vw, 52px) max(var(--m), calc((100% - 1440px) / 2))
+      clamp(44px, 5vw, 72px);
     overflow: clip;
     background: var(--paper);
     --sec-bg: var(--paper);
@@ -158,22 +76,15 @@ const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
   .hero__in {
     position: relative;
     z-index: 2;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: clamp(28px, 4.2vh, 52px);
-  }
-
-  .hero__top {
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    column-gap: clamp(28px, 4vw, 64px);
-    row-gap: 28px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    column-gap: clamp(28px, 3.6vw, 56px);
+    row-gap: 32px;
     align-items: center;
   }
 
-  .hero__copy {
+  .hero__copy,
+  .hero__stage {
     min-width: 0;
   }
 
@@ -204,11 +115,11 @@ const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
   }
 
   .hero__h1 {
-    margin-top: clamp(16px, 2.2vh, 24px);
+    margin-top: clamp(16px, 2vw, 24px);
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
-    font-size: var(--fs-d2);
+    font-size: clamp(32px, 3.3vw, 52px); /* 型の外: 10文字の見出しを1行に収めるため */
     line-height: 1.24;
     letter-spacing: var(--ls-display);
     color: var(--ink);
@@ -219,294 +130,35 @@ const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
   }
 
   .hero__lead {
-    margin-top: clamp(16px, 2.2vh, 24px);
-    max-width: 34em;
+    margin-top: clamp(16px, 2vw, 22px);
+    max-width: 32em;
     font-size: var(--fs-lead);
     line-height: 1.82;
     color: var(--ink-2);
   }
 
   .hero__actions {
-    margin-top: clamp(22px, 3vh, 32px);
+    margin-top: clamp(22px, 2.8vw, 32px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 16px;
   }
 
-  /* 右側: 技術を題材にした構成図版 */
-  .arch {
-    margin: 0;
-    padding: clamp(18px, 2vw, 24px);
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-    box-shadow: 0 20px 48px rgba(25, 24, 22, 0.06);
-  }
-
-  .arch__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--rule);
-    color: var(--ink-2);
-  }
-
-  .arch__tag {
-    color: var(--teal-deep);
-  }
-
-  .arch__frame {
-    margin-top: 14px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .arch__layer {
-    padding: 14px;
-    background: var(--paper-3);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-  }
-
-  .arch__layer--dark {
-    background: var(--void);
-    border-color: var(--void);
-    color: var(--ink-dark);
-  }
-
-  .arch__k {
-    color: var(--ink-2);
-  }
-
-  .arch__count {
-    color: var(--teal-deep);
-  }
-
-  .arch__domains {
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .arch__domains li {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    color: var(--teal-deep);
-    background: var(--paper);
-    border: 1px solid rgba(20, 110, 106, 0.28);
-    border-radius: 2px;
-  }
-
-  .arch__conn {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
-    padding: 2px 0;
-  }
-
-  .arch__stem {
-    height: 1px;
-    background: var(--teal);
-    opacity: 0.45;
-  }
-
-  .arch__pill {
-    padding: 4px 12px;
-    border: 1px solid var(--teal);
-    border-radius: var(--r-pill);
-    background: var(--paper);
-    color: var(--teal-deep);
-    white-space: nowrap;
-  }
-
-  .arch__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-  }
-
-  .arch__k-dark {
-    color: var(--ink-dark-2);
-  }
-
-  .arch__metric {
-    color: var(--signal);
-  }
-
-  .arch__gates {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--fs-label);
-    line-height: 1.3;
-  }
-
-  .arch__gates span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 8px;
-    border: 1px solid var(--rule-dark);
-    border-radius: 2px;
-    color: var(--ink-dark);
-    white-space: nowrap;
-  }
-
-  .arch__gates i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    border: 1px solid var(--signal);
-  }
-
-  .arch__gates span.is-on {
-    border-color: var(--signal-dim);
-    background: var(--signal-soft);
-  }
-
-  .arch__gates span.is-on i {
-    background: var(--signal);
-  }
-
-  .arch__gates span.is-human {
-    border-color: rgba(223, 176, 122, 0.45);
-  }
-
-  .arch__gates span.is-human i {
-    border-color: var(--ochre-dark);
-    background: var(--ochre-dark);
-  }
-
-  .arch__arw {
-    font-weight: var(--fw-regular);
-    color: var(--ink-dark-2);
-  }
-
-  .arch__base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 12px;
-    padding-top: 8px;
-    border-top: 1px solid var(--rule);
-    color: var(--ink-2);
-  }
-
-  /* 下部: 規模の数字 */
-  .hero__stats {
-    padding-top: clamp(20px, 2.8vh, 30px);
-    border-top: 1px solid var(--ink);
-  }
-
-  .hstats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px clamp(20px, 3vw, 48px);
-  }
-
-  .hstats__item {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    padding-right: 16px;
-    border-right: 1px solid var(--rule);
-  }
-
-  .hstats__item:last-child {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  .hstats__val {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-d3);
-    line-height: 1.05;
-    color: var(--ink);
-  }
-
-  .hstats__num {
-    color: var(--teal-deep);
-  }
-
-  .hstats__pre,
-  .hstats__unit {
-    font-family: var(--f-sans);
-    font-weight: var(--fw-regular);
-    font-size: var(--fs-small);
-    line-height: 1.4;
-    color: var(--ink-2);
-  }
-
-  .hstats__lab {
-    margin-top: 6px;
-    font-size: var(--fs-caption);
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-
-  .hero__source {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 20px;
-    color: var(--ink-2);
-  }
-
-  .hero__src-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: var(--teal-deep);
-    font-weight: var(--fw-bold);
-    text-decoration: none;
-  }
-
-  .hero__src-link :global(.arw) {
-    width: 13px;
-    height: 9px;
-    transition: transform 0.45s var(--ease);
-  }
-
-  @media (hover: hover) {
-    .hero__src-link:hover :global(.arw) {
-      transform: translateX(4px);
-    }
-  }
-
   @media (max-width: 1080px) {
-    .hero__top {
+    .hero__in {
       grid-template-columns: 1fr;
     }
 
-    .arch {
-      max-width: 680px;
+    .hero__stage {
+      max-width: 720px;
     }
   }
 
   @media (max-width: 767px) {
     .hero {
-      min-height: auto;
       padding-top: 24px;
-      padding-bottom: 32px;
+      padding-bottom: 36px;
     }
 
     .hero__h1 {
@@ -521,45 +173,6 @@ const DOMAIN_NODES = Array.from({ length: 19 }, (_, i) =>
 
     .hero__actions .btn {
       width: 100%;
-    }
-
-    .arch__domains {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .arch__gates .arch__arw {
-      display: none;
-    }
-
-    .arch__gates {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hstats {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-
-    .hstats__item {
-      flex-direction: row-reverse;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hstats__item:last-child {
-      border-bottom: 0;
-    }
-
-    .hstats__lab {
-      margin-top: 0;
-    }
-
-    .hstats__val {
-      font-size: var(--fs-h2);
     }
   }
 </style>

@@ -3,7 +3,7 @@
 // 既定は、お問い合わせのページの「相談から開始まで」。採用ページの応募フォームでは「選考の流れ」に使う
 // （2 つのフォームの横を同じ型にする）。どちらの流れも、置くのはそのページだけ。
 import { FLOW } from "@/data/home";
-import { CONTACT_EMAIL } from "@/data/site";
+import { CONTACT_DESK_LABEL, CONTACT_EMAIL } from "@/data/site";
 
 interface Props {
   title?: string;
@@ -46,7 +46,7 @@ const {
   {
     mail && (
       <p class="cf__mail">
-        <span class="mono">Mail</span>
+        <span class="mono">Mail / {CONTACT_DESK_LABEL}</span>
         <a class="inline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
     )

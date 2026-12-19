@@ -149,6 +149,20 @@ const tests = {
     const result = await call(valid, { webhook: "" });
     assert.equal(result.status, 503);
   },
+  "協業相談（service: partner）は 200 で、通知に協業ラベルが入る": async () => {
+    received.length = 0;
+    const result = await call({ ...valid, service: "partner" });
+    assert.equal(result.status, 200);
+    assert.equal(received.length, 1);
+    assert.match(received[0], /サービス: 開発パートナー・協業の相談/);
+  },
+  "未知の service 値は 400": async () => {
+    received.length = 0;
+    const result = await call({ ...valid, service: "unknown" });
+    assert.equal(result.status, 400);
+    assert.ok(result.body.fields.service);
+    assert.equal(received.length, 0);
+  },
   "通知先がエラーを返したら 502": async () => {
     const result = await call(valid, { webhook: "http://127.0.0.1:1/none" });
     assert.equal(result.status, 502);

@@ -337,12 +337,13 @@ const mailto = `mailto:${CONTACT_EMAIL}`;
       void send();
     });
 
-    // 職種のページから来たときは、希望職種を選んでおく（?position=intern など）
+    // 職種・協業のページから来たときは、該当項目を選んでおく（?position=intern、?topic=partner など）
     const params = new URLSearchParams(location.search);
     form
       .querySelectorAll<HTMLSelectElement>("select[data-prefill]")
       .forEach(select => {
-        const value = params.get(select.name);
+        const paramName = select.dataset.prefill || select.name;
+        const value = params.get(paramName);
         const exists = Array.from(select.options).some(
           option => option.value === value
         );

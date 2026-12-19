@@ -43,7 +43,6 @@ export const initInkContours = (
 
   const render = (now: number): void => {
     const t = reduced ? 2.1 : (now - startTime) * 0.00028;
-    const blueprint = document.documentElement.classList.contains("is-blueprint");
 
     curX += (targetX - curX) * (reduced ? 1 : 0.045);
     curY += (targetY - curY) * (reduced ? 1 : 0.045);
@@ -59,7 +58,7 @@ export const initInkContours = (
     for (let i = 0; i < lineCount; i += 1) {
       const baseY = step * (i + 1.5) - scrollP * 18;
       const ratio = i / Math.max(1, lineCount - 1);
-      const isTeal = i % 3 === 0 || blueprint;
+      const isTeal = i % 3 === 0;
       const alpha =
         theme === "light"
           ? isTeal
@@ -166,10 +165,6 @@ export const initInkContours = (
     if (reduced) render(performance.now());
   };
 
-  const onMode = (): void => {
-    if (reduced) render(performance.now());
-  };
-
   resize();
   onScroll();
   render(performance.now());
@@ -178,7 +173,6 @@ export const initInkContours = (
     host.addEventListener("pointermove", onMove, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("codeciao:mode", onMode);
     io.observe(host);
     rafId = requestAnimationFrame(loop);
   }
@@ -191,6 +185,5 @@ export const initInkContours = (
     removeEventListener("scroll", onScroll);
     removeEventListener("resize", onResize);
     document.removeEventListener("visibilitychange", onVisibility);
-    window.removeEventListener("codeciao:mode", onMode);
   };
 };

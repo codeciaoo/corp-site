@@ -1,5 +1,5 @@
 ---
-import Fx from "./Fx.astro";
+import Phrases from "./Phrases.astro";
 
 interface Props {
   en: string;
@@ -16,7 +16,6 @@ const {
   label,
   title,
   lead,
-  mode = "hello",
   theme = "light",
   compact = false,
 } = Astro.props;
@@ -36,7 +35,7 @@ const {
       <span class="ph__jp mono">{label}</span>
     </p>
     <h1 class="ph__ttl">
-      <Fx text={title} mode={mode} />
+      <Phrases text={title} />
     </h1>
     {lead && <p class="ph__lead phrase">{lead}</p>}
     <slot />
@@ -46,7 +45,8 @@ const {
 <style>
   .ph {
     position: relative;
-    padding: clamp(56px, 8vw, 124px) var(--m) clamp(56px, 6.5vw, 96px);
+    padding: clamp(44px, 5.8vw, 88px) max(var(--m), calc((100% - 1440px) / 2))
+      clamp(44px, 5vw, 72px);
     background: var(--paper);
     --sec-bg: var(--paper);
     overflow: clip;
@@ -86,20 +86,25 @@ const {
   }
 
   .ph__ttl {
-    margin-top: clamp(20px, 2.6vw, 34px);
+    margin-top: clamp(18px, 2.2vw, 28px);
+    max-width: 18em;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
     font-size: var(--fs-d1);
-    line-height: 1.18;
+    line-height: 1.2;
     letter-spacing: var(--ls-display);
-    --st: 48ms;
+    color: var(--ink);
+  }
+
+  .ph--dark .ph__ttl {
+    color: var(--ink-dark);
   }
 
   .ph__lead {
-    margin-top: clamp(24px, 3vw, 44px);
-    margin-left: calc((100% - var(--g) * 11) / 12 * 7 + var(--g) * 7);
-    max-width: 31em;
+    margin-top: clamp(16px, 2vw, 26px);
+    margin-left: 0;
+    max-width: 42em;
     font-size: var(--fs-lead);
     line-height: var(--lh-lead);
     color: var(--ink-2);
@@ -109,28 +114,16 @@ const {
     color: var(--ink-dark-2);
   }
 
-  @media (max-width: 1023px) {
-    .ph__lead {
-      margin-left: calc((100% - var(--g) * 11) / 12 * 3 + var(--g) * 3);
-    }
-  }
-
-  @media (max-width: 899px) {
-    .ph__lead {
-      margin-left: 0;
-    }
-  }
-
   .ph--compact {
-    padding-block: clamp(40px, 5vw, 72px) clamp(36px, 4vw, 56px);
+    padding-block: clamp(36px, 4.4vw, 64px) clamp(32px, 3.6vw, 48px);
   }
 
   .ph--compact .ph__lead {
-    margin-top: clamp(18px, 2vw, 26px);
+    margin-top: clamp(14px, 1.8vw, 22px);
   }
 
   @media (max-width: 767px) {
-    .ph__ttl :global(.fx .ph:first-child) {
+    .ph__ttl :global(.ph) {
       display: block;
     }
   }

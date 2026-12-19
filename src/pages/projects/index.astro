@@ -23,7 +23,7 @@ const statuses = Array.from(new Set(projects.map(p => p.data.status)));
       theme="dark"
       en="Work"
       label="実績"
-      title="これまでと これから"
+      title="開発実績と|担当範囲"
       lead="守秘義務の関係で顧客社名は非公開としていますが、対象業務や課題の変化、実際の進め方をまとめています。"
     >
       <CaseIndex projects={projects} />
@@ -99,38 +99,10 @@ const statuses = Array.from(new Set(projects.map(p => p.data.status)));
 </script>
 
 <style>
-  .top :global(.fx .ph:first-child) {
-    --top: var(--lo);
-    --bot: var(--lo);
-  }
-
-  .top :global(.fx .ph:first-child .ch) {
-    -webkit-text-stroke-color: var(--line);
-  }
-
-  :global(html.js:not(.rm)) .top :global(.fx:not(.is-live) .ph:first-child),
-  .top :global(.fx[data-state="hidden"] .ph:first-child) {
-    --top: var(--lo);
-    --bot: var(--hi);
-  }
-
-  @media (max-width: 648px) {
-    .top :global(.fx .ph:first-child .ch) {
-      color: var(--ink-dark-2);
-      font-weight: var(--fw-regular);
-      -webkit-text-stroke-width: 0;
-    }
-
-    .top :global(.fx .ph:first-child .ch::before),
-    .top :global(.fx .ph:first-child .ch::after) {
-      content: none;
-    }
-  }
-
   .flt {
     background: var(--paper-2);
     border-bottom: 1px solid var(--rule);
-    padding: 0 var(--m);
+    padding: 0 max(var(--m), calc((100% - 1440px) / 2));
   }
 
   .flt__in {

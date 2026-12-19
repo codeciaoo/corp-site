@@ -54,6 +54,8 @@ const { id } = Astro.props;
     label="相談したいこと"
     required
     options={SERVICE_OPTIONS}
+    prefill
+    prefillParam="topic"
     missing="相談したいことを選んでください。"
   />
   <Field
@@ -62,6 +64,7 @@ const { id } = Astro.props;
     type="textarea"
     label="相談の内容"
     required
+    hint="記入例: 既存Javaシステムの移行調査を相談したい。時期は未定（顧客名や機密資料の入力は不要です）"
     maxlength={LIMITS.message}
     missing="相談の内容を入力してください。"
   />

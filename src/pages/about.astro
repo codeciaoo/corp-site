@@ -30,6 +30,11 @@ const SECTIONS = [
     title="作って終わりに|しない"
     lead="2024年2月に設立した、東京のソフトウェア開発会社です。仕事の成果は、納品後に現場で使われ続けるかどうかで測ります。"
   >
+    <div class="ph-quick">
+      <a class="link" href="#company">会社概要へ</a>
+      <a class="link" href="#continuity">開発体制と継続性へ</a>
+      <a class="link" href="/members">中核メンバーを見る</a>
+    </div>
     <PageIndex items={SECTIONS} />
   </PageHero>
   <Name />
@@ -39,3 +44,18 @@ const SECTIONS = [
   <Team />
   <Cta lead="納品後の運用や改善まで見据えた開発パートナーをお探しの方は、お気軽にご相談ください。" />
 </Base>
+
+<style>
+  .ph-quick {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .ph-quick :global(.link) {
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+</style>

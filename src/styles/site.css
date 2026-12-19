@@ -1,9 +1,5 @@
 @import "./fonts.generated.css";
 
-@view-transition {
-  navigation: auto;
-}
-
 :root {
   /* ─── 和紙・石・松煙墨・青磁ティールの落ち着いた色彩設計 ─── */
   --paper: #f6f3ec;       /* 温かな和紙の白 */
@@ -154,59 +150,6 @@ body {
   overflow-wrap: anywhere;
   line-break: strict;
   text-autospace: normal;
-}
-
-/* 設計モード（線 / 設計）: 極めて静かなトレーシングペーパー風の罫線 */
-.bp-grid {
-  position: fixed;
-  inset: 0;
-  z-index: 88;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.55s var(--ease);
-  background-image: linear-gradient(
-      to right,
-      rgba(20, 110, 106, 0.085) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(20, 110, 106, 0.085) 1px, transparent 1px);
-  background-size: 96px 96px;
-}
-
-html.is-blueprint .bp-grid {
-  opacity: 1;
-}
-
-html.is-blueprint main > section:not(.sec--ink):not(.ph--dark) {
-  background: #f1f4f2;
-}
-
-html.is-blueprint .fx[data-state="solid"] {
-  --top: var(--hi);
-  --bot: var(--hi);
-}
-
-html.is-blueprint .fx[data-state="solid"] .ch,
-html.is-blueprint .fx[data-state="solid"] .ch::after {
-  -webkit-text-stroke-color: var(--line);
-  transition-delay: 0ms;
-}
-
-html.is-blueprint .fx[data-state="solid"] .gl {
-  --a: 0;
-  --b: 0;
-}
-
-html.is-blueprint .btn--solid::before {
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-}
-
-html.is-blueprint .btn--solid {
-  color: inherit;
-}
-
-html.is-blueprint .dot.is-on::after {
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
 }
 
 img,
@@ -466,7 +409,7 @@ html.menu-open {
 
 .sec {
   position: relative;
-  padding: var(--sec-y) var(--m);
+  padding: var(--sec-y) max(var(--m), calc((100% - 1440px) / 2));
   border-top: 1px solid var(--rule);
   background: var(--paper);
   --sec-bg: var(--paper);

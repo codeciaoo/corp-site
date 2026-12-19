@@ -68,6 +68,27 @@ const groups: Group[] = [
         </div>
       ))
     }
+    {
+      member.slug === "tahara" && (
+        <div class="mb__row">
+          <dt class="mono">Related / 関連実績</dt>
+          <dd>
+            <ul class="dots">
+              <li>
+                <a class="mb__lnk" href="/projects/core-saas">
+                  多店舗の事業者向け業務基幹SaaSの新規開発（プロジェクトリード / 技術統括）
+                </a>
+              </li>
+              <li>
+                <a class="mb__lnk" href="/engineering">
+                  技術ノート（設計・SSOT・検証の実践記録）
+                </a>
+              </li>
+            </ul>
+          </dd>
+        </div>
+      )
+    }
   </dl>
 </article>
 
@@ -135,6 +156,13 @@ const groups: Group[] = [
   .mb__row dd {
     grid-column: 5 / -1;
     min-width: 0;
+  }
+
+  .mb__lnk {
+    color: var(--teal-deep);
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
   }
 
   /* 899px 以下: 写真は 12 列の 1〜5 列目、番号と名前はその右下。表は幅いっぱい */

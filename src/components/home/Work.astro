@@ -1,12 +1,13 @@
 ---
-// 04 / 実績。
-// 繊細な罫線と余白で組んだ図録レイアウト。
-// 主力 SaaSの約190画面は、和紙に押したような19×10の輪の図で表現する。
+// 01 / 開発実績。
+// 開発中の大型SaaSと完了したECS移行を隣に並べて提示する。
+// 約190個の丸の図は廃止し、規模は注記付きでテキストとして一度だけ示し、
+// 「担当した判断・設計」「検証した条件」「未測定の成果（または記録した変化）」を1行ずつ置く。
 import Arrow from "@/components/site/Arrow.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import StatusPill from "@/components/site/StatusPill.astro";
-import Bars from "@/components/work/Bars.astro";
+import { plainText } from "@/lib/fx";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -14,62 +15,161 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const [flagship, ...rest] = projects;
-const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
+const coreSaas = projects.find(p => p.id === "core-saas") ?? projects[0];
+const ecsMigration = projects.find(p => p.id === "ec2-to-ecs");
+const leadIds = new Set(
+  [coreSaas?.id, ecsMigration?.id].filter((id): id is string => Boolean(id)),
+);
+const rest = projects.filter(p => !leadIds.has(p.id));
 ---
 
-<section class="sec grid wk" id="work" aria-labelledby="h-work">
-  <SectionHead no="04" en="Work" title="実績" id="h-work" big />
+<section class="sec sec--tint grid wk" id="work" aria-labelledby="h-work">
+  <SectionHead no="01" en="Work" title="開発実績" id="h-work" big />
 
   <div class="body">
-    <article class="flag">
-      <div class="flag__grid">
-        <div class="flag__left">
-          <p class="flag__top mono">
-            <span aria-hidden="true">01</span>
-            <StatusPill status={flagship.data.status} />
-            <span>{flagship.data.industry}</span>
-          </p>
-          <h3 class="flag__ttl">
-            <a class="flag__link" href={`/projects/${flagship.id}`}>
-              <span class="flag__tx">
-                <Phrases text={flagship.data.title} />
-              </span>
-              <span class="case__go" aria-hidden="true">
-                <Arrow />
-              </span>
-            </a>
-          </h3>
-          <p class="flag__sum phrase">{flagship.data.summary}</p>
-        </div>
+    <div class="wk__leads">
+      {
+        coreSaas && (
+          <article class="card">
+            <div class="card__top mono">
+              <StatusPill status={coreSaas.data.status} />
+              <span>{coreSaas.data.industry}</span>
+            </div>
+            <h3 class="card__ttl">
+              <a class="card__link" href={`/projects/${coreSaas.id}`}>
+                <span class="card__tx">
+                  <Phrases text={coreSaas.data.title} />
+                </span>
+                <span class="case__go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </h3>
 
-        <figure class="plate" data-constel>
-          <figcaption class="plate__head mono">
-            <span>Fig. / 設計画面数 約190</span>
-            <span class="plate__read" data-constel-read>19ドメイン</span>
-          </figcaption>
-          <div
-            class="plate__grid"
-            role="img"
-            aria-label="設計書上の約190画面を、1つの丸につき1画面として19列10行に並べた図。"
-          >
-            {
-              nodes.map(n => (
-                <span
-                  class="plate__node"
-                  data-node={n}
-                  style={`--col:${(n - 1) % 19};--row:${Math.floor((n - 1) / 19)}`}
-                />
-              ))
-            }
-          </div>
-          <p class="plate__cap">
-            <i class="plate__ic" aria-hidden="true"></i>
-            <span class="mono">設計書ベースの画面構成（1点1画面 / 累計約1万コミット）</span>
-          </p>
-        </figure>
-      </div>
-    </article>
+            <p class="card__shift">
+              <span class="card__before">
+                {plainText(coreSaas.data.before ?? "")}
+              </span>
+              <span class="card__sep" aria-hidden="true">→</span>
+              <span class="card__after">
+                {plainText(coreSaas.data.after ?? "")}
+              </span>
+            </p>
+
+            <div class="ledger" data-ledger>
+              <div class="ledger__head">
+                <span class="mono ledger__cap">台帳統合イメージ（説明用の架空例）</span>
+                <div class="ledger__tabs" role="group" aria-label="台帳の切り替え">
+                  <button type="button" class="ledger__tab" aria-pressed="true" data-ledger-btn="all">揃えて見る</button>
+                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="reserve">予約</button>
+                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="customer">顧客</button>
+                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="pos">会計</button>
+                </div>
+              </div>
+              <ul class="ledger__cards">
+                <li class="ledger__card" data-ledger-card="reserve">
+                  <span class="mono">予約台帳</span>
+                  <strong>来店 14:00</strong>
+                  <span>同じ来店IDで参照</span>
+                </li>
+                <li class="ledger__card" data-ledger-card="customer">
+                  <span class="mono">顧客台帳</span>
+                  <strong>来店履歴</strong>
+                  <span>転記なしで紐づけ</span>
+                </li>
+                <li class="ledger__card" data-ledger-card="pos">
+                  <span class="mono">会計台帳</span>
+                  <strong>精算・返品</strong>
+                  <span>同じルールで記録</span>
+                </li>
+              </ul>
+            </div>
+
+            <dl class="card__rows">
+              <div>
+                <dt class="mono">担当した判断・設計</dt>
+                <dd>予約・会計・顧客管理等の境界設計、プロジェクトリード・技術統括</dd>
+              </div>
+              <div>
+                <dt class="mono">検証した条件</dt>
+                <dd>管理者権限テスト接続の削減、移行処理分離、別セッション検証</dd>
+              </div>
+              <div>
+                <dt class="mono">未測定の成果</dt>
+                <dd>本番稼働後の障害率・保守工数・業務時間短縮（リリース前のため未測定）</dd>
+              </div>
+            </dl>
+
+            <p class="card__scale">
+              案件全体の規模（開発中・リリース前）: 19業務領域 / 設計書上の約190画面 / 自動テスト約28,000件
+            </p>
+          </article>
+        )
+      }
+
+      {
+        ecsMigration && (
+          <article class="card">
+            <div class="card__top mono">
+              <StatusPill status={ecsMigration.data.status} />
+              <span>{ecsMigration.data.industry}</span>
+            </div>
+            <h3 class="card__ttl">
+              <a class="card__link" href={`/projects/${ecsMigration.id}`}>
+                <span class="card__tx">
+                  <Phrases text={ecsMigration.data.title} />
+                </span>
+                <span class="case__go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </h3>
+
+            <p class="card__shift">
+              <span class="card__before">
+                {plainText(ecsMigration.data.before ?? "")}
+              </span>
+              <span class="card__sep" aria-hidden="true">→</span>
+              <span class="card__after">
+                {plainText(ecsMigration.data.after ?? "")}
+              </span>
+            </p>
+
+            <div class="card__stat">
+              <span class="mono card__stat-lab">デプロイ所要時間</span>
+              <span class="card__stat-val t-num">30分 → 5分</span>
+            </div>
+
+            <div class="route-box" role="img" aria-label="ALBとRoute 53が新タスクの正常稼働確認後に旧タスクから経路を切り替えるブルーグリーンデプロイの模式図">
+              <p class="mono route-box__cap">経路切替（ブルーグリーンデプロイ）</p>
+              <div class="route-box__flow" aria-hidden="true">
+                <span class="route-node route-node--entry">ALB / Route 53</span>
+                <span class="route-lines">
+                  <span class="route-path is-old">旧タスク（切替後に停止）</span>
+                  <span class="route-path is-new">新タスク（正常確認後に切替）</span>
+                </span>
+              </div>
+              <p class="route-box__note">30分→5分はデプロイ所要時間であり、停止時間ではありません。</p>
+            </div>
+
+            <dl class="card__rows">
+              <div>
+                <dt class="mono">担当した判断・設計</dt>
+                <dd>ECS Fargate化、IaC、ブルーグリーンデプロイと脆弱性検査の導入</dd>
+              </div>
+              <div>
+                <dt class="mono">検証した条件</dt>
+                <dd>検証・社内環境で並行稼働し、新タスク正常確認後に本番切替</dd>
+              </div>
+              <div>
+                <dt class="mono">記録した変化</dt>
+                <dd>OS更新などの運用作業を月に約40時間削減（デプロイ時間とは別集計）</dd>
+              </div>
+            </dl>
+          </article>
+        )
+      }
+    </div>
 
     <ul class="cases">
       {
@@ -77,7 +177,7 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
           <li class="cases__item">
             <a class="case" href={`/projects/${project.id}`}>
               <span class="case__no mono" aria-hidden="true">
-                {String(index + 2).padStart(2, "0")}
+                {String(index + 3).padStart(2, "0")}
               </span>
               <span class="case__main">
                 <span class="case__ttl">
@@ -92,11 +192,6 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
                 <Arrow />
               </span>
             </a>
-            {project.data.bars && (
-              <div class="case__fig">
-                <Bars data={project.data.bars} size="sm" />
-              </div>
-            )}
           </li>
         ))
       }
@@ -110,38 +205,25 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
 </section>
 
 <script>
-  const box = document.querySelector<HTMLElement>("[data-constel]");
-  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const read = box.querySelector<HTMLElement>("[data-constel-read]");
-    const nodes = Array.from(box.querySelectorAll<HTMLElement>("[data-node]"));
-    const grid = box.querySelector<HTMLElement>(".plate__grid");
-
-    const ripple = (cx: number, cy: number): void => {
-      nodes.forEach(node => {
-        const col = Number(node.style.getPropertyValue("--col"));
-        const row = Number(node.style.getPropertyValue("--row"));
-        const d = Math.hypot(col - cx, row - cy);
-        const hit = Math.max(0, 1 - d / 3.8);
-        node.style.setProperty("--h", hit.toFixed(2));
+  document.querySelectorAll<HTMLElement>("[data-ledger]").forEach(root => {
+    const btns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-ledger-btn]"),
+    );
+    const cards = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-ledger-card]"),
+    );
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.ledgerBtn ?? "all";
+        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        cards.forEach(card => {
+          const match = key === "all" || card.dataset.ledgerCard === key;
+          card.classList.toggle("is-dim", !match);
+          card.classList.toggle("is-focus", key !== "all" && match);
+        });
       });
-    };
-
-    grid?.addEventListener("pointermove", event => {
-      const rect = grid.getBoundingClientRect();
-      const cx = ((event.clientX - rect.left) / rect.width) * 18;
-      const cy = ((event.clientY - rect.top) / rect.height) * 9;
-      ripple(cx, cy);
-      const col = Math.min(18, Math.max(0, Math.round(cx)));
-      const row = Math.min(9, Math.max(0, Math.round(cy)));
-      const num = row * 19 + col + 1;
-      if (read) read.textContent = `No. ${String(num).padStart(3, "0")}`;
     });
-
-    grid?.addEventListener("pointerleave", () => {
-      nodes.forEach(node => node.style.setProperty("--h", "0"));
-      if (read) read.textContent = "19ドメイン";
-    });
-  }
+  });
 </script>
 
 <style>
@@ -150,110 +232,273 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
     min-width: 0;
   }
 
-  .flag {
-    padding-top: 24px;
-    border-top: 1px solid var(--ink);
-  }
-
-  .flag__grid {
+  .wk__leads {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(28px, 3.6vw, 52px);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 32px);
+    align-items: stretch;
   }
 
-  .flag__top {
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 2.4vw, 30px);
+    background: var(--paper-3);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+  }
+
+  .card__top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 16px;
+    gap: 6px 14px;
     color: var(--ink-2);
   }
 
-  .flag__ttl {
-    margin-top: 20px;
+  .card__ttl {
+    margin-top: 14px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
-    font-size: var(--fs-d3);
-    line-height: 1.36;
-    letter-spacing: var(--ls-display);
+    font-size: var(--fs-h2);
+    line-height: 1.38;
   }
 
-  .flag__link {
+  .card__link {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 16px;
+    column-gap: 14px;
     align-items: start;
     text-decoration: none;
   }
 
-  .flag__sum {
-    margin-top: 20px;
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    color: var(--ink-2);
-  }
-
-  /* 活版印刷の点図版のような静かな佇まい */
-  .plate {
-    margin: 0;
-    padding: 20px 22px;
-    background: var(--paper-2);
-    border-radius: var(--r-sm);
-  }
-
-  .plate__head {
+  .card__shift {
+    margin-top: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 12px;
-    color: var(--ink-2);
-    margin-bottom: 16px;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: var(--fs-small);
+    line-height: 1.6;
   }
 
-  .plate__read {
+  .card__before {
+    color: var(--ink-2);
+  }
+
+  .card__sep {
     color: var(--teal-deep);
   }
 
-  .plate__grid {
-    display: grid;
-    grid-template-columns: repeat(19, minmax(0, 1fr));
-    gap: clamp(3px, 0.45vw, 6px);
-    cursor: crosshair;
+  .card__after {
+    font-weight: var(--fw-bold);
+    color: var(--ink);
   }
 
-  .plate__node {
-    --h: 0;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid var(--teal);
-    background: rgba(20, 110, 106, calc(var(--h) * 0.48));
-    transform: scale(calc(1 + var(--h) * 0.22));
-    transition:
-      transform 0.25s var(--ease),
-      background 0.25s var(--ease);
-  }
-
-  .plate__cap {
+  .card__stat {
     margin-top: 14px;
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 10px 14px;
+    background: var(--paper-2);
+    border-left: 2px solid var(--teal-deep);
+  }
+
+  .card__stat-lab {
     color: var(--ink-2);
   }
 
-  .plate__ic {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1.25px solid var(--teal);
-    flex: none;
+  .card__stat-val {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    color: var(--teal-deep);
+  }
+
+  .card__rows {
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+    font-size: var(--fs-small);
+    line-height: 1.65;
+  }
+
+  .card__rows dt {
+    color: var(--teal-deep);
+  }
+
+  .card__rows dd {
+    margin-top: 2px;
+    color: var(--ink-2);
+  }
+
+  .card__scale {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: var(--fs-caption);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  /* 3台帳の切り替え（架空の説明例） */
+  .ledger {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+  }
+
+  .ledger__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ledger__cap {
+    color: var(--ink-2);
+  }
+
+  .ledger__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .ledger__tab {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--paper-3);
+    color: var(--ink-2);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    cursor: pointer;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+
+  .ledger__tab[aria-pressed="true"] {
+    background: var(--teal-deep);
+    border-color: var(--teal-deep);
+    color: var(--paper-3);
+  }
+
+  .ledger__cards {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ledger__card {
+    padding: 10px;
+    background: var(--paper-3);
+    border: 1px solid var(--teal-deep);
+    border-radius: 2px;
+    display: grid;
+    gap: 2px;
+    font-size: var(--fs-caption);
+    line-height: 1.4;
+    color: var(--ink-2);
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+
+  .ledger__card strong {
+    font-size: var(--fs-small);
+    color: var(--ink);
+  }
+
+  .ledger__card.is-dim {
+    opacity: 0.4;
+    border-color: var(--rule);
+  }
+
+  .ledger__card.is-focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(14, 84, 81, 0.14);
+  }
+
+  /* ECS 経路切替図（デプロイ時間 ≠ 停止時間） */
+  .route-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+  }
+
+  .route-box__cap {
+    color: var(--ink-2);
+  }
+
+  .route-box__flow {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .route-node--entry {
+    padding: 8px 10px;
+    background: var(--void);
+    color: var(--ink-dark);
+    font-family: var(--f-mono);
+    font-size: var(--fs-label);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .route-lines {
+    display: grid;
+    gap: 6px;
+  }
+
+  .route-path {
+    padding: 6px 10px;
+    border-radius: 2px;
+    font-size: var(--fs-caption);
+    line-height: 1.35;
+  }
+
+  .route-path.is-old {
+    border: 1px dashed rgba(25, 24, 22, 0.35);
+    color: var(--ink-2);
+    background: var(--paper);
+  }
+
+  .route-path.is-new {
+    border: 1.5px solid var(--teal-deep);
+    color: var(--teal-deep);
+    font-weight: var(--fw-bold);
+    background: rgba(20, 110, 106, 0.1);
+  }
+
+  .route-box__note {
+    margin-top: 8px;
+    font-size: var(--fs-label);
+    line-height: 1.5;
+    color: var(--ink-2);
   }
 
   .cases {
-    margin-top: clamp(44px, 6vw, 76px);
+    margin-top: clamp(36px, 4.4vw, 56px);
     border-top: 1px solid var(--ink);
   }
 
@@ -266,7 +511,7 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
     grid-template-columns: 40px minmax(0, 1fr) auto;
     column-gap: var(--g);
     align-items: center;
-    padding: 24px 0 22px;
+    padding: 20px 0;
     text-decoration: none;
     transition: padding-left 0.45s var(--ease);
   }
@@ -274,10 +519,6 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
   .case:hover,
   .case:focus-visible {
     padding-left: 10px;
-  }
-
-  .case__fig {
-    padding: 6px 0 clamp(26px, 3vw, 36px) calc(40px + var(--g));
   }
 
   .case__no {
@@ -330,15 +571,15 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
     transition: clip-path 0.5s var(--ease);
   }
 
-  .flag__link:hover .case__go,
-  .flag__link:focus-visible .case__go,
+  .card__link:hover .case__go,
+  .card__link:focus-visible .case__go,
   .case:hover .case__go,
   .case:focus-visible .case__go {
     color: var(--paper-3);
   }
 
-  .flag__link:hover .case__go::before,
-  .flag__link:focus-visible .case__go::before,
+  .card__link:hover .case__go::before,
+  .card__link:focus-visible .case__go::before,
   .case:hover .case__go::before,
   .case:focus-visible .case__go::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
@@ -350,11 +591,11 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
   }
 
   .wk__all {
-    margin-top: clamp(32px, 4vw, 48px);
+    margin-top: clamp(28px, 3.6vw, 44px);
   }
 
-  @media (max-width: 1140px) {
-    .flag__grid {
+  @media (max-width: 1080px) {
+    .wk__leads {
       grid-template-columns: 1fr;
     }
   }
@@ -363,13 +604,14 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
     .body {
       grid-column: 1 / -1;
     }
-
-    .case__fig {
-      padding-left: 0;
-    }
   }
 
   @media (max-width: 767px) {
+    .ledger__cards,
+    .route-box__flow {
+      grid-template-columns: 1fr;
+    }
+
     .case {
       grid-template-columns: 2em minmax(0, 1fr) auto;
       column-gap: 10px;

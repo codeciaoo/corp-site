@@ -1,6 +1,11 @@
 ---
 import Glyph from "./Glyph.astro";
-import { COMPANY, CONTACT_EMAIL, FOOTER_NAV } from "@/data/site";
+import {
+  COMPANY,
+  CONTACT_DESK_LABEL,
+  CONTACT_EMAIL,
+  FOOTER_NAV,
+} from "@/data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -11,6 +16,7 @@ const year = new Date().getFullYear();
       <p class="ft__kicker serif-it">Ciao, Tokyo</p>
       <p class="ft__say">こんにちはも さよならも Ciao</p>
       <p class="ft__mail">
+        <span class="mono ft__desk">{CONTACT_DESK_LABEL}</span>
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
     </div>
@@ -86,7 +92,8 @@ const year = new Date().getFullYear();
     --teal-deep: var(--signal);
     --gl-line: var(--signal);
     --gl-fill: var(--signal);
-    padding: clamp(72px, 8.5vw, 120px) var(--m) 34px;
+    padding: clamp(72px, 8.5vw, 120px) max(var(--m), calc((100% - 1440px) / 2))
+      34px;
     border-top: 1px solid var(--rule-dark);
   }
 
@@ -115,6 +122,15 @@ const year = new Date().getFullYear();
     font-size: var(--fs-h2);
     line-height: 1.4;
     color: var(--ink-dark);
+  }
+
+  .ft__mail {
+    display: grid;
+    gap: 2px;
+  }
+
+  .ft__desk {
+    color: var(--ink-dark-2);
   }
 
   .ft__mail a {

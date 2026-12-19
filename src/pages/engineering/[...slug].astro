@@ -25,6 +25,17 @@ const { Content, headings } = await render(article);
 const toc = headings.filter(heading => heading.depth === 2);
 const displayCategory = normalizeArticleCategory(data.category);
 
+const splitTitle = (title: string): { main: string; sub?: string } => {
+  const idx = title.indexOf(" ");
+  if (idx === -1) return { main: title };
+  return { main: title.slice(0, idx), sub: title.slice(idx + 1) };
+};
+
+const stripLeadingNumber = (text: string): string =>
+  text.replace(/^\d+\.\s*/, "");
+
+const titleParts = splitTitle(data.title);
+
 const formatDate = (date: Date): string => {
   const year = date.getUTCFullYear();
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
@@ -47,7 +58,12 @@ const formatDate = (date: Date): string => {
           <span class="art-sep" aria-hidden="true">/</span>
           <span class="mono">{displayCategory}</span>
         </p>
-        <h1 class="art-ttl">{data.title}</h1>
+        <h1 class="art-ttl">
+          <span class="art-ttl-main">{titleParts.main}</span>
+          {titleParts.sub && (
+            <span class="art-ttl-sub">{titleParts.sub}</span>
+          )}
+        </h1>
         <dl class="art-meta mono">
           <div class="art-meta__item">
             <dt>公開日</dt>
@@ -85,7 +101,7 @@ const formatDate = (date: Date): string => {
                     <span class="mono art-toc__no" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span>{heading.text}</span>
+                    <span>{stripLeadingNumber(heading.text)}</span>
                   </a>
                 </li>
               ))}
@@ -124,7 +140,8 @@ const formatDate = (date: Date): string => {
 
 <style>
   .art-hero {
-    padding: clamp(48px, 6.4vw, 96px) var(--m) clamp(44px, 5vw, 72px);
+    padding: clamp(48px, 6.4vw, 96px) max(var(--m), calc((100% - 1440px) / 2))
+      clamp(44px, 5vw, 72px);
     background: var(--void);
     --sec-bg: var(--void);
     color: var(--ink-dark);
@@ -176,6 +193,8 @@ const formatDate = (date: Date): string => {
   .art-ttl {
     margin-top: clamp(16px, 2vw, 24px);
     max-width: 22em;
+    display: grid;
+    gap: 10px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
@@ -183,6 +202,14 @@ const formatDate = (date: Date): string => {
     line-height: 1.3;
     letter-spacing: var(--ls-display);
     color: var(--ink-dark);
+  }
+
+  .art-ttl-sub {
+    font-family: var(--f-sans);
+    font-size: var(--fs-lead);
+    font-weight: var(--fw-regular);
+    line-height: 1.6;
+    color: var(--ink-dark-2);
   }
 
   .art-meta {

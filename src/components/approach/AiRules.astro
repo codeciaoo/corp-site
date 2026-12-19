@@ -35,6 +35,13 @@ const statement: SayPhrase[] = [
     <div class="rows">
       <NumberedRows items={AI_RULES} label={section.title} />
     </div>
+
+    <p class="ai-policy-link">
+      <a class="link" href="/quality#ai-data">
+        <span class="dot" aria-hidden="true"></span>
+        生成AI利用とデータ管理の条件を見る
+      </a>
+    </p>
   </div>
 </section>
 
@@ -46,6 +53,16 @@ const statement: SayPhrase[] = [
 
   .rows {
     margin-top: clamp(48px, 6vw, 88px);
+  }
+
+  .ai-policy-link {
+    margin-top: 28px;
+  }
+
+  .ai-policy-link :global(.link) {
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
   }
 
   @media (max-width: 899px) {

@@ -59,17 +59,6 @@ const quick = { href: "/contact", label: "相談する" };
         }
       </ul>
 
-      <button
-        class="hd__mode"
-        type="button"
-        aria-pressed="false"
-        aria-label="通常表示と設計線表示を切り替える"
-        data-blueprint-toggle
-      >
-        <span class="hd__mode-dot" aria-hidden="true"></span>
-        <span class="mono" data-mode-label>通常表示</span>
-      </button>
-
       <a
         class="btn hd__cta"
         href="/contact"
@@ -119,7 +108,6 @@ const quick = { href: "/contact", label: "相談する" };
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: var(--ink);
-    view-transition-name: site-header;
     transition:
       background 0.4s var(--ease),
       color 0.4s var(--ease);
@@ -139,7 +127,7 @@ const quick = { href: "/contact", label: "相談する" };
 
   .hd__in {
     height: var(--hd);
-    padding: 0 var(--m);
+    padding: 0 max(var(--m), calc((100% - 1440px) / 2));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -194,47 +182,6 @@ const quick = { href: "/contact", label: "相談する" };
     color: var(--ink-2);
   }
 
-  /* 静かな活版風の「線 / 塗」スイッチ（囲いすぎず、さりげなく） */
-  .hd__mode {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 8px;
-    border: 0;
-    background: transparent;
-    color: var(--ink-2);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.25s var(--ease);
-  }
-
-  .hd__mode:hover,
-  .hd__mode:focus-visible {
-    color: var(--ink);
-  }
-
-  .hd__mode[aria-pressed="true"] {
-    color: var(--teal-deep);
-  }
-
-  .hd.is-dark .hd__mode[aria-pressed="true"] {
-    color: var(--signal);
-  }
-
-  .hd__mode-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--teal);
-    box-shadow: inset 0 0 0 1.25px var(--teal);
-    transition: background 0.25s var(--ease);
-  }
-
-  .hd__mode[aria-pressed="true"] .hd__mode-dot {
-    background: transparent;
-  }
-
   .hd.is-dark .hd__cta {
     color: var(--ink-dark);
     box-shadow: inset 0 0 0 1px var(--signal-dim);
@@ -280,10 +227,6 @@ const quick = { href: "/contact", label: "相談する" };
     .hd__nav,
     .hd__nav ul {
       gap: 16px;
-    }
-
-    .hd__mode {
-      padding: 0 4px;
     }
   }
 
@@ -446,13 +389,6 @@ const quick = { href: "/contact", label: "相談する" };
     .hd__en {
       display: inline;
       margin-left: auto;
-    }
-
-    .hd__mode {
-      margin-top: 20px;
-      justify-content: flex-start;
-      padding: 0;
-      border-bottom: 1px solid var(--rule);
     }
 
     .hd__cta {

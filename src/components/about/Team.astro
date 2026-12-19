@@ -7,6 +7,7 @@ import Role from "@/components/members/Role.astro";
 import Arrow from "@/components/site/Arrow.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import { MEMBERS } from "@/data/members";
+import { TEAM } from "@/data/site";
 ---
 
 <section
@@ -42,21 +43,24 @@ import { MEMBERS } from "@/data/members";
     </a>
 
     <div class="tm__cont" id="continuity">
-      <h3 class="tm__cont-ttl">体制と継続性の考え方</h3>
+      <h3 class="tm__cont-ttl">開発体制と継続性の考え方</h3>
       <p class="tm__cont-lead">
-        少人数の会社でも継続して任せられるよう、特定個人に知識を閉じ込めない運用を徹底しています。
+        {TEAM.partnerSummary}特定個人に知識を閉じ込めない運用を行っています。
       </p>
       <ul class="dots tm__cont-list">
         <li>
-          PM・バックエンド・フロントエンド・AIの専任メンバーを軸に、案件に応じて社員と業務委託パートナーで編成します
+          開発体制は{TEAM.sizeLabel}です。案件の領域と規模に応じてチームを編成します
         </li>
         <li>
           設計書・技術判断記録・自動テスト・手順書・解説動画をリポジトリで一元管理します
         </li>
         <li>
-          担当交代や社内チームへの内製化、他社への引き継ぎが必要になっても、同じ資料と検査基盤から作業を引き継げます
+          資料と検査基盤を共有する運用により、担当交代や社内チームへの内製化、他社への引き継ぎ時にも同じ記録を参照できます
         </li>
       </ul>
+      <p class="tm__cont-note">
+        担当の稼働予定・外部パートナーの参加有無・不在時の連絡経路は、ご提案時に個別にご案内します。
+      </p>
     </div>
   </div>
 </section>
@@ -207,6 +211,14 @@ import { MEMBERS } from "@/data/members";
   .tm__cont-list {
     margin-top: 20px;
     max-width: 44em;
+  }
+
+  .tm__cont-note {
+    margin-top: 16px;
+    max-width: 44em;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-2);
   }
 
   @media (max-width: 899px) {

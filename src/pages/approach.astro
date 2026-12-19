@@ -4,6 +4,7 @@ import Flow from "@/components/approach/Flow.astro";
 import Handover from "@/components/approach/Handover.astro";
 import Index from "@/components/approach/Index.astro";
 import Judgment from "@/components/approach/Judgment.astro";
+import ReservationCrossSection from "@/components/approach/ReservationCrossSection.astro";
 import VerificationStudio from "@/components/approach/VerificationStudio.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -16,7 +17,7 @@ export const prerender = true;
 <Base
   darkHero
   title="開発手法"
-  description="AIエージェントが実装し、独立したAIレビューと自動チェックで検証し、最後に人が確認します。CodeCiaoの開発手法を紹介します。"
+  description="AIエージェントが実装し、会話履歴を共有しない別セッションでの検証と自動チェックを経て、最後に人が確認します。CodeCiaoの開発手法を紹介します。"
 >
   <PageHero
     theme="dark"
@@ -25,8 +26,14 @@ export const prerender = true;
     title={HERO.title}
     lead={HERO.lead}
   >
+    <p class="ap-quick">
+      <a class="link ap-quick__lnk" href="#reservation-check">
+        予約変更の断面検証例を見る
+      </a>
+    </p>
     <Index />
   </PageHero>
+  <ReservationCrossSection />
   <section class="sec sec--ink ap-demo" aria-label="検証工程のインタラクティブ図">
     <div class="ap-demo__in">
       <VerificationStudio />
@@ -48,6 +55,16 @@ export const prerender = true;
 </Base>
 
 <style>
+  .ap-quick {
+    margin-top: 18px;
+  }
+
+  .ap-quick__lnk {
+    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
   .ap-demo {
     padding-top: clamp(56px, 6vw, 88px);
     padding-bottom: clamp(56px, 6vw, 88px);

@@ -87,7 +87,7 @@ const headingId = `h-${project.id}`;
   /* 1 件は、ほかのページの節と同じ扱い。区切りの罫線は画面の幅いっぱい、上下の余白は「前の節の続き」の値 */
   .row {
     --row-pt: var(--sec-y-tight);
-    padding-inline: var(--m);
+    padding-inline: max(var(--m), calc((100% - 1440px) / 2));
     border-top: 1px solid var(--rule);
   }
 

@@ -1,125 +1,76 @@
 ---
-// 02 / できること。
-// 枠だらけのカードをやめ、展覧会の図録のように繊細な罫線と余白だけで組む 4 領域。
+// 02 / 依頼できる範囲。
+// 「新規開発」「移行・刷新」を主力として大きく扱い、
+// 「生成AIの業務組み込み」「AI駆動開発の導入支援」は二次リンクに整理する。
 import Arrow from "@/components/site/Arrow.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import { SERVICES, type Service } from "@/data/home";
 import { getPublishedProjects } from "@/lib/projects";
 
-interface Related {
-  href: string;
-  en: string;
-  text: string;
-}
-
 const projects = await getPublishedProjects();
 
-const relatedOf = (service: Service): Related | undefined => {
-  if (!service.related) return undefined;
-  const { href, label } = service.related;
-  const id = href.match(/^\/projects\/([^/#]+)$/)?.[1];
-  if (id) {
-    const project = projects.find(entry => entry.id === id);
-    if (!project) throw new Error(`できること: 実績 ${id} がありません`);
-    return { href, en: "Work", text: project.data.title };
-  }
-  if (!label) throw new Error(`できること: ${href} のリンクの文字がありません`);
-  return { href, en: "Approach", text: label };
+const linkLabelOf = (service: Service): string => {
+  if (!service.related) return "";
+  if (service.related.label) return service.related.label;
+  const id = service.related.href.match(/^\/projects\/([^/#]+)$/)?.[1];
+  const project = projects.find(entry => entry.id === id);
+  return project ? project.data.title : "詳細を見る";
 };
 
-const items = SERVICES.map((service, index) => ({
-  ...service,
-  index,
-  summary: `${service.body.split("。")[0]}。`,
-  link: relatedOf(service),
-}));
+const primary = SERVICES.slice(0, 2);
+const secondary = SERVICES.slice(2);
 ---
 
-<section class="sec sec--tint grid svs" id="services" aria-labelledby="h-services">
-  <SectionHead no="02" en="Services" title="提供サービス" id="h-services" big />
+<section class="sec grid svs" id="services" aria-labelledby="h-services">
+  <SectionHead no="02" en="Services" title="依頼できる範囲" id="h-services" big />
 
   <div class="body">
-    <p class="sv__pos phrase">
-      複雑な業務システムの開発と刷新を軸に、AI駆動開発の導入支援やSIerとの協業も提供しています。
-    </p>
-    <ol class="sv">
+    <div class="sv">
       {
-        items.map(item => (
-          <li class="sv__col" data-slide-in>
-            <div class="sv__head">
-              <span class="sv__en serif-it">
-                {item.en}
-                <span class="sv__tier mono">
-                  {item.index < 2 ? "/ 主力" : "/ 応用・支援"}
-                </span>
-              </span>
-              <svg
-                class="sv__icon"
-                viewBox="0 0 40 40"
-                fill="none"
-                aria-hidden="true"
-              >
-                {item.index === 0 && (
-                  <g stroke="currentColor" stroke-width="1">
-                    <rect x="6" y="6" width="12" height="12" />
-                    <rect x="22" y="6" width="12" height="12" stroke-dasharray="2 2" />
-                    <rect x="6" y="22" width="12" height="12" stroke-dasharray="2 2" />
-                    <rect x="22" y="22" width="12" height="12" fill="currentColor" />
-                  </g>
-                )}
-                {item.index === 1 && (
-                  <g stroke="currentColor" stroke-width="1">
-                    <circle cx="20" cy="20" r="14" stroke-dasharray="2 3" />
-                    <circle cx="20" cy="20" r="8" />
-                    <circle cx="20" cy="20" r="3" fill="currentColor" />
-                  </g>
-                )}
-                {item.index === 2 && (
-                  <g stroke="currentColor" stroke-width="1">
-                    <circle cx="11" cy="20" r="6" stroke-dasharray="2 2" />
-                    <line x1="17" y1="20" x2="23" y2="20" />
-                    <circle cx="29" cy="20" r="6" fill="currentColor" />
-                  </g>
-                )}
-                {item.index === 3 && (
-                  <g stroke="currentColor" stroke-width="1">
-                    <rect x="7" y="13" width="18" height="18" stroke-dasharray="2 2" />
-                    <rect x="15" y="7" width="18" height="18" fill="var(--paper-2)" />
-                    <path d="M20 16l3.5 3.5 6-7" stroke-width="1.25" />
-                  </g>
-                )}
-              </svg>
-            </div>
-
-            <p class="sv__verb" aria-hidden="true">{item.verb}</p>
-            <h3 class="sv__ttl">
-              <span class="sr">{item.verb} </span>
-              {item.title}
-            </h3>
-            <p class="sv__sum">{item.summary}</p>
-
-            <ul class="tags sv__tags" aria-label="主な技術と内容">
+        primary.map(item => (
+          <article class="sv__col">
+            <p class="sv__tier mono">主力領域</p>
+            <h3 class="sv__ttl">{item.verb}</h3>
+            <p class="sv__sub">{item.title}</p>
+            <p class="sv__body">{item.body.split("。")[0]}。</p>
+            <ul class="tags sv__tags" aria-label="主な技術">
               {item.tags.slice(0, 4).map(tag => <li>{tag}</li>)}
             </ul>
-
-            {item.link && (
-              <a class="sv__link" href={item.link.href}>
-                <span class="sv__lk">
-                  <span class="sv__lk-en serif-it">{item.link.en}</span>
-                  <span class="sv__tx">
-                    <Phrases text={item.link.text} />
-                  </span>
+            {item.related && (
+              <a class="sv__link" href={item.related.href}>
+                <span class="sv__tx">
+                  <Phrases text={linkLabelOf(item)} />
                 </span>
                 <span class="sv__go" aria-hidden="true">
                   <Arrow />
                 </span>
               </a>
             )}
-          </li>
+          </article>
         ))
       }
-    </ol>
+    </div>
+
+    <div class="sv-sub">
+      <p class="sv-sub__head mono">関連支援</p>
+      <ul class="sv-sub__list">
+        {
+          secondary.map(item => (
+            <li>
+              <a class="sv-sub__a" href={item.related?.href ?? "/services#offerings"}>
+                <span class="sv-sub__ttl">{item.title}</span>
+                <span class="sv-sub__desc">{item.body.split("。")[0]}。</span>
+                <span class="sv-sub__arw" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <div class="sv__more">
       <a class="btn btn--lg" href="/services">
         サービス一覧を見る
@@ -127,7 +78,7 @@ const items = SERVICES.map((service, index) => ({
       </a>
       <a class="link sv__q" href="/quality">
         <span class="dot" aria-hidden="true"></span>
-        品質保証の仕組みを見る
+        品質保証とAI利用条件を見る
       </a>
     </div>
   </div>
@@ -139,20 +90,6 @@ const items = SERVICES.map((service, index) => ({
     min-width: 0;
   }
 
-  .sv__pos {
-    margin-bottom: clamp(24px, 3vw, 36px);
-    max-width: 38em;
-    font-size: var(--fs-lead);
-    line-height: var(--lh-lead);
-    color: var(--ink-2);
-  }
-
-  .sv__tier {
-    margin-left: 8px;
-    font-style: normal;
-    color: var(--ink-2);
-  }
-
   .sv {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,56 +99,40 @@ const items = SERVICES.map((service, index) => ({
   .sv__col {
     display: flex;
     flex-direction: column;
-    padding: clamp(28px, 3.2vw, 42px) clamp(24px, 3vw, 36px) clamp(28px, 3vw, 38px) 0;
+    padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 36px)
+      clamp(28px, 3vw, 36px) 0;
     border-bottom: 1px solid var(--rule);
     border-right: 1px solid var(--rule);
   }
 
-  .sv__col:nth-child(even) {
+  .sv__col + .sv__col {
     padding-left: clamp(24px, 3vw, 36px);
     padding-right: 0;
     border-right: 0;
   }
 
-  .sv__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  .sv__tier {
+    color: var(--teal-deep);
   }
 
-  .sv__en {
-    font-size: var(--fs-h4);
-    color: var(--teal);
-  }
-
-  .sv__icon {
-    width: 36px;
-    height: 36px;
-    color: var(--teal);
-    flex: none;
-  }
-
-  .sv__verb {
-    margin-top: clamp(20px, 2.4vw, 30px);
+  .sv__ttl {
+    margin-top: 12px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
     font-size: var(--fs-d3);
-    line-height: 1.1;
+    line-height: 1.15;
     color: var(--ink);
   }
 
-  .sv__ttl {
-    margin-top: 14px;
-    font-feature-settings: "palt";
+  .sv__sub {
+    margin-top: 10px;
     font-weight: var(--fw-bold);
     font-size: var(--fs-h4);
-    line-height: var(--lh-heading);
     color: var(--ink);
   }
 
-  .sv__sum {
+  .sv__body {
     margin-top: 10px;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
@@ -220,7 +141,7 @@ const items = SERVICES.map((service, index) => ({
 
   .sv__tags {
     margin-top: 18px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   .sv__link {
@@ -233,16 +154,6 @@ const items = SERVICES.map((service, index) => ({
     padding-top: 14px;
     border-top: 1px solid var(--rule);
     text-decoration: none;
-  }
-
-  .sv__lk {
-    display: grid;
-    gap: 2px;
-  }
-
-  .sv__lk-en {
-    font-size: var(--fs-caption);
-    color: var(--teal-deep);
   }
 
   .sv__tx {
@@ -279,25 +190,85 @@ const items = SERVICES.map((service, index) => ({
   .sv__go :global(.arw) {
     width: 13px;
     height: 9px;
-    transition: transform 0.45s var(--ease);
   }
 
   .sv__link:hover .sv__go,
-  .sv__link:focus-visible .sv__go,
-  .sv__link:active .sv__go {
+  .sv__link:focus-visible .sv__go {
     color: var(--paper-3);
   }
 
   .sv__link:hover .sv__go::before,
-  .sv__link:focus-visible .sv__go::before,
-  .sv__link:active .sv__go::before {
+  .sv__link:focus-visible .sv__go::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 
-  .sv__link:hover .sv__go :global(.arw),
-  .sv__link:focus-visible .sv__go :global(.arw),
-  .sv__link:active .sv__go :global(.arw) {
-    transform: translateX(3px);
+  /* 二次リンク（応用・支援） */
+  .sv-sub {
+    margin-top: clamp(28px, 3.6vw, 40px);
+  }
+
+  .sv-sub__head {
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+
+  .sv-sub__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    border-top: 1px solid var(--rule);
+  }
+
+  .sv-sub__list li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sv-sub__a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: center;
+    min-height: 64px;
+    padding: 16px 0;
+    text-decoration: none;
+  }
+
+  .sv-sub__ttl {
+    grid-column: 1;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-h4);
+    color: var(--ink);
+  }
+
+  .sv-sub__desc {
+    grid-column: 1;
+    font-size: var(--fs-small);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .sv-sub__arw {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--teal-deep);
+  }
+
+  .sv-sub__arw :global(.arw) {
+    width: 13px;
+    height: 9px;
+    transition: transform 0.4s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .sv-sub__a:hover .sv-sub__ttl {
+      color: var(--teal-deep);
+    }
+
+    .sv-sub__a:hover .sv-sub__arw :global(.arw) {
+      transform: translateX(4px);
+    }
   }
 
   .sv__more {
@@ -319,18 +290,19 @@ const items = SERVICES.map((service, index) => ({
   }
 
   @media (max-width: 767px) {
-    .sv {
+    .sv,
+    .sv-sub__list {
       grid-template-columns: 1fr;
     }
 
     .sv__col,
-    .sv__col:nth-child(even) {
-      padding: 28px 0;
+    .sv__col + .sv__col {
+      padding: 26px 0;
       border-right: 0;
     }
 
-    .sv__verb {
-      font-size: var(--fs-verb);
+    .sv__more .btn {
+      width: 100%;
     }
   }
 </style>

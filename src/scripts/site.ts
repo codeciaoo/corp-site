@@ -2,8 +2,7 @@
 // 1. 線と塗りの状態遷移（Fx）
 // 2. ロゴ字形のばね物理（CIAO）
 // 3. ヘッダー進捗・ダーク/ライト自動切替・メニュー（Focus Trap）
-// 4. 設計 / 検証（Blueprint）モード切替
-// 5. スポットライト追従・数字カウントアップ・スクロール連動
+// 4. スポットライト追従・数字カウントアップ・スクロール連動
 
 const doc = document.documentElement;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -246,50 +245,7 @@ const onScroll = (): void => {
   });
 };
 
-/* ───────── 5. 設計 / 検証（Blueprint）モード切替 ───────── */
-
-const setupBlueprintToggle = (): void => {
-  const buttons = $$<HTMLButtonElement>("[data-blueprint-toggle]");
-  if (buttons.length === 0) return;
-
-  const sync = (isBp: boolean): void => {
-    doc.classList.toggle("is-blueprint", isBp);
-    buttons.forEach(btn => {
-      btn.setAttribute("aria-pressed", String(isBp));
-      const stateNode = $("[data-mode-label]", btn);
-      if (stateNode) stateNode.textContent = isBp ? "設計線表示" : "通常表示";
-    });
-    $$("[data-mode-badge]").forEach(node => {
-      node.textContent = isBp ? "DESIGN / 設計線" : "VERIFIED / 通常表示";
-    });
-    window.dispatchEvent(
-      new CustomEvent("codeciao:mode", { detail: { blueprint: isBp } })
-    );
-  };
-
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      sync(!doc.classList.contains("is-blueprint"));
-    });
-  });
-
-  // キーボードショートカット: B キー（入力欄以外）
-  addEventListener("keydown", event => {
-    if (
-      event.key.toLowerCase() !== "b" ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.altKey
-    ) {
-      return;
-    }
-    const target = event.target as HTMLElement | null;
-    if (target?.closest("input, textarea, select, [contenteditable]")) return;
-    sync(!doc.classList.contains("is-blueprint"));
-  });
-};
-
-/* ───────── 6. モバイルメニュー ───────── */
+/* ───────── 5. モバイルメニュー ───────── */
 
 const setupMenu = (): void => {
   const button = $<HTMLButtonElement>("[data-menu-button]");
@@ -417,7 +373,6 @@ const setupCounters = (): void => {
 const boot = (): void => {
   document.addEventListener("touchstart", () => {}, { passive: true });
   setupMenu();
-  setupBlueprintToggle();
   setupSpotlights();
   setupCounters();
   sizeStrokes();

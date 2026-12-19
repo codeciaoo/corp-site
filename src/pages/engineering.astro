@@ -27,6 +27,12 @@ const categories = [
   ),
 ];
 
+const splitTitle = (title: string): { main: string; sub?: string } => {
+  const idx = title.indexOf(" ");
+  if (idx === -1) return { main: title };
+  return { main: title.slice(0, idx), sub: title.slice(idx + 1) };
+};
+
 const formatDate = (date: Date): string => {
   const year = date.getUTCFullYear();
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
@@ -97,7 +103,12 @@ const formatDate = (date: Date): string => {
                     <span>{article.data.readingTime}</span>
                     <span>{article.data.author}</span>
                   </p>
-                  <h2 class="pub-ttl">{article.data.title}</h2>
+                  <h2 class="pub-ttl">
+                    <span class="pub-ttl-main">{splitTitle(article.data.title).main}</span>
+                    {splitTitle(article.data.title).sub && (
+                      <span class="pub-ttl-sub">{splitTitle(article.data.title).sub}</span>
+                    )}
+                  </h2>
                   <p class="pub-desc">{article.data.description}</p>
                 </div>
                 <span class="pub-go" aria-hidden="true">
@@ -120,7 +131,7 @@ const formatDate = (date: Date): string => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            過去の記事を見る（Zenn）
+            技術ブログを見る（Zenn・過去記事）
             <Arrow />
           </a>
           <a class="link" href="/quality">
@@ -166,7 +177,7 @@ const formatDate = (date: Date): string => {
   .flt {
     background: var(--paper-2);
     border-bottom: 1px solid var(--rule);
-    padding: 0 var(--m);
+    padding: 0 max(var(--m), calc((100% - 1440px) / 2));
   }
 
   .flt__in {
@@ -297,6 +308,8 @@ const formatDate = (date: Date): string => {
   }
 
   .pub-ttl {
+    display: grid;
+    gap: 4px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
@@ -304,6 +317,14 @@ const formatDate = (date: Date): string => {
     line-height: 1.4;
     letter-spacing: var(--ls-heading);
     color: var(--ink);
+  }
+
+  .pub-ttl-sub {
+    font-family: var(--f-sans);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    line-height: 1.55;
+    color: var(--ink-2);
   }
 
   .pub-desc {

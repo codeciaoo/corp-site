@@ -1,16 +1,23 @@
 ---
 import Arrow from "./Arrow.astro";
-import Fx from "./Fx.astro";
+import Phrases from "./Phrases.astro";
 
 interface Props {
   size?: "mega" | "large";
   lead?: string;
+  href?: string;
+  actionLabel?: string;
 }
 
 const DEFAULT_LEAD =
   "要件がまだ固まっていなくても大丈夫です。いまの業務や困りごとをお聞かせください。";
 
-const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
+const {
+  size = "large",
+  lead = DEFAULT_LEAD,
+  href = "/contact",
+  actionLabel = "相談する",
+} = Astro.props;
 ---
 
 <section
@@ -25,13 +32,13 @@ const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
       <span class="mono">お問い合わせ</span>
     </p>
     <h2 class="cta__ttl" id="h-cta">
-      <Fx text="まずは|ご相談から" />
+      <Phrases text="まずは|ご相談から" />
     </h2>
     <div class="cta__row">
       {lead ? <p class="cta__body phrase">{lead}</p> : <span />}
       <div class="cta__act">
-        <a class="btn btn--lg btn--solid" href="/contact">
-          相談する
+        <a class="btn btn--lg btn--solid" href={href}>
+          {actionLabel}
           <Arrow />
         </a>
         <a class="link cta__sub" href="/approach">
@@ -47,7 +54,8 @@ const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
   .cta {
     position: relative;
     overflow: clip;
-    padding: clamp(92px, 11vw, 156px) var(--m) clamp(76px, 8.5vw, 124px);
+    padding: clamp(80px, 9.5vw, 136px) max(var(--m), calc((100% - 1440px) / 2))
+      clamp(68px, 7.5vw, 112px);
     background: var(--void);
     --sec-bg: var(--void);
     border-top: 1px solid var(--rule-dark);
@@ -77,7 +85,7 @@ const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
     font-size: var(--fs-d1);
     line-height: 1.16;
     letter-spacing: var(--ls-display);
-    --st: 55ms;
+    color: var(--ink-dark);
   }
 
   .cta--mega .cta__ttl {

@@ -2,7 +2,7 @@
 // 04 / 会社概要。
 // 事業内容は、トップページの「できること」と同じ 4 項目（クラウド基盤は、移行の項目に含める）。
 import SectionHead from "@/components/site/SectionHead.astro";
-import { COMPANY } from "@/data/site";
+import { COMPANY, TEAM } from "@/data/site";
 
 const BUSINESS: string[] = [
   "業務システム・SaaSの新規開発",
@@ -27,6 +27,7 @@ const ROWS: Row[] = [
   },
   { label: "設立", value: COMPANY.founded },
   { label: "資本金", value: COMPANY.capital },
+  { label: "開発体制", value: TEAM.sizeLabel },
   { label: "代表", value: COMPANY.representative },
 ];
 ---

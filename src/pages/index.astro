@@ -3,7 +3,6 @@ import Approach from "@/components/home/Approach.astro";
 import Engage from "@/components/home/Engage.astro";
 import Hero from "@/components/home/Hero.astro";
 import Services from "@/components/home/Services.astro";
-import Statement from "@/components/home/Statement.astro";
 import Work from "@/components/home/Work.astro";
 import Cta from "@/components/site/Cta.astro";
 import Base from "@/layouts/Base.astro";
@@ -16,10 +15,9 @@ const projects = (await getPublishedProjects()).slice(0, 5);
 
 <Base>
   <Hero />
-  <Statement />
+  <Work projects={projects} />
   <Services />
   <Approach />
-  <Work projects={projects} />
   <Engage />
   <Cta size="mega" />
 </Base>

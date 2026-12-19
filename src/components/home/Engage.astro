@@ -1,15 +1,32 @@
 ---
-// 05 / 契約と開始。飾りすぎず、誠実に伝わる罫線の2列組。
+// 04 / 体制と契約。共通の TEAM データを参照し、契約形態と相談から開始までの流れを簡潔に示す。
 import Arrow from "@/components/site/Arrow.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import { ENGAGEMENTS, FLOW } from "@/data/home";
+import { TEAM } from "@/data/site";
 ---
 
 <section class="sec sec--tint grid" id="engagement" aria-labelledby="h-engage">
-  <SectionHead no="05" en="Engagement" title="契約と開始" id="h-engage" big />
+  <SectionHead no="04" en="Engagement" title="体制と契約" id="h-engage" big />
 
   <div class="body">
-    <p class="eg__head phrase">案件に合わせて選べる2つの契約形態</p>
+    <div class="team-bar">
+      <div class="team-bar__main">
+        <p class="mono team-bar__k">Team / 開発体制</p>
+        <p class="team-bar__ttl">{TEAM.sizeLabel}</p>
+        <p class="team-bar__body">案件に応じてチームを編成し、{TEAM.contactWindow}</p>
+      </div>
+      <div class="team-bar__links">
+        <a class="link" href="/members">
+          <span class="dot" aria-hidden="true"></span>
+          <span>中核メンバーを見る</span>
+        </a>
+        <a class="link" href="/about#continuity">
+          <span class="dot" aria-hidden="true"></span>
+          <span>継続性の考え方</span>
+        </a>
+      </div>
+    </div>
 
     <div class="eg">
       {
@@ -45,8 +62,7 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
             <li class="tl__item">
               <span class="tl__no mono">{String(index + 1).padStart(2, "0")}</span>
               <span class="tl__ttl">{step.title}</span>
-              {index === 2 && <span class="tl__note mono">2日以内</span>}
-              {index === 3 && <span class="tl__note mono">最短1週間</span>}
+              <span class="tl__desc">{step.body}</span>
             </li>
           ))
         }
@@ -54,17 +70,14 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
     </div>
 
     <div class="eg__next">
-      <p class="eg__note phrase">
-        お急ぎの場合は最短1週間で着手できます。
-      </p>
       <div class="eg__acts">
-        <a class="link eg__partner" href="/partners">
-          <span class="dot" aria-hidden="true"></span>
-          <span>ITコンサル・SIerとの協業案内</span>
-        </a>
-        <a class="btn btn--lg" href="/contact">
-          相談・開始の流れを見る
+        <a class="btn btn--lg" href="/partners">
+          協業のご案内を見る
           <Arrow />
+        </a>
+        <a class="link eg__partner" href="/contact">
+          <span class="dot" aria-hidden="true"></span>
+          <span>お問い合わせへ</span>
         </a>
       </div>
     </div>
@@ -77,24 +90,57 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
     min-width: 0;
   }
 
-  .eg__head {
+  .team-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-bottom: clamp(24px, 3vw, 36px);
+  }
+
+  .team-bar__main {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .team-bar__k {
+    color: var(--teal-deep);
+  }
+
+  .team-bar__ttl {
+    margin-top: 8px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
     font-size: var(--fs-d3);
-    line-height: 1.38;
-    letter-spacing: var(--ls-display);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .team-bar__body {
+    margin-top: 10px;
+    max-width: 38em;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  .team-bar__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
   }
 
   .eg {
-    margin-top: clamp(32px, 4.2vw, 52px);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 1px solid var(--ink);
   }
 
   .eg__card {
-    padding: clamp(26px, 3vw, 38px) clamp(24px, 3vw, 36px) clamp(28px, 3vw, 38px) 0;
+    padding: clamp(24px, 2.8vw, 36px) clamp(24px, 3vw, 36px)
+      clamp(24px, 2.8vw, 36px) 0;
     border-right: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
     display: flex;
@@ -126,7 +172,7 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
   }
 
   .eg__ttl {
-    margin-top: 22px;
+    margin-top: 18px;
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
@@ -135,7 +181,7 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
   }
 
   .eg__body {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     color: var(--ink-2);
@@ -143,11 +189,11 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
 
   .eg__points {
     margin-top: auto;
-    padding-top: 22px;
+    padding-top: 18px;
     display: grid;
     gap: 10px;
     font-size: var(--fs-small);
-    line-height: 1.8;
+    line-height: 1.75;
   }
 
   .eg__points li {
@@ -158,7 +204,7 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
   }
 
   .tl {
-    margin-top: clamp(36px, 4.8vw, 56px);
+    margin-top: clamp(32px, 4vw, 48px);
   }
 
   .tl__head {
@@ -200,18 +246,14 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
     line-height: 1.38;
   }
 
-  .tl__note {
-    margin-top: 2px;
-    color: var(--teal-deep);
+  .tl__desc {
+    font-size: var(--fs-caption);
+    line-height: 1.65;
+    color: var(--ink-2);
   }
 
   .eg__next {
-    margin-top: clamp(34px, 4.4vw, 48px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 36px;
+    margin-top: clamp(28px, 3.6vw, 42px);
   }
 
   .eg__acts {
@@ -225,13 +267,6 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
     color: var(--teal-deep);
   }
 
-  .eg__note {
-    max-width: 30em;
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    color: var(--ink-2);
-  }
-
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -243,13 +278,18 @@ import { ENGAGEMENTS, FLOW } from "@/data/home";
   }
 
   @media (max-width: 767px) {
-    .eg {
+    .team-bar__ttl {
+      font-size: var(--fs-h2);
+    }
+
+    .eg,
+    .tl__list {
       grid-template-columns: 1fr;
     }
 
     .eg__card,
     .eg__card + .eg__card {
-      padding: 26px 0;
+      padding: 24px 0;
       border-right: 0;
     }
 

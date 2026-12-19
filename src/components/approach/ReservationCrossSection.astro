@@ -1,0 +1,430 @@
+---
+// /approach 用の断面検証デモ。
+// トップの予約シミュレーションと同じ状態遷移エンジン（src/lib/reservationSim.ts）を使い、
+// 競合時に元予約を先に消してしまう架空の不具合（失敗例）と修正後を、期待値・実際の結果・判定と並べて見せる。
+import SectionHead from "@/components/site/SectionHead.astro";
+
+const ROLES = [
+  { label: "仕様の決定", body: "競合時に元予約を残すなどの業務ルールを人が定義します。" },
+  { label: "実装支援", body: "合意した仕様と例外条件に沿ってAIエージェントが実装案を作成します。" },
+  { label: "機械的な検証", body: "期待値と実際の結果を自動テストで突き合わせ、失敗を見逃さずに止めます。" },
+  { label: "人の承認", body: "業務への影響とテスト結果を確認したうえで担当者が採用を決めます。" },
+];
+---
+
+<section
+  class="sec grid xsec"
+  id="reservation-check"
+  aria-labelledby="h-res-check"
+>
+  <SectionHead
+    no="00"
+    en="Example"
+    title="例外条件の検証例"
+    id="h-res-check"
+  />
+  <div class="body" data-xsec data-mode="buggy">
+    <p class="xsec__lead phrase">
+      トップページの予約変更シミュレーションと同じ3層を、横から見た断面図です。説明用の架空例であり、既存案件のテスト件数とは切り離しています。
+    </p>
+
+    <div class="xsec__bar">
+      <div class="xsec__tabs" role="group" aria-label="検証パターンの切り替え">
+        <button
+          type="button"
+          class="xsec__tab"
+          aria-pressed="true"
+          data-xsec-btn="buggy"
+        >
+          失敗例を見る
+        </button>
+        <button
+          type="button"
+          class="xsec__tab"
+          aria-pressed="false"
+          data-xsec-btn="fixed"
+        >
+          修正後を見る
+        </button>
+      </div>
+      <span class="mono xsec__tag">説明用の架空例 / 15時・個室1へ変更試行時</span>
+    </div>
+
+    <div class="cross" role="img" aria-label="失敗例では競合確認前に14時の元予約が消えてしまい、修正後では14時の元予約が保持される断面図" data-xsec-fig>
+      <div class="cross__axis" aria-hidden="true"></div>
+      <div class="cross__row">
+        <span class="cross__lab mono">予約表</span>
+        <div class="cross__slab">
+          <span class="cell">13:00</span>
+          <span class="cell cell--orig" data-xsec-orig>14:00 元予約</span>
+          <span class="cell cell--try">15:00 変更先</span>
+          <span class="cell">16:00</span>
+        </div>
+      </div>
+      <div class="cross__row">
+        <span class="cross__lab mono">担当者A</span>
+        <div class="cross__slab">
+          <span class="cell">空き</span>
+          <span class="cell cell--orig" data-xsec-orig>予約中</span>
+          <span class="cell cell--open">空き</span>
+          <span class="cell">空き</span>
+        </div>
+      </div>
+      <div class="cross__row">
+        <span class="cross__lab mono">個室1</span>
+        <div class="cross__slab">
+          <span class="cell">空き</span>
+          <span class="cell cell--orig" data-xsec-orig>予約中</span>
+          <span class="cell cell--busy">別予約あり</span>
+          <span class="cell">空き</span>
+        </div>
+      </div>
+    </div>
+
+    <dl class="verdict" aria-live="polite">
+      <div class="verdict__item">
+        <dt class="mono">期待値</dt>
+        <dd>変更先が埋まっているとき、14時・個室1の元予約を残す</dd>
+      </div>
+      <div class="verdict__item">
+        <dt class="mono">実際の結果</dt>
+        <dd data-xsec-actual>14時・個室1の元予約が先に消えた</dd>
+      </div>
+      <div class="verdict__item">
+        <dt class="mono">判定</dt>
+        <dd class="verdict__badge" data-xsec-badge>不合格（元予約を消失）</dd>
+      </div>
+    </dl>
+
+    <ul class="roles">
+      {
+        ROLES.map(role => (
+          <li>
+            <p class="mono roles__k">{role.label}</p>
+            <p class="roles__v">{role.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import {
+    attemptMoveTo15,
+    checkConflictInvariant,
+    createInitialState,
+    type RuleMode,
+  } from "@/lib/reservationSim";
+
+  document.querySelectorAll<HTMLElement>("[data-xsec]").forEach(root => {
+    const btns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-xsec-btn]"),
+    );
+    const actualEl = root.querySelector<HTMLElement>("[data-xsec-actual]");
+    const badgeEl = root.querySelector<HTMLElement>("[data-xsec-badge]");
+    const fig = root.querySelector<HTMLElement>("[data-xsec-fig]");
+    const origCells = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-xsec-orig]"),
+    );
+
+    const show = (mode: RuleMode): void => {
+      root.dataset.mode = mode;
+      const after = attemptMoveTo15(createInitialState(mode), mode);
+      const check = checkConflictInvariant(after);
+
+      btns.forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.xsecBtn === mode));
+      });
+      origCells.forEach((cell, idx) => {
+        if (mode === "buggy") {
+          cell.textContent = idx === 0 ? "14:00 消失" : "消失";
+        } else {
+          cell.textContent = idx === 0 ? "14:00 元予約" : "予約中";
+        }
+      });
+      if (actualEl) actualEl.textContent = check.actual;
+      if (badgeEl) {
+        badgeEl.textContent = check.passed
+          ? "合格（元予約を保持）"
+          : "不合格（元予約を消失）";
+      }
+      if (fig) {
+        fig.setAttribute(
+          "aria-label",
+          check.passed
+            ? "修正後: 15時の個室1が別予約で競合しても、14時の元予約が3層すべてで保持される断面図"
+            : "失敗例: 15時の個室1が別予約で競合した際、14時の元予約が3層すべてから先に消えてしまう断面図",
+        );
+      }
+    };
+
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.xsecBtn === "fixed" ? "fixed" : "buggy";
+        show(mode);
+      });
+    });
+
+    show("buggy");
+  });
+</script>
+
+<style>
+  .xsec {
+    scroll-margin-top: calc(var(--hd) + 48px);
+  }
+
+  .body {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .xsec__lead {
+    max-width: 40em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
+  }
+
+  .xsec__bar {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+
+  .xsec__tabs {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-pill);
+    overflow: hidden;
+  }
+
+  .xsec__tab {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    cursor: pointer;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  .xsec__tab[aria-pressed="true"] {
+    background: var(--void);
+    color: var(--ink-dark);
+  }
+
+  .xsec__tag {
+    color: var(--ink-2);
+  }
+
+  .cross {
+    position: relative;
+    margin-top: 22px;
+    padding: clamp(20px, 2.6vw, 28px);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-sm);
+    display: grid;
+    gap: 20px;
+  }
+
+  /* 軸の線は文字に重ならないよう各行のセル境界（15時側エッジ）に引く */
+  .cross__axis {
+    position: absolute;
+    left: calc(clamp(20px, 2.6vw, 28px) + 74px + 12px + (100% - 2 * clamp(20px, 2.6vw, 28px) - 86px) * 0.5);
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: var(--ochre);
+    pointer-events: none;
+    transition: background 0.3s var(--ease);
+  }
+  [data-mode="fixed"] .cross__axis {
+    background: var(--teal-deep);
+  }
+
+  .cross__row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cross__lab {
+    color: var(--ink);
+  }
+
+  .cross__slab {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    background: var(--paper-3);
+    border: 1px solid rgba(20, 110, 106, 0.38);
+    border-bottom: 4px solid rgba(20, 110, 106, 0.24);
+    border-radius: 3px;
+  }
+
+  .cell {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 4px 6px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-size: var(--fs-caption);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--ink-2);
+    background: var(--paper);
+  }
+
+  .cell--open {
+    border-style: dashed;
+    border-color: rgba(20, 110, 106, 0.45);
+    color: var(--teal-deep);
+  }
+
+  .cell--busy {
+    border-color: var(--ochre);
+    color: var(--ochre);
+    font-weight: var(--fw-bold);
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(142, 86, 36, 0.16),
+      rgba(142, 86, 36, 0.16) 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  }
+
+  .cell--try {
+    border-color: var(--ink);
+    color: var(--ink);
+    font-weight: var(--fw-bold);
+  }
+
+  [data-mode="fixed"] .cell--orig {
+    border: 1.5px solid var(--teal-deep);
+    background: rgba(20, 110, 106, 0.18);
+    color: var(--ink);
+    font-weight: var(--fw-bold);
+  }
+
+  [data-mode="buggy"] .cell--orig {
+    border: 1.5px dashed var(--ochre);
+    background: rgba(142, 86, 36, 0.1);
+    color: var(--ochre);
+    font-weight: var(--fw-bold);
+    text-decoration: line-through;
+  }
+
+  .verdict {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .verdict__item {
+    padding: 16px 16px 16px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .verdict__item + .verdict__item {
+    padding-left: 16px;
+  }
+  .verdict__item:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .verdict dt {
+    color: var(--ink-2);
+  }
+
+  .verdict dd {
+    margin-top: 6px;
+    font-size: var(--fs-small);
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .verdict__badge {
+    font-weight: var(--fw-bold);
+    color: var(--ochre);
+  }
+  [data-mode="fixed"] .verdict__badge {
+    color: var(--teal-deep);
+  }
+
+  .roles {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 28px;
+  }
+
+  .roles li {
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .roles__k {
+    color: var(--teal-deep);
+  }
+
+  .roles__v {
+    margin-top: 6px;
+    font-size: var(--fs-small);
+    line-height: 1.75;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-column: 1 / -1;
+    }
+
+    .verdict,
+    .roles {
+      grid-template-columns: 1fr;
+    }
+
+    .verdict__item,
+    .verdict__item + .verdict__item {
+      padding: 14px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .verdict__item:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cross__row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .cross__axis {
+      display: none;
+    }
+
+    .cell {
+      min-height: 36px;
+      padding: 4px 2px;
+    }
+  }
+</style>

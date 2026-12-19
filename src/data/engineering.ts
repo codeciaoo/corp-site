@@ -19,6 +19,7 @@ export const ARTICLE_CATEGORY_ORDER: string[] = [
 export const ARTICLE_CATEGORY_MAP: Record<string, string> = {
   設計と検証: "AI駆動開発",
   品質ゲート: "テスト・検証",
+  テストと品質: "テスト・検証",
   設計とSSOT: "設計・SSOT",
   設計とDDD: "設計・DDD",
 };

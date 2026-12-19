@@ -15,7 +15,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<dl class="fg" data-reveal>
+<dl class="fg" style={`--fg-cols:${Math.max(1, Math.min(4, items.length))}`} data-reveal>
   {
     items.map((item, index) => (
       <div class="fg__item">
@@ -33,7 +33,7 @@ const { items } = Astro.props;
 <style>
   .fg {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--fg-cols, 4), minmax(0, 1fr));
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--rule);
   }
