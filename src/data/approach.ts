@@ -10,21 +10,19 @@ export interface PageSection {
 }
 
 export const SECTIONS = {
-  lineFill: { no: "01", id: "line-fill", en: "Concept", title: "設計と検証の区分" },
-  flow: { no: "02", id: "flow", en: "Flow", title: "5つの工程" },
+  flow: { no: "01", id: "flow", en: "Flow", title: "5つの工程" },
   ai: {
-    no: "03",
+    no: "02",
     id: "ai",
     en: "AI",
     title: "AIの役割分担",
   },
-  judgment: { no: "04", id: "judgment", en: "Principles", title: "開発の判断基準" },
-  handOver: { no: "05", id: "hand-over", en: "Hand over", title: "引き継ぎ成果物" },
+  judgment: { no: "03", id: "judgment", en: "Principles", title: "開発の判断基準" },
+  handOver: { no: "04", id: "hand-over", en: "Hand over", title: "引き継ぎ成果物" },
 } satisfies Record<string, PageSection>;
 
 /** 目次の並び。`title` の `|` は折り返してよい位置 */
 export const SECTION_LIST: PageSection[] = [
-  SECTIONS.lineFill,
   SECTIONS.flow,
   SECTIONS.ai,
   SECTIONS.judgment,
@@ -61,12 +59,7 @@ export interface SayPhrase {
 export const glyphLevel = (ratio: number): number =>
   Math.min(1, Math.max(0, ratio));
 
-/* ───────── 01 設計と検証の区分 ───────── */
-
-export const LINE_FILL_BODY =
-  "このサイトでは、まだ検証前の設計を線、動作確認が済んだものを塗りで表しています。設計書を書いただけの状態や、AIがコードを生成した直後はまだ未検証です。5つの工程を通過し、担当者が最終確認して初めて完了とみなします。";
-
-/* ───────── 02 5 つの工程 ───────── */
+/* ───────── 01 5 つの工程 ───────── */
 
 export interface FlowStep {
   verb: string;
@@ -142,7 +135,7 @@ export const FLOW_STEPS: FlowStep[] = STEPS.map((step, index) => ({
   ...FLOW_DETAILS[index],
 }));
 
-/* ───────── 03 AI に任せること 任せないこと ───────── */
+/* ───────── 02 AI に任せること 任せないこと ───────── */
 
 export interface Rule {
   title: string;
@@ -164,7 +157,7 @@ export const AI_RULES: Rule[] = [
   },
 ];
 
-/* ───────── 04 開発の判断基準 ───────── */
+/* ───────── 03 開発の判断基準 ───────── */
 
 export const SIMPLE_BODY =
   "機能を足す前に、本当に必要な要件かどうかを確認します。初期リリースに必須でない場合は、次フェーズや運用回避などの選択肢をご提案します。技術選定も流行ではなく、数年後も保守し続けられるかを基準に決めています。";
@@ -172,7 +165,7 @@ export const SIMPLE_BODY =
 export const HONEST_BODY =
   "AIにできることと、人の確認が欠かせない範囲を分けてお伝えします。まだ評価しきれていない点や原因調査中の課題も、隠さず文書に残します。検証段階から、本番移行の計画や切り戻し手順を準備して進めます。";
 
-/* ───────── 05 引き継ぎ成果物 ───────── */
+/* ───────── 04 引き継ぎ成果物 ───────── */
 
 export interface Handover {
   en: string;

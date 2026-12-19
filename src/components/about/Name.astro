@@ -26,15 +26,11 @@ import SectionHead from "@/components/site/SectionHead.astro";
     </p>
 
     <figure class="lg">
-      <p class="lg__top mono" aria-hidden="true">
-        <span>Fig. / Logo</span>
-        <span>Fill / Line</span>
-      </p>
       <div
         class="lg__wm"
         data-glyphs="1.5"
         role="img"
-        aria-label="CodeCiaoのロゴ。CODEは塗り、CIAOは線で描いています"
+        aria-label="CodeCiaoのロゴ"
       >
         <div class="lg__col lg__col--code">
           <div
@@ -49,7 +45,6 @@ import SectionHead from "@/components/site/SectionHead.astro";
             <Glyph name="d" index={2} />
             <Glyph name="e" index={3} />
           </div>
-          <span class="lg__dim"></span>
         </div>
         <div class="lg__col lg__col--ciao">
           <div
@@ -65,23 +60,12 @@ import SectionHead from "@/components/site/SectionHead.astro";
             <Glyph name="a" index={2} />
             <Glyph name="o" index={3} />
           </div>
-          <span class="lg__dim"></span>
         </div>
       </div>
-      <figcaption class="lg__keys mono">
-        <span class="lg__key lg__key--fill">
-          <span class="dot is-on" aria-hidden="true"></span>
-          塗り / 確認済み
-        </span>
-        <span class="lg__key lg__key--line">
-          <span class="dot" aria-hidden="true"></span>
-          線 / 設計・未検証
-        </span>
-      </figcaption>
     </figure>
-    <a class="link lg__more" href="/approach#line-fill">
+    <a class="link lg__more" href="/approach">
       <span class="dot" aria-hidden="true"></span>
-      開発手法と検証の考え方を見る
+      開発手法を見る
     </a>
   </div>
 </section>
@@ -123,19 +107,13 @@ import SectionHead from "@/components/site/SectionHead.astro";
   .lg {
     margin-top: clamp(56px, 7vw, 96px);
     border-top: 1px solid var(--ink);
-  }
-
-  .lg__top {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0 0;
-    color: var(--ink-2);
+    border-bottom: 1px solid var(--rule);
   }
 
   .lg__wm {
     display: flex;
     column-gap: var(--g);
-    padding-top: clamp(32px, 4.4vw, 60px);
+    padding: clamp(36px, 4.8vw, 64px) 0;
   }
 
   .lg__col {
@@ -166,51 +144,8 @@ import SectionHead from "@/components/site/SectionHead.astro";
     margin: 0 -1.5% 0 -1.1%;
   }
 
-  /* 寸法線 */
-  .lg__dim {
-    position: relative;
-    display: block;
-    height: 11px;
-    margin-top: clamp(16px, 2vw, 26px);
-    border-inline: 1px solid var(--ink);
-  }
-
-  .lg__dim::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 5px;
-    height: 1px;
-    background: var(--ink);
-  }
-
-  /* 凡例。「つくり方」の図の凡例と同じ書き方（丸と等幅のラベル）。CODE と CIAO の幅に合わせて置く */
-  .lg__keys {
-    display: flex;
-    column-gap: var(--g);
-    padding: 12px 0 16px;
-    border-bottom: 1px solid var(--rule);
-    color: var(--ink-2);
-  }
-
-  .lg__key {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .lg__key--fill {
-    flex: 742.5 1 0%;
-  }
-
-  .lg__key--line {
-    flex: 638 1 0%;
-  }
-
   .lg__more {
-    margin-top: 12px;
+    margin-top: 16px;
   }
 
   @media (max-width: 899px) {
