@@ -48,7 +48,6 @@ export interface PortfolioProject {
   period: string;
   /** 見出しになるので「、」「。」を付けない。`|` は折り返してよい位置（表示からは取り除く） */
   title: string;
-  industry: string;
   scale: string;
   role: string;
   /** 担当したこと */
@@ -189,7 +188,7 @@ const tahara: Portfolio = {
       position: "ITコンサルタント",
       organization: "コンサルティングファーム",
       description:
-        "官公庁や大手企業向けに、ITコンサルティング・要件定義・PMOを担当しました。",
+        "大手企業向けに、ITコンサルティング・要件定義・PMOを担当しました。",
     },
   ],
   education: [
@@ -210,8 +209,7 @@ const tahara: Portfolio = {
   projects: [
     {
       period: "2025年1月〜2025年5月",
-      title: "AIを搭載したコールセンター向けCRMプラットフォームの開発",
-      industry: "ITサービス",
+      title: "AIを搭載したCRMプラットフォームの開発",
       scale: "開発チーム6名 / 全体10名",
       role: "エンジニア",
       tasks: [
@@ -238,7 +236,6 @@ const tahara: Portfolio = {
     {
       period: "2024年7月〜2024年12月",
       title: "業務管理システムのアプリケーションとインフラの構築",
-      industry: "金融",
       scale: "開発チーム5名 / 全体8名",
       role: "PM / エンジニア",
       tasks: [
@@ -269,8 +266,7 @@ const tahara: Portfolio = {
     },
     {
       period: "2024年7月〜2024年12月",
-      title: "RAGと生成AIを使った製造現場の安全管理システムの開発",
-      industry: "製造",
+      title: "RAGと生成AIを使った安全管理システムの開発",
       scale: "開発チーム2名 / 全体2名",
       role: "PM / エンジニア",
       tasks: [
@@ -292,8 +288,7 @@ const tahara: Portfolio = {
     },
     {
       period: "2024年5月〜2024年8月",
-      title: "建設現場向け|統合管理システムの開発",
-      industry: "建設",
+      title: "現場向け|統合管理システムの開発",
       scale: "開発チーム5名 / 全体5名",
       role: "PM / エンジニア",
       tasks: [
@@ -320,7 +315,6 @@ const tahara: Portfolio = {
     {
       period: "2024年1月〜2024年5月",
       title: "Kubernetesを使ったマルチテナントのクラウドネイティブ基盤の構築",
-      industry: "ITサービス / SaaS",
       scale: "開発チーム5名 / 全体10名",
       role: "クラウドエンジニア",
       tasks: [
@@ -354,7 +348,6 @@ const tahara: Portfolio = {
     {
       period: "2024年1月〜2024年4月",
       title: "自然言語の入力から動画を薦めるシステムの開発",
-      industry: "通信",
       scale: "開発チーム2名 / 全体4名",
       role: "エンジニア",
       tasks: [
@@ -379,15 +372,14 @@ const tahara: Portfolio = {
     },
     {
       period: "2023年11月〜2025年5月",
-      title: "不動産会社と金融機関向け|登記情報システムの開発",
-      industry: "不動産",
+      title: "情報検索システムの開発",
       scale: "開発チーム4名 / 全体6名",
       role: "PM / エンジニア",
       tasks: [
         "ユーザーストーリーの作成と、メンバー向けの開発issueの作成、進捗管理",
         "AWS CDKによるインフラの構築と管理",
         "バックエンドAPIの開発",
-        "pandasを使った登記簿情報の投入スクリプトの作成",
+        "pandasを使ったデータの投入スクリプトの作成",
         "ローカルで実行していたバッチをFargateで実行できるようにする改修",
       ],
       tech: [
@@ -405,11 +397,10 @@ const tahara: Portfolio = {
     {
       period: "2023年9月〜2023年12月",
       title: "EC2からECSへの移行",
-      industry: "不動産",
       scale: "開発チーム2名 / 全体2名",
       role: "PM / エンジニア",
       tasks: [
-        "不動産領域のWebサービスの基盤をEC2からECS Fargateへ移行",
+        "Webサービスの基盤をEC2からECS Fargateへ移行",
         "CloudFormationとCDKを組み合わせたIaCによる環境構築の自動化",
         "CodePipeline、CodeBuild、CodeDeployによるCI/CDパイプラインの構築",
         "ALBとRoute 53を使ったブルーグリーンデプロイの導入",
@@ -437,7 +428,6 @@ const tahara: Portfolio = {
     {
       period: "2023年8月〜2023年11月",
       title: "AWS環境を統合管理する基盤の構築",
-      industry: "通信",
       scale: "開発チーム2名 / 全体2名",
       role: "PM / エンジニア",
       tasks: [
@@ -462,8 +452,7 @@ const tahara: Portfolio = {
     },
     {
       period: "2023年7月〜2023年10月",
-      title: "建設現場向け進捗管理アプリのPoC開発",
-      industry: "建設",
+      title: "現場向け進捗管理アプリのPoC開発",
       scale: "開発チーム4名 / 全体6名",
       role: "PM / エンジニア",
       tasks: [
@@ -491,7 +480,6 @@ const tahara: Portfolio = {
     {
       period: "2023年6月〜2023年9月",
       title: "Kintone上のCRMからSMSを送るプラグインの開発",
-      industry: "通信",
       scale: "開発チーム1名 / 全体3名",
       role: "エンジニア",
       tasks: [
@@ -507,7 +495,6 @@ const tahara: Portfolio = {
     {
       period: "2022年9月〜2023年8月",
       title: "ビデオプレゼンサービスの立ち上げ",
-      industry: "通信",
       scale: "開発チーム5名 / 全体10名",
       role: "PM / エンジニア",
       tasks: [
@@ -535,7 +522,6 @@ const tahara: Portfolio = {
     {
       period: "2022年9月〜2023年8月",
       title: "動画サービスのシステム刷新の支援とWeb開発の進め方の教育支援",
-      industry: "通信",
       scale: "開発チーム4名 / 全体6名",
       role: "PM / エンジニア",
       tasks: [
@@ -561,7 +547,6 @@ const tahara: Portfolio = {
     {
       period: "2022年4月〜2024年3月",
       title: "RCS（SMSの次世代技術）を使ったB2C配信システムの開発と保守",
-      industry: "通信",
       scale: "開発チーム10名 / 全体50名",
       role: "PM / エンジニア",
       tasks: [
@@ -595,14 +580,13 @@ const tahara: Portfolio = {
     {
       period: "2017年4月〜2022年3月",
       title: "コンサルティングファーム|在籍時の案件",
-      industry: "金融 / 医療 / 通信",
       scale: "チーム3〜10名 / 全体1000名",
       role: "コンサルタント / PMO / ITアーキテクト",
       tasks: [
-        "決済サービスの立ち上げプロジェクトのPMO支援とBPR支援",
-        "クレジットカードの基幹システム刷新のPMO支援",
-        "保険代理店の営業のデジタル化の支援",
-        "官公庁が主導する、診断システムのAI化と医療情報を秘匿化して管理する技術を検討するワーキンググループのPMO支援",
+        "新規サービスの立ち上げプロジェクトのPMO支援とBPR支援",
+        "基幹システム刷新のPMO支援",
+        "営業のデジタル化の支援",
+        "AIの活用とデータの秘匿化の技術を検討するワーキンググループのPMO支援",
         "社内コミュニケーションアプリの事業立案と開発支援",
         "PMとPMOの業務",
         "プロジェクト資料の作成（業務一覧、業務フロー、機能一覧、ER図、システム構成図）",
@@ -687,7 +671,7 @@ const ichinose: Portfolio = {
       position: "テックリード",
       organization: "システム開発会社",
       description:
-        "複数案件でテックリードとして技術選定と設計を主導しました。大手人材マッチング基盤や飲食店予約システムの構築も手がけています。",
+        "複数案件でテックリードとして技術選定と設計を主導しました。Webサービスの基盤や予約システムの構築も手がけています。",
     },
     {
       period: "2018年4月〜2021年5月",
@@ -715,8 +699,7 @@ const ichinose: Portfolio = {
   projects: [
     {
       period: "2023年7月〜2023年12月",
-      title: "建設人材の|派遣管理システムの開発",
-      industry: "建設",
+      title: "派遣管理システムの開発",
       scale: "開発チーム3名 / 全体5名",
       role: "フロントエンドリード",
       tasks: [
@@ -740,8 +723,7 @@ const ichinose: Portfolio = {
     },
     {
       period: "2022年10月〜2023年3月",
-      title: "製造業向け|メンテナンス|点検管理システムの開発",
-      industry: "製造",
+      title: "メンテナンス|点検管理システムの開発",
       scale: "開発チーム2名 / 全体4名",
       role: "フルスタックエンジニア",
       tasks: [
@@ -763,8 +745,7 @@ const ichinose: Portfolio = {
     },
     {
       period: "2022年4月〜2022年9月",
-      title: "飲食店の予約と順番管理のアプリケーションの開発",
-      industry: "飲食",
+      title: "予約と順番管理の|アプリケーションの開発",
       scale: "開発チーム5名 / 全体8名",
       role: "フロントエンド開発者",
       tasks: [
@@ -793,7 +774,7 @@ const ichinose: Portfolio = {
 
 const akiyama: Portfolio = {
   slug: "akiyama",
-  lead: "システム開発会社で公共機関向けシステムや不動産データ分析サービスを開発してきました。Python・FastAPIによるバックエンド開発と、機械学習・生成AIを活用したシステム開発が専門です。",
+  lead: "システム開発会社で業務システムやデータ分析サービスを開発してきました。Python・FastAPIによるバックエンド開発と、機械学習・生成AIを活用したシステム開発が専門です。",
   skills: [
     {
       category: "バックエンド開発",
@@ -855,7 +836,7 @@ const akiyama: Portfolio = {
       position: "バックエンドエンジニア",
       organization: "システム開発会社",
       description:
-        "公共機関向けシステムや不動産データ分析サービスの開発を担当しました。",
+        "業務システムやデータ分析サービスの開発を担当しました。",
     },
   ],
   education: [
@@ -878,7 +859,6 @@ const akiyama: Portfolio = {
     {
       period: "2023年9月〜2024年2月",
       title: "機械学習を使った|画像識別システムの開発",
-      industry: "製造",
       scale: "開発チーム3名 / 全体5名",
       role: "リードエンジニア",
       tasks: [
@@ -903,13 +883,12 @@ const akiyama: Portfolio = {
     },
     {
       period: "2023年3月〜2023年8月",
-      title: "越境EC向け|自動化ツールの開発",
-      industry: "EC",
+      title: "業務を自動化する|ツールの開発",
       scale: "開発チーム4名 / 全体7名",
       role: "バックエンドエンジニア",
       tasks: [
         "Pythonを使ったデータ処理システムの開発",
-        "複数の外部APIとの連携（物流、決済、マーケットプレイス）",
+        "複数の外部APIとの連携",
         "自動化処理のスケジューリングシステムの構築",
         "パフォーマンスの最適化とスケーラビリティへの対応",
         "モニタリングと障害対応の仕組みの構築",
@@ -932,7 +911,6 @@ const akiyama: Portfolio = {
     {
       period: "2022年6月〜2022年12月",
       title: "企業向けの|生成AIを使ったシステムの開発",
-      industry: "IT",
       scale: "開発チーム2名 / 全体4名",
       role: "AIエンジニア",
       tasks: [

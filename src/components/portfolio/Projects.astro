@@ -1,5 +1,5 @@
 ---
-// 03 / 担当したプロジェクト。1 件が 1 行。行は左に期間と題、右（8 列目から）に業界・役割・規模。
+// 03 / 担当したプロジェクト。1 件が 1 行。行は左に期間と題、右（8 列目から）に役割・規模。
 // 行を押すと、担当したことと技術が開く（details 要素。JS がなくても開閉できる）。
 // はじめは全部の行を閉じておく。単体で渡すページだけ、はじめから全部開いておく。印刷するときは全部開く。
 // 767px 以下では、件数が多い人は新しい 5 件だけを出し、残りは「ほか◯件を表示」で出す。
@@ -55,10 +55,6 @@ const folded = fold ? projects.length - TOP : 0;
                   <Phrases text={project.title} />
                 </h3>
                 <span class="pj__facts">
-                  <span class="pj__fact">
-                    <span class="mono">業界</span>
-                    <span>{project.industry}</span>
-                  </span>
                   <span class="pj__fact">
                     <span class="mono">役割</span>
                     <span>{project.role}</span>
@@ -301,7 +297,7 @@ const folded = fold ? projects.length - TOP : 0;
     block-size: auto;
   }
 
-  /* ───── 開いた中身。技術は題の下（4 列目から）、担当したことは業界・役割・規模の下（8 列目から） ───── */
+  /* ───── 開いた中身。技術は題の下（4 列目から）、担当したことは役割・規模の下（8 列目から） ───── */
   .pj__more {
     display: grid;
     grid-template-columns: var(--left) minmax(0, 1fr);
@@ -352,7 +348,7 @@ const folded = fold ? projects.length - TOP : 0;
     }
   }
 
-  /* 899px 以下: 期間、題、業界・役割・規模を縦に並べる。開閉の印は右上 */
+  /* 899px 以下: 期間、題、役割・規模を縦に並べる。開閉の印は右上 */
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -373,7 +369,7 @@ const folded = fold ? projects.length - TOP : 0;
       grid-row: 1 / span 2;
     }
 
-    /* 業界・役割・規模は、横に並べる。1 つぶんが入りきらないときは、次の行へ送る */
+    /* 役割・規模は、横に並べる。1 つぶんが入りきらないときは、次の行へ送る */
     .pj__facts {
       grid-column: 1 / -1;
       grid-row: 3;
@@ -391,7 +387,7 @@ const folded = fold ? projects.length - TOP : 0;
     }
   }
 
-  /* 767px 以下: 閉じた行は、期間と題だけ。業界・役割・規模は、開いたときに縦に並べて出す。
+  /* 767px 以下: 閉じた行は、期間と題だけ。役割・規模は、開いたときに縦に並べて出す。
      案内とボタンは 1 行に収める */
   @media (max-width: 767px) {
     .pj__bar {

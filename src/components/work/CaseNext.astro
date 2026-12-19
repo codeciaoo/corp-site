@@ -41,7 +41,7 @@ const gapAfter = (index: number): boolean => {
       }
     </span>
     <span class="nx__meta mono">
-      <span>{data.industry}</span>
+      <span>{data.category}</span>
     </span>
     <span class="nx__go" aria-hidden="true"><Arrow /></span>
   </a>
@@ -65,7 +65,7 @@ const gapAfter = (index: number): boolean => {
     text-transform: none;
   }
 
-  /* 題名、状況と業界、丸い矢印が、1 つのリンクになる */
+  /* 題名、分類、丸い矢印が、1 つのリンクになる */
   .nx__a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

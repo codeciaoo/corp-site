@@ -1,6 +1,6 @@
 ---
 // 実績の一覧の目次。ヒーローの下端に、ラベル「Contents / 目次」と、罫線で区切った 5 行を置く（つくり方のページの目次と同じ組み方）。
-// 12 列のうち、ラベルは 1 列目、番号と題名は 4 列目、状況のピルと業界は 8 列目から始める。
+// 12 列のうち、ラベルは 1 列目、番号と題名は 4 列目、分類は 8 列目から始める。
 // 行を押すと、その案件へ移動する。
 import type { CollectionEntry } from "astro:content";
 
@@ -28,7 +28,7 @@ const titleOf = (title: string): string => title.replace(/\s*\|\s*/g, "");
             </span>
             <span class="cx__ttl">{titleOf(project.data.title)}</span>
             <span class="cx__meta mono">
-              <span>{project.data.industry}</span>
+              <span>{project.data.category}</span>
             </span>
           </a>
         </li>
@@ -114,7 +114,7 @@ const titleOf = (title: string): string => title.replace(/\s*\|\s*/g, "");
     }
   }
 
-  /* 狭い画面: ラベルを上に置く。1 件は、題名の下に状況と業界 */
+  /* 狭い画面: ラベルを上に置く。1 件は、題名の下に分類 */
   @media (max-width: 899px) {
     .cx {
       display: block;

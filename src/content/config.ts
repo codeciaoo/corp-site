@@ -41,7 +41,8 @@ const projects = defineCollection({
      */
     draft: z.boolean().default(false),
     publishedDate: z.date(),
-    industry: z.string(),
+    /** 仕事の種類（業務システム、移行、クラウド基盤、生成AI）。お客様の業界は書かない */
+    category: z.string(),
     role: z.string(),
     period: z.string(),
     /** これまで → これから。置き換えたものが資料で確かめられる案件だけに書く */
