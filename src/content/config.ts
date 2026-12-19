@@ -139,6 +139,22 @@ const projects = defineCollection({
   }),
 });
 
+const articles = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishedDate: z.date(),
+    author: z.string().default("田原 翼"),
+    role: z.string().default("CodeCiao株式会社 代表"),
+    category: z.string(),
+    readingTime: z.string(),
+    tags: z.array(z.string()),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   projects,
+  articles,
 };

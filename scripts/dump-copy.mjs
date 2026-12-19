@@ -15,6 +15,10 @@ const projectSlugs = (await readdir(join(root, "src/content/projects")))
   .filter(name => name.endsWith(".md"))
   .map(name => `/projects/${name.replace(/\.md$/, "")}`)
   .sort();
+const articleSlugs = (await readdir(join(root, "src/content/articles")))
+  .filter(name => name.endsWith(".md"))
+  .map(name => `/engineering/${name.replace(/\.md$/, "")}`)
+  .sort();
 const memberSlugs = (await readdir(join(root, "dist/members"), { withFileTypes: true }))
   .filter(entry => entry.isDirectory())
   .map(entry => `/members/${entry.name}`)
@@ -26,6 +30,7 @@ const ROUTES = [
   "/approach",
   "/quality",
   "/engineering",
+  ...articleSlugs,
   "/projects",
   ...projectSlugs,
   "/partners",

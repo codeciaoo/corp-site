@@ -29,6 +29,7 @@ const ROUTES = [
   "/approach",
   "/quality",
   "/engineering",
+  "/engineering/ai-large-scale-business-system",
   "/projects",
   "/projects/core-saas",
   "/projects/java-migration-tools",

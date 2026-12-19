@@ -41,7 +41,7 @@ export interface PublishingRule {
 export const SECTIONS = [
   { no: "01", href: "#stance", en: "Stance", title: "基本姿勢" },
   { no: "02", href: "#themes", en: "Themes", title: "6つの技術テーマ" },
-  { no: "03", href: "#articles", en: "Articles", title: "連載予定のテーマ" },
+  { no: "03", href: "#articles", en: "Articles", title: "技術記事" },
   { no: "04", href: "#consult", en: "Discuss", title: "技術相談のテーマ" },
   { no: "05", href: "#policy", en: "Policy", title: "発信の方針" },
 ];
@@ -154,36 +154,30 @@ export const THEMES: EngineeringTheme[] = [
 export const ARTICLE_PLANS: ArticlePlan[] = [
   {
     no: "01",
-    title: "大規模業務システムをAIで組むときに停滞する箇所の整理",
-    audience: "VPoE / 開発責任者",
-    summary: "設計書の同時更新、段階実装、自動検査で整合性を保つための視点。",
-  },
-  {
-    no: "02",
     title: "変更を局所化する設計と不変条件・配分方針の分け方",
     audience: "アーキテクト / テックリード",
     summary: "深いモジュールや情報隠蔽の考え方と、部分返品の一般的な業務例によるモデル整理。",
   },
   {
-    no: "03",
+    no: "02",
     title: "自動テストの増加に伴う実行時間・権限検証・階層設計",
     audience: "QA / バックエンド責任者",
     summary: "261から1への削減や25分から2分への短縮に加え、単体・結合・トランザクション検証の役割分担。",
   },
   {
-    no: "04",
+    no: "03",
     title: "会話履歴を分けたAI検証と事実だけの差し戻し手順",
     audience: "AI駆動開発の導入担当",
     summary: "別セッション再実行と7月16.6%・9月9.3%の記録（会話ログを人が分類した値）。",
   },
   {
-    no: "05",
+    no: "04",
     title: "テストで確認することと形式的検証で証明することの違い",
     audience: "設計・検証に関心のあるエンジニア",
     summary: "例示テスト・プロパティベーステスト・ミューテーションテスト・Leanの役割を学ぶ整理ノート。",
   },
   {
-    no: "06",
+    no: "05",
     title: "決定的スクリプトとAIを分けるレガシー移行の設計",
     audience: "SIer / 刷新プロジェクトPM",
     summary: "Java移行支援における読解・集計・変換・突合の切り分け方。",

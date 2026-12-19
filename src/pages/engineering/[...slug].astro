@@ -1,0 +1,396 @@
+---
+import Arrow from "@/components/site/Arrow.astro";
+import Cta from "@/components/site/Cta.astro";
+import Base from "@/layouts/Base.astro";
+import { getPublishedArticles } from "@/lib/articles";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+  const articles = await getPublishedArticles();
+  return articles.map(article => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content, headings } = await render(article);
+const toc = headings.filter(heading => heading.depth === 2);
+
+const formatDate = (date: Date): string => {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${year}.${month}.${day}`;
+};
+---
+
+<Base darkHero title={data.title} description={data.description}>
+  <article class="art">
+    <header class="art-hero sec--ink">
+      <div class="art-hero__in">
+        <a class="link art-back" href="/engineering">
+          <span class="art-back__arw" aria-hidden="true">←</span>
+          技術ノートへ戻る
+        </a>
+        <p class="art-lab">
+          <span class="dot is-on" aria-hidden="true"></span>
+          <span class="serif-it art-en">Engineering</span>
+          <span class="art-sep" aria-hidden="true">/</span>
+          <span class="mono">{data.category}</span>
+        </p>
+        <h1 class="art-ttl">{data.title}</h1>
+        <dl class="art-meta mono">
+          <div class="art-meta__item">
+            <dt>公開日</dt>
+            <dd>
+              <time datetime={data.publishedDate.toISOString().slice(0, 10)}>
+                {formatDate(data.publishedDate)}
+              </time>
+            </dd>
+          </div>
+          <div class="art-meta__item">
+            <dt>著者</dt>
+            <dd>
+              {data.role} {data.author}
+            </dd>
+          </div>
+          <div class="art-meta__item">
+            <dt>読了目安</dt>
+            <dd>{data.readingTime}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="sec grid art-body">
+      {
+        toc.length > 0 && (
+          <aside class="art-toc" aria-label="目次">
+            <p class="mono art-toc__lab">Contents / 目次</p>
+            <ol class="art-toc__list">
+              {toc.map((heading, index) => (
+                <li>
+                  <a class="art-toc__link" href={`#${heading.slug}`}>
+                    <span class="mono art-toc__no" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{heading.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
+
+      <div class="art-prose">
+        <Content />
+
+        <ul class="tags art-tags">
+          {data.tags.map(tag => <li>{tag}</li>)}
+        </ul>
+
+        <div class="art-foot">
+          <a class="link" href="/engineering">
+            技術ノートの一覧を見る
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <Cta lead="複雑な業務システムの開発やAI導入後の品質保証について、お気軽にご相談ください。" />
+</Base>
+
+<style>
+  .art-hero {
+    padding: clamp(48px, 6.4vw, 96px) var(--m) clamp(44px, 5vw, 72px);
+    background: var(--void);
+    --sec-bg: var(--void);
+    color: var(--ink-dark);
+    --ink: var(--ink-dark);
+    --ink-2: var(--ink-dark-2);
+    --rule: var(--rule-dark);
+    --teal: var(--signal);
+    --teal-deep: var(--signal);
+  }
+
+  .art-hero__in {
+    max-width: 1120px;
+  }
+
+  .art-back {
+    color: var(--ink-dark-2);
+    gap: 8px;
+  }
+
+  .art-back:hover,
+  .art-back:focus-visible {
+    color: var(--ink-dark);
+  }
+
+  .art-back__arw {
+    font-size: var(--fs-body);
+    line-height: 1;
+  }
+
+  .art-lab {
+    margin-top: clamp(20px, 2.4vw, 30px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-dark-2);
+  }
+
+  .art-en {
+    font-size: var(--fs-h4);
+    line-height: 1.2;
+    color: var(--signal);
+  }
+
+  .art-sep {
+    opacity: 0.45;
+  }
+
+  .art-ttl {
+    margin-top: clamp(16px, 2vw, 24px);
+    max-width: 22em;
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-d2);
+    line-height: 1.3;
+    letter-spacing: var(--ls-display);
+    color: var(--ink-dark);
+  }
+
+  .art-meta {
+    margin-top: clamp(24px, 3vw, 36px);
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-dark);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+    color: var(--ink-dark-2);
+  }
+
+  .art-meta__item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .art-meta__item dt {
+    color: var(--ink-dark-2);
+  }
+
+  .art-meta__item dd {
+    color: var(--ink-dark);
+  }
+
+  .art-body {
+    align-items: start;
+  }
+
+  .art-toc {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: calc(var(--hd) + 32px);
+    min-width: 0;
+  }
+
+  .art-toc__lab {
+    color: var(--ink-2);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .art-toc__list {
+    margin-top: 6px;
+  }
+
+  .art-toc__list li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .art-toc__link {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: baseline;
+    padding: 12px 0;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.25s linear;
+  }
+
+  .art-toc__link:hover,
+  .art-toc__link:focus-visible {
+    color: var(--ink);
+  }
+
+  .art-toc__no {
+    color: var(--teal);
+  }
+
+  .art-prose {
+    grid-column: 4 / -1;
+    max-width: 44em;
+    min-width: 0;
+  }
+
+  .art-prose :global(h2) {
+    margin-top: clamp(44px, 5vw, 64px);
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+    letter-spacing: var(--ls-heading);
+    color: var(--ink);
+    scroll-margin-top: calc(var(--hd) + 28px);
+  }
+
+  .art-prose :global(h2:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .art-prose :global(p) {
+    margin-top: 18px;
+    font-size: var(--fs-body);
+    line-height: 1.95;
+    color: var(--ink);
+  }
+
+  .art-prose :global(ul),
+  .art-prose :global(ol) {
+    margin-top: 20px;
+    padding-left: 1.4em;
+    display: grid;
+    gap: 10px;
+  }
+
+  .art-prose :global(ul) {
+    list-style: disc;
+  }
+
+  .art-prose :global(ol) {
+    list-style: decimal;
+  }
+
+  .art-prose :global(li) {
+    font-size: var(--fs-body);
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  .art-prose :global(li a) {
+    color: var(--teal-deep);
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .art-prose :global(pre) {
+    margin-top: 22px;
+    padding: 20px 22px;
+    background: var(--void);
+    color: var(--ink-dark);
+    border-radius: var(--r-sm);
+    overflow-x: auto;
+    font-family: var(--f-mono);
+    font-size: var(--fs-small);
+    line-height: 1.75;
+  }
+
+  .art-prose :global(code) {
+    font-family: var(--f-mono);
+    font-size: var(--fs-small);
+    background: var(--paper-2);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .art-prose :global(pre code) {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+  }
+
+  .art-prose :global(table) {
+    margin-top: 24px;
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--ink);
+    font-size: var(--fs-small);
+  }
+
+  .art-prose :global(th),
+  .art-prose :global(td) {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.6;
+  }
+
+  .art-prose :global(th) {
+    font-weight: var(--fw-bold);
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+
+  .art-tags {
+    margin-top: clamp(36px, 4.4vw, 52px);
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .art-foot {
+    margin-top: 20px;
+  }
+
+  .art-foot :global(.arw) {
+    width: 14px;
+    height: 10px;
+    flex: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .art-foot .link:hover :global(.arw) {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .art-toc,
+    .art-prose {
+      grid-column: 1 / -1;
+    }
+
+    .art-toc {
+      position: static;
+      margin-bottom: 36px;
+    }
+
+    .art-prose :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+</style>

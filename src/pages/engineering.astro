@@ -15,8 +15,17 @@ import {
   THEMES,
 } from "@/data/engineering";
 import Base from "@/layouts/Base.astro";
+import { getPublishedArticles } from "@/lib/articles";
 
 export const prerender = true;
+
+const articles = await getPublishedArticles();
+const formatDate = (date: Date): string => {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return `${year}.${month}.${day}`;
+};
 ---
 
 <Base
@@ -126,13 +135,41 @@ export const prerender = true;
     <SectionHead
       no="03"
       en="Articles"
-      title="連載予定のテーマ"
+      title="技術記事"
       id="h-articles"
     />
     <div class="body">
       <p class="lead-copy phrase">
-        これまでの技術記事はZennにまとめています。これからは次のテーマを中心に、自社サイトで設計・検証の記録と学びを順次公開します。
+        これまでの技術記事はZennにまとめています。これからは自社サイトで設計・検証の記録と学びを順次公開します。
       </p>
+      {
+        articles.length > 0 && (
+          <ul class="pub-list">
+            {articles.map((article, index) => (
+              <li>
+                <a class="pub-row" href={`/engineering/${article.id}`}>
+                  <span class="mono pub-no" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div class="pub-main">
+                    <p class="mono pub-meta">
+                      <span>{formatDate(article.data.publishedDate)}</span>
+                      <span>{article.data.category}</span>
+                      <span>{article.data.readingTime}</span>
+                    </p>
+                    <h3 class="pub-ttl">{article.data.title}</h3>
+                    <p class="pub-desc">{article.data.description}</p>
+                  </div>
+                  <span class="pub-go" aria-hidden="true">
+                    <Arrow />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="mono ar-subhead">Upcoming / 今後公開予定のテーマ</p>
       <ul class="ar-list">
         {
           ARTICLE_PLANS.map(article => (
@@ -358,10 +395,87 @@ export const prerender = true;
     color: var(--ink);
   }
 
-  /* 03 連載予定のテーマ */
-  .ar-list {
-    margin-top: clamp(32px, 4vw, 48px);
+  /* 03 技術記事 */
+  .pub-list {
+    margin-top: clamp(28px, 3.6vw, 44px);
     border-top: 1px solid var(--ink-dark);
+  }
+
+  .pub-list li {
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .pub-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    column-gap: var(--g);
+    align-items: center;
+    padding: clamp(24px, 3vw, 34px) 0;
+    text-decoration: none;
+    transition: padding-left 0.45s var(--ease);
+  }
+
+  .pub-row:hover,
+  .pub-row:focus-visible {
+    padding-left: 10px;
+  }
+
+  .pub-no {
+    align-self: start;
+    padding-top: 4px;
+    color: var(--signal);
+  }
+
+  .pub-main {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    color: var(--ink-dark-2);
+  }
+
+  .pub-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+    color: var(--ink-dark);
+  }
+
+  .pub-desc {
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-dark-2);
+  }
+
+  .pub-go {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--signal-dim);
+    color: var(--ink-dark);
+    flex: none;
+  }
+
+  .pub-go :global(.arw) {
+    width: 13px;
+    height: 9px;
+  }
+
+  .ar-subhead {
+    margin-top: clamp(36px, 4.4vw, 52px);
+    color: var(--ink-dark-2);
+  }
+
+  .ar-list {
+    margin-top: 14px;
+    border-top: 1px solid var(--rule-dark);
   }
 
   .ar-row {
@@ -540,6 +654,15 @@ export const prerender = true;
     .pl-card:nth-child(even) {
       padding: 24px 0;
       border-right: 0;
+    }
+
+    .pub-row {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+    }
+
+    .pub-no {
+      display: none;
     }
 
     .ar-row {
