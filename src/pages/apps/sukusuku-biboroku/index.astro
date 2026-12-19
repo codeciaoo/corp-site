@@ -1,5 +1,4 @@
 ---
-// すくすく備忘録の紹介。App Store のマーケティング URL から開く（ナビには出さない）。
 import AppIntro from "@/components/apps/AppIntro.astro";
 import PageHero from "@/components/site/PageHero.astro";
 import PageIndex from "@/components/site/PageIndex.astro";
@@ -27,7 +26,31 @@ const SECTIONS = [
     title="赤ちゃんの|記録を|残す"
     lead={INTRO_LEAD}
   >
+    <figure class="app-hero-photo">
+      <img
+        src="/images/editorial/sukusuku-morning.webp"
+        width="1344"
+        height="756"
+        alt="朝の光が差す木の机に置かれたおくるみと小さな器"
+        fetchpriority="high"
+      />
+    </figure>
     <PageIndex items={SECTIONS} />
   </PageHero>
   <AppIntro />
 </Base>
+
+<style>
+  .app-hero-photo {
+    margin: clamp(32px, 4vw, 52px) 0 0;
+  }
+
+  .app-hero-photo img {
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+  }
+</style>

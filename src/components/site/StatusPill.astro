@@ -1,16 +1,12 @@
 ---
-// 状況のピル。左の輪は、塗りの量で「どこまで動いているか」を示す。
-// 塗るのは確かめたものだけ。リリース前の案件は、輪を塗り切らない。
 import { statusLevel } from "@/lib/status";
 
 interface Props {
   status: string;
-  /** 墨の地の上で使う（紙色のピルにする） */
   invert?: boolean;
 }
 
 const { status, invert = false } = Astro.props;
-// 状況の文言から、塗りの量を決める。どれにも当たらない文言には、輪を出さない
 const level = statusLevel(status);
 ---
 
@@ -27,19 +23,16 @@ const level = statusLevel(status);
   .pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 11px 5px 9px;
-    border-radius: 99px;
-    background: var(--ink);
-    color: var(--paper);
-    letter-spacing: 0.06em;
+    gap: 8px;
+    padding: 4px 0;
+    color: var(--ink);
+    letter-spacing: 0.04em;
     text-transform: none;
     white-space: nowrap;
   }
 
   .pill--inv {
-    background: var(--paper);
-    color: var(--ink);
+    color: var(--ink-dark);
   }
 
   .pill__lv {
@@ -48,7 +41,7 @@ const level = statusLevel(status);
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px var(--teal);
+    box-shadow: inset 0 0 0 1.25px var(--teal);
     overflow: hidden;
   }
 

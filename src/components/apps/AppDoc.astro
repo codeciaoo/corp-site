@@ -31,9 +31,13 @@ const partsOf = (text: string): { text: string; href?: string }[] => {
 
 <div class="sec ad grid">
   <div class="ad__body">
-    <div class="ad__row">
-      <p class="ad__intro t-lead">{intro}</p>
-    </div>
+    {
+      intro && (
+        <div class="ad__row">
+          <p class="ad__intro t-lead">{intro}</p>
+        </div>
+      )
+    }
 
     {
       sections.map((section, index) => (

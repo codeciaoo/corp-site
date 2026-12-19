@@ -11,7 +11,6 @@ import { getPublishedProjects } from "@/lib/projects";
 
 export const prerender = true;
 
-// 実績の一覧（/projects）と同じ順番と番号で、公開する実績を出す（5 件まで）
 const projects = (await getPublishedProjects()).slice(0, 5);
 ---
 

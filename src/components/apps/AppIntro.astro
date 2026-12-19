@@ -142,6 +142,12 @@ import {
     transition: clip-path 0.5s var(--ease);
   }
 
+  .path:hover .path__go,
+  .path:focus-visible .path__go,
+  .path:active .path__go {
+    color: var(--paper-3);
+  }
+
   .path:hover .path__go::before,
   .path:focus-visible .path__go::before,
   .path:active .path__go::before {

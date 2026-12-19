@@ -87,8 +87,13 @@ const VALUES: Value[] = [
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--g);
+    font-family: var(--f-serif);
     font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
+  }
+
+  .vs__in :global(.fx) {
+    --stroke: clamp(0.85px, 0.019em, 1.1px);
   }
 
   .vs__big {

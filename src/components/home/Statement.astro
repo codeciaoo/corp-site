@@ -1,34 +1,317 @@
 ---
-import BeforeAfterList from "@/components/site/BeforeAfterList.astro";
+// 01 / 迎えると見送る。
+// 和紙の台帳（これまで）の上に、深い松煙墨の図版（これから）を重ね、
+// 繊細な1本の仕切りを左右に動かして見比べられる、静かなインタラクティブ見開き。
+import Arrow from "@/components/site/Arrow.astro";
 import Fx from "@/components/site/Fx.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import { BEFORE_AFTER } from "@/data/home";
+
+const items = BEFORE_AFTER.filter(item => !item.draft);
+const cleanText = (value: string): string => value.replace(/\|/g, "");
 ---
 
-<section class="sec grid" aria-labelledby="h-ciao">
+<section class="sec grid st" id="ciao" aria-labelledby="h-ciao">
   <SectionHead no="01" en="Ciao" title="迎えると見送る" id="h-ciao" big />
+
   <div class="body">
-    <p class="statement">
+    <p class="st__head">
       <span class="ph">新しい仕組みを</span><span class="ph"
-        ><Fx text="迎える" delay={200} />と</span
+        ><Fx text="迎える" delay={180} />と</span
       >
       <span class="ph">これまでのやり方が</span><span class="ph"
         ><Fx
-            text="終わり"
-            mode="goodbye"
-            delay={500}
-            class="fx--quiet-sm"
-          />ます</span
+          text="終わり"
+          mode="goodbye"
+          delay={440}
+          class="fx--quiet-sm"
+        />ます</span
       >
     </p>
-    <p class="sub phrase">
+
+    <p class="st__lead phrase">
       CodeCiaoは、紙の日報やExcelの集計、自分たちでは直せないシステムを置き換えてきました。新しいシステムをつくる仕事には、これまでのやり方を終わらせる仕事が必ずついてきます。CodeCiaoは、つくる仕事と終わらせる仕事の両方を担当します。
     </p>
-    <div class="list">
-      <BeforeAfterList items={BEFORE_AFTER.filter(item => !item.draft)} />
+
+    <div class="morph" data-morph>
+      <div class="morph__tabs" role="tablist" aria-label="置き換えの事例">
+        {
+          items.map((item, index) => (
+            <button
+              class="morph__tab"
+              type="button"
+              role="tab"
+              id={`morph-tab-${index}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`morph-panel-${index}`}
+              data-morph-tab={index}
+            >
+              <span class="mono morph__tab-no">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="morph__tab-f">{item.field}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="morph__stage">
+        {
+          items.map((item, index) => (
+            <div
+              class:list={["morph__panel", { "is-active": index === 0 }]}
+              role="tabpanel"
+              id={`morph-panel-${index}`}
+              aria-labelledby={`morph-tab-${index}`}
+              hidden={index !== 0}
+              data-morph-panel={index}
+            >
+              <div class="morph__viewport" data-morph-viewport>
+                <div class="morph__layer morph__before">
+                  <div class="morph__tag">
+                    <i class="morph__dot"></i>
+                    <span class="serif-it morph__en">Goodbye</span>
+                    <span class="mono">/ これまで</span>
+                  </div>
+                  <svg
+                    class="morph__svg"
+                    viewBox="0 0 640 240"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    {index === 0 && (
+                      <g stroke="currentColor" stroke-width="1">
+                        <rect x="44" y="34" width="118" height="148" stroke-dasharray="3 3" opacity="0.7" />
+                        <line x1="60" y1="64" x2="146" y2="64" opacity="0.45" />
+                        <line x1="60" y1="88" x2="132" y2="88" opacity="0.45" />
+                        <line x1="60" y1="112" x2="140" y2="112" opacity="0.45" />
+                        <line x1="60" y1="136" x2="116" y2="136" opacity="0.45" />
+                        <rect x="206" y="54" width="146" height="114" stroke-dasharray="3 3" opacity="0.7" />
+                        <line x1="206" y1="84" x2="352" y2="84" opacity="0.4" />
+                        <line x1="254" y1="54" x2="254" y2="168" opacity="0.4" />
+                        <line x1="302" y1="54" x2="302" y2="168" opacity="0.4" />
+                        <line x1="206" y1="114" x2="352" y2="114" opacity="0.4" />
+                        <line x1="206" y1="142" x2="352" y2="142" opacity="0.4" />
+                        <path d="M162 110 H206" stroke-dasharray="2 3" opacity="0.6" />
+                        <circle cx="436" cy="112" r="42" stroke-dasharray="4 4" opacity="0.5" />
+                        <line x1="352" y1="112" x2="394" y2="112" stroke-dasharray="2 3" opacity="0.5" />
+                      </g>
+                    )}
+                    {index === 1 && (
+                      <g stroke="currentColor" stroke-width="1">
+                        <rect x="86" y="42" width="154" height="148" stroke-dasharray="4 4" opacity="0.7" />
+                        <rect x="114" y="70" width="98" height="92" opacity="0.45" />
+                        <rect x="304" y="46" width="124" height="36" stroke-dasharray="3 3" opacity="0.6" />
+                        <rect x="304" y="98" width="124" height="36" stroke-dasharray="3 3" opacity="0.6" />
+                        <rect x="304" y="150" width="124" height="36" stroke-dasharray="3 3" opacity="0.6" />
+                        <line x1="240" y1="116" x2="304" y2="116" stroke-dasharray="2 3" opacity="0.5" />
+                        <rect x="474" y="74" width="112" height="84" stroke-dasharray="3 3" opacity="0.45" />
+                      </g>
+                    )}
+                    {index === 2 && (
+                      <g stroke="currentColor" stroke-width="1">
+                        <rect x="74" y="54" width="136" height="122" stroke-dasharray="4 4" opacity="0.7" />
+                        <line x1="96" y1="84" x2="188" y2="84" opacity="0.45" />
+                        <line x1="96" y1="108" x2="174" y2="108" opacity="0.45" />
+                        <line x1="96" y1="132" x2="182" y2="132" opacity="0.45" />
+                        <circle cx="320" cy="115" r="48" stroke-dasharray="4 4" opacity="0.65" />
+                        <circle cx="320" cy="115" r="14" opacity="0.45" />
+                        <line x1="210" y1="115" x2="272" y2="115" stroke-dasharray="2 3" opacity="0.5" />
+                        <line x1="368" y1="115" x2="430" y2="115" stroke-dasharray="2 3" opacity="0.5" />
+                        <rect x="430" y="66" width="132" height="98" stroke-dasharray="4 4" opacity="0.5" />
+                      </g>
+                    )}
+                  </svg>
+                  <p class="morph__cap">
+                    <span class="morph__field mono">{item.field}</span>
+                    <span class="morph__title-b">{cleanText(item.before)}</span>
+                  </p>
+                </div>
+
+                <div class="morph__layer morph__after">
+                  <div class="morph__tag">
+                    <i class="morph__dot is-solid"></i>
+                    <span class="serif-it morph__en">Hello</span>
+                    <span class="mono">/ これから</span>
+                  </div>
+                  <svg
+                    class="morph__svg"
+                    viewBox="0 0 640 240"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    {index === 0 && (
+                      <g>
+                        <rect x="52" y="54" width="144" height="124" rx="2" fill="rgba(130,194,186,0.12)" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="80" cy="82" r="6" fill="#82c2ba" />
+                        <line x1="98" y1="82" x2="170" y2="82" stroke="#f2ede3" stroke-width="1.5" opacity="0.8" />
+                        <rect x="74" y="106" width="98" height="10" rx="1" fill="#82c2ba" opacity="0.35" />
+                        <rect x="74" y="128" width="76" height="10" rx="1" fill="#82c2ba" opacity="0.24" />
+                        <rect x="74" y="150" width="88" height="10" rx="1" fill="#82c2ba" opacity="0.18" />
+                        <line x1="196" y1="116" x2="262" y2="116" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="320" cy="116" r="50" fill="rgba(130,194,186,0.08)" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="320" cy="116" r="24" fill="#82c2ba" opacity="0.22" />
+                        <circle cx="320" cy="116" r="7" fill="#82c2ba" />
+                        <line x1="370" y1="116" x2="436" y2="116" stroke="#82c2ba" stroke-width="1.2" />
+                        <rect x="436" y="54" width="148" height="54" rx="2" fill="rgba(130,194,186,0.14)" stroke="#82c2ba" stroke-width="1.2" />
+                        <line x1="462" y1="81" x2="556" y2="81" stroke="#f2ede3" stroke-width="1.5" opacity="0.8" />
+                        <rect x="436" y="124" width="148" height="54" rx="2" fill="rgba(130,194,186,0.14)" stroke="#82c2ba" stroke-width="1.2" />
+                        <line x1="462" y1="151" x2="548" y2="151" stroke="#f2ede3" stroke-width="1.5" opacity="0.8" />
+                      </g>
+                    )}
+                    {index === 1 && (
+                      <g>
+                        <circle cx="320" cy="116" r="68" fill="rgba(130,194,186,0.07)" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="320" cy="116" r="22" fill="#82c2ba" />
+                        <circle cx="320" cy="48" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <circle cx="379" cy="82" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <circle cx="379" cy="150" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <circle cx="320" cy="184" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <circle cx="261" cy="150" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <circle cx="261" cy="82" r="13" fill="#171a19" stroke="#82c2ba" stroke-width="1.4" />
+                        <line x1="126" y1="116" x2="246" y2="116" stroke="#82c2ba" stroke-width="1" opacity="0.5" />
+                        <line x1="394" y1="116" x2="514" y2="116" stroke="#82c2ba" stroke-width="1" opacity="0.5" />
+                      </g>
+                    )}
+                    {index === 2 && (
+                      <g>
+                        <rect x="52" y="72" width="106" height="86" rx="2" fill="rgba(130,194,186,0.1)" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="105" cy="115" r="11" fill="none" stroke="#82c2ba" stroke-width="1.5" />
+                        <line x1="158" y1="115" x2="206" y2="115" stroke="#82c2ba" stroke-width="1.2" />
+                        <rect x="206" y="52" width="116" height="126" rx="2" fill="rgba(130,194,186,0.14)" stroke="#82c2ba" stroke-width="1.2" />
+                        <path d="M250 100 l9 9 l18 -18" stroke="#82c2ba" stroke-width="2" fill="none" />
+                        <rect x="230" y="132" width="68" height="8" rx="1" fill="#f2ede3" opacity="0.45" />
+                        <rect x="230" y="148" width="48" height="8" rx="1" fill="#82c2ba" opacity="0.35" />
+                        <line x1="322" y1="115" x2="370" y2="115" stroke="#82c2ba" stroke-width="1.2" />
+                        <rect x="370" y="72" width="106" height="86" rx="2" fill="rgba(130,194,186,0.2)" stroke="#82c2ba" stroke-width="1.2" />
+                        <path d="M406 115 l11 11 l22 -22" stroke="#82c2ba" stroke-width="2" fill="none" />
+                        <line x1="476" y1="115" x2="520" y2="115" stroke="#82c2ba" stroke-width="1.2" />
+                        <circle cx="552" cy="115" r="28" fill="#82c2ba" />
+                        <path d="M541 115 l8 8 l14 -14" stroke="#171a19" stroke-width="2.4" fill="none" />
+                      </g>
+                    )}
+                  </svg>
+                  <p class="morph__cap">
+                    <span class="morph__field mono">{item.field}</span>
+                    <span class="morph__title-a">{cleanText(item.after)}</span>
+                  </p>
+                </div>
+
+                <div class="morph__rail" aria-hidden="true">
+                  <span class="morph__handle">⇄</span>
+                </div>
+                <label class="sr" for={`morph-range-${index}`}>
+                  {item.field}の比較位置
+                </label>
+                <input
+                  id={`morph-range-${index}`}
+                  class="morph__range"
+                  type="range"
+                  min="4"
+                  max="96"
+                  value="52"
+                  data-morph-range
+                />
+              </div>
+
+              <div class="morph__foot">
+                <div class="morph__mobile-caps">
+                  <p class="morph__mc">
+                    <span class="mono">これまで</span>
+                    <span>{cleanText(item.before)}</span>
+                  </p>
+                  <p class="morph__mc is-after">
+                    <span class="mono">これから</span>
+                    <span>{cleanText(item.after)}</span>
+                  </p>
+                </div>
+                <p class="morph__hint">中央の仕切りを左右に動かして見比べられます</p>
+                <a class="link morph__go" href={item.href}>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>詳細を読む</span>
+                  <Arrow />
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-morph]");
+  if (root) {
+    const tabs = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-morph-tab]")
+    );
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-morph-panel]")
+    );
+
+    const setSplit = (viewport: HTMLElement, pct: number): void => {
+      const clamped = Math.min(96, Math.max(4, pct));
+      viewport.style.setProperty("--split", `${clamped.toFixed(1)}%`);
+      const range = viewport.querySelector<HTMLInputElement>("[data-morph-range]");
+      if (range) range.value = String(Math.round(clamped));
+    };
+
+    const activate = (index: number): void => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        const show = i === index;
+        panel.hidden = !show;
+        panel.classList.toggle("is-active", show);
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(index));
+      tab.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = (index + 1) % tabs.length;
+          activate(next);
+          tabs[next].focus();
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          const prev = (index - 1 + tabs.length) % tabs.length;
+          activate(prev);
+          tabs[prev].focus();
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLElement>("[data-morph-viewport]").forEach(vp => {
+      setSplit(vp, 52);
+      const range = vp.querySelector<HTMLInputElement>("[data-morph-range]");
+      range?.addEventListener("input", () => setSplit(vp, Number(range.value)));
+
+      let dragging = false;
+      const move = (clientX: number): void => {
+        const rect = vp.getBoundingClientRect();
+        if (!rect.width) return;
+        setSplit(vp, ((clientX - rect.left) / rect.width) * 100);
+      };
+
+      vp.addEventListener("pointerdown", event => {
+        if ((event.target as Element).closest("a")) return;
+        dragging = true;
+        move(event.clientX);
+      });
+      addEventListener("pointermove", event => {
+        if (dragging) move(event.clientX);
+      });
+      addEventListener("pointerup", () => {
+        dragging = false;
+      });
+    });
+  }
+</script>
 
 <style>
   .body {
@@ -36,37 +319,305 @@ import { BEFORE_AFTER } from "@/data/home";
     min-width: 0;
   }
 
-  .statement {
+  .st__head {
+    font-family: var(--f-serif);
     font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     font-size: var(--fs-d3);
-    line-height: 1.4;
+    line-height: 1.42;
     letter-spacing: var(--ls-display);
-    max-width: 17em;
+    max-width: 18em;
   }
 
-  .statement .ph {
+  .st__head .ph {
     display: inline-block;
   }
 
-  .sub {
-    margin-top: 28px;
-    max-width: 36em;
+  .st__lead {
+    margin-top: 24px;
+    max-width: 38em;
     font-size: var(--fs-lead);
-    line-height: 1.95;
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
   }
 
-  .list {
-    margin-top: clamp(56px, 7vw, 96px);
+  .morph {
+    margin-top: clamp(44px, 5.2vw, 72px);
+  }
+
+  .morph__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 0 0;
+  }
+
+  .morph__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: color 0.3s var(--ease);
+  }
+
+  .morph__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .morph__tab:hover {
+    color: var(--ink);
+  }
+
+  .morph__tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .morph__tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .morph__tab-no {
+    color: var(--teal);
+  }
+
+  .morph__tab-f {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+  }
+
+  .morph__stage {
+    margin-top: 24px;
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+
+  .morph__viewport {
+    --split: 52%;
+    position: relative;
+    height: clamp(320px, 40vw, 410px);
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+
+  .morph__layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(22px, 3vw, 36px);
+  }
+
+  .morph__before {
+    background: var(--paper-2);
+    color: var(--ink-2);
+  }
+
+  .morph__after {
+    background: var(--void);
+    color: var(--ink-dark);
+    clip-path: inset(0 0 0 var(--split));
+  }
+
+  .morph__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+  }
+
+  .morph__en {
+    font-size: var(--fs-h4);
+    line-height: 1.1;
+  }
+
+  .morph__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.25px currentColor;
+  }
+
+  .morph__dot.is-solid {
+    background: var(--signal);
+    box-shadow: none;
+  }
+
+  .morph__after .morph__tag {
+    color: var(--signal);
+  }
+
+  .morph__svg {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: auto;
+  }
+
+  .morph__cap {
+    display: grid;
+    gap: 4px;
+    max-width: 24em;
+  }
+
+  .morph__after .morph__cap {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .morph__field {
+    opacity: 0.72;
+  }
+
+  .morph__title-b {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-regular);
+    line-height: 1.38;
+    color: var(--ink-2);
+  }
+
+  .morph__title-a {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-medium);
+    line-height: 1.35;
+    color: var(--ink-dark);
+  }
+
+  .morph__rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 1px;
+    background: var(--signal);
+    pointer-events: none;
+  }
+
+  .morph__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--paper-3);
+    color: var(--void);
+    border: 1px solid var(--teal);
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-small);
+    box-shadow: 0 6px 20px rgba(25, 24, 22, 0.16);
+  }
+
+  .morph__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+  }
+
+  .morph__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding: 12px clamp(20px, 3vw, 32px);
+    background: var(--paper-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .morph__mobile-caps {
+    display: none;
+  }
+
+  .morph__hint {
+    font-size: var(--fs-caption);
+    color: var(--ink-2);
+  }
+
+  .morph__go {
+    color: var(--teal-deep);
+  }
+
+  .morph__go :global(.arw) {
+    width: 13px;
+    height: 9px;
   }
 
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
     }
+  }
 
-    .sub {
+  @media (max-width: 767px) {
+    .morph__tabs {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .morph__tab {
+      width: 100%;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .morph__tab:last-child {
+      border-bottom: 0;
+    }
+
+    .morph__viewport {
+      height: 250px;
+    }
+
+    .morph__cap {
+      display: none;
+    }
+
+    .morph__mobile-caps {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .morph__mc {
+      display: grid;
+      gap: 2px;
+      font-family: var(--f-serif);
       font-size: var(--fs-body);
+      color: var(--ink-2);
+    }
+
+    .morph__mc.is-after {
+      color: var(--teal-deep);
+      font-weight: var(--fw-medium);
     }
   }
 </style>

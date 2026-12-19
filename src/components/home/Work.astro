@@ -1,10 +1,13 @@
 ---
+// 04 / 実績。
+// 繊細な罫線と余白で組んだ図録レイアウト。
+// 主力 SaaS（開発中）の約190画面は、和紙に押したような19×10の輪の図で表現する。
 import Arrow from "@/components/site/Arrow.astro";
 import Figures from "@/components/site/Figures.astro";
-import Bars from "@/components/work/Bars.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import StatusPill from "@/components/site/StatusPill.astro";
+import Bars from "@/components/work/Bars.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -13,29 +16,68 @@ interface Props {
 
 const { projects } = Astro.props;
 const [flagship, ...rest] = projects;
+const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
 ---
 
-<section class="sec sec--tint grid wk" aria-labelledby="h-work">
+<section class="sec grid wk" id="work" aria-labelledby="h-work">
   <SectionHead no="04" en="Work" title="実績" id="h-work" big />
+
   <div class="body">
     <article class="flag">
-      <p class="flag__top mono">
-        <span aria-hidden="true">01</span>
-        <StatusPill status={flagship.data.status} />
-        <span>{flagship.data.industry}</span>
-      </p>
-      <h3 class="flag__ttl">
-        <a class="flag__link" href={`/projects/${flagship.id}`}>
-          <span class="flag__tx">
-            <Phrases text={flagship.data.title} />
-          </span>
-          <span class="case__go" aria-hidden="true">
-            <Arrow />
-          </span>
-        </a>
-      </h3>
-      <p class="flag__sum phrase">{flagship.data.summary}</p>
-      {flagship.data.figures && <Figures items={flagship.data.figures} />}
+      <div class="flag__grid">
+        <div class="flag__left">
+          <p class="flag__top mono">
+            <span aria-hidden="true">01</span>
+            <StatusPill status={flagship.data.status} />
+            <span>{flagship.data.industry}</span>
+          </p>
+          <h3 class="flag__ttl">
+            <a class="flag__link" href={`/projects/${flagship.id}`}>
+              <span class="flag__tx">
+                <Phrases text={flagship.data.title} />
+              </span>
+              <span class="case__go" aria-hidden="true">
+                <Arrow />
+              </span>
+            </a>
+          </h3>
+          <p class="flag__sum phrase">{flagship.data.summary}</p>
+        </div>
+
+        <figure class="plate" data-constel>
+          <figcaption class="plate__head mono">
+            <span>Fig. / 設計書にある画面 約190</span>
+            <span class="plate__read" data-constel-read>開発中</span>
+          </figcaption>
+          <div
+            class="plate__grid"
+            role="img"
+            aria-label="設計書にある約190画面を、点1つを1画面として19列10行に並べた図。リリース前のため、点はすべて線で描いています。"
+          >
+            {
+              nodes.map(n => (
+                <span
+                  class="plate__node"
+                  data-node={n}
+                  style={`--col:${(n - 1) % 19};--row:${Math.floor((n - 1) / 19)}`}
+                />
+              ))
+            }
+          </div>
+          <p class="plate__cap">
+            <i class="plate__ic" aria-hidden="true"></i>
+            <span class="mono">開発中（リリース前）のため線は中抜き</span>
+          </p>
+        </figure>
+      </div>
+
+      {
+        flagship.data.figures && (
+          <div class="flag__figs">
+            <Figures items={flagship.data.figures} />
+          </div>
+        )
+      }
     </article>
 
     <ul class="cases">
@@ -59,7 +101,6 @@ const [flagship, ...rest] = projects;
                 <Arrow />
               </span>
             </a>
-            {/* 帯の図（承認済みの数字）がある案件は、行の直下に一覧と同じ図を置く。図はリンクの外 */}
             {project.data.bars && (
               <div class="case__fig">
                 <Bars data={project.data.bars} size="sm" />
@@ -70,21 +111,64 @@ const [flagship, ...rest] = projects;
       }
     </ul>
 
-    <a class="btn btn--lg" href="/projects">
+    <a class="btn btn--lg wk__all" href="/projects">
       実績をすべて見る
       <Arrow />
     </a>
   </div>
 </section>
 
-<style>
-  .wk {
-    --sec-bg: var(--paper-2);
-  }
+<script>
+  const box = document.querySelector<HTMLElement>("[data-constel]");
+  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const read = box.querySelector<HTMLElement>("[data-constel-read]");
+    const nodes = Array.from(box.querySelectorAll<HTMLElement>("[data-node]"));
+    const grid = box.querySelector<HTMLElement>(".plate__grid");
 
+    const ripple = (cx: number, cy: number): void => {
+      nodes.forEach(node => {
+        const col = Number(node.style.getPropertyValue("--col"));
+        const row = Number(node.style.getPropertyValue("--row"));
+        const d = Math.hypot(col - cx, row - cy);
+        const hit = Math.max(0, 1 - d / 3.8);
+        node.style.setProperty("--h", hit.toFixed(2));
+      });
+    };
+
+    grid?.addEventListener("pointermove", event => {
+      const rect = grid.getBoundingClientRect();
+      const cx = ((event.clientX - rect.left) / rect.width) * 18;
+      const cy = ((event.clientY - rect.top) / rect.height) * 9;
+      ripple(cx, cy);
+      const col = Math.min(18, Math.max(0, Math.round(cx)));
+      const row = Math.min(9, Math.max(0, Math.round(cy)));
+      const num = row * 19 + col + 1;
+      if (read) read.textContent = `No. ${String(num).padStart(3, "0")}`;
+    });
+
+    grid?.addEventListener("pointerleave", () => {
+      nodes.forEach(node => node.style.setProperty("--h", "0"));
+      if (read) read.textContent = "開発中";
+    });
+  }
+</script>
+
+<style>
   .body {
     grid-column: 4 / -1;
     min-width: 0;
+  }
+
+  .flag {
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .flag__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 3.6vw, 52px);
+    align-items: start;
   }
 
   .flag__top {
@@ -93,55 +177,99 @@ const [flagship, ...rest] = projects;
     align-items: center;
     gap: 8px 16px;
     color: var(--ink-2);
-    text-transform: none;
   }
 
   .flag__ttl {
     margin-top: 20px;
+    font-family: var(--f-serif);
     font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     font-size: var(--fs-d3);
-    line-height: 1.4;
+    line-height: 1.36;
     letter-spacing: var(--ls-display);
   }
 
-  .flag__tx {
-    max-width: 16em;
-  }
-
-  /* 題名と、行の右端の丸い矢印が、1 つのリンクになる（02 以降の行と同じ形） */
   .flag__link {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--g);
-    align-items: center;
+    column-gap: 16px;
+    align-items: start;
     text-decoration: none;
   }
 
-  .flag__link:hover .case__go::before,
-  .flag__link:focus-visible .case__go::before,
-  .flag__link:active .case__go::before,
-  .case:active .case__go::before {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-
   .flag__sum {
-    margin-top: 22px;
-    max-width: 38em;
+    margin-top: 20px;
     font-size: var(--fs-body);
-    line-height: 1.95;
+    line-height: var(--lh-body);
+    color: var(--ink-2);
   }
 
-  .flag :global(.fg) {
-    margin-top: clamp(36px, 4.6vw, 60px);
+  /* 活版印刷の点図版のような静かな佇まい */
+  .plate {
+    margin: 0;
+    padding: 20px 22px;
+    background: var(--paper-2);
+    border-radius: var(--r-sm);
+  }
+
+  .plate__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+  }
+
+  .plate__read {
+    color: var(--teal-deep);
+  }
+
+  .plate__grid {
+    display: grid;
+    grid-template-columns: repeat(19, minmax(0, 1fr));
+    gap: clamp(3px, 0.45vw, 6px);
+    cursor: crosshair;
+  }
+
+  .plate__node {
+    --h: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--teal);
+    background: rgba(20, 110, 106, calc(var(--h) * 0.48));
+    transform: scale(calc(1 + var(--h) * 0.22));
+    transition:
+      transform 0.25s var(--ease),
+      background 0.25s var(--ease);
+  }
+
+  .plate__cap {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-2);
+  }
+
+  .plate__ic {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.25px solid var(--teal);
+    flex: none;
+  }
+
+  .flag__figs {
+    margin-top: clamp(32px, 4vw, 48px);
   }
 
   .cases {
-    margin-top: clamp(56px, 7vw, 96px);
+    margin-top: clamp(44px, 6vw, 76px);
     border-top: 1px solid var(--ink);
   }
 
-  /* 区切りの罫線は行（li）に引く。帯の図がある行は、図の下に罫線が来る */
   .cases__item {
     border-bottom: 1px solid var(--rule);
   }
@@ -151,14 +279,18 @@ const [flagship, ...rest] = projects;
     grid-template-columns: 40px minmax(0, 1fr) auto;
     column-gap: var(--g);
     align-items: center;
-    padding: 22px 0 20px;
+    padding: 24px 0 22px;
     text-decoration: none;
-    transition: padding 0.5s var(--ease);
+    transition: padding-left 0.45s var(--ease);
   }
 
-  /* 図は題名と同じ列から始める（番号の列 40px ＋ 溝） */
+  .case:hover,
+  .case:focus-visible {
+    padding-left: 10px;
+  }
+
   .case__fig {
-    padding: 8px 0 clamp(28px, 3vw, 40px) calc(40px + var(--g));
+    padding: 6px 0 clamp(26px, 3vw, 36px) calc(40px + var(--g));
   }
 
   .case__no {
@@ -167,36 +299,38 @@ const [flagship, ...rest] = projects;
 
   .case__main {
     display: grid;
-    gap: 4px;
+    gap: 6px;
   }
 
   .case__ttl {
+    font-family: var(--f-serif);
     font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     font-size: var(--fs-h3);
     line-height: var(--lh-heading);
-    letter-spacing: var(--ls-heading);
   }
 
   .case__meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
-    margin-top: 4px;
+    gap: 6px 14px;
     color: var(--ink-2);
   }
 
   .case__go {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px var(--teal);
+    box-shadow: inset 0 0 0 1px var(--teal-deep);
+    color: var(--ink);
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    flex: none;
+    transition: color 0.35s var(--ease);
   }
 
   .case__go::before {
@@ -204,37 +338,45 @@ const [flagship, ...rest] = projects;
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--teal);
+    background: var(--teal-deep);
     clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
     transition: clip-path 0.5s var(--ease);
   }
 
+  .flag__link:hover .case__go,
+  .flag__link:focus-visible .case__go,
+  .case:hover .case__go,
+  .case:focus-visible .case__go {
+    color: var(--paper-3);
+  }
+
+  .flag__link:hover .case__go::before,
+  .flag__link:focus-visible .case__go::before,
   .case:hover .case__go::before,
   .case:focus-visible .case__go::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 
-  .case:hover,
-  .case:focus-visible {
-    padding-left: 12px;
-  }
-
   .case__go :global(.arw) {
-    width: 14px;
-    height: 10px;
+    width: 13px;
+    height: 9px;
   }
 
-  .body > .btn {
+  .wk__all {
     margin-top: clamp(32px, 4vw, 48px);
+  }
+
+  @media (max-width: 1140px) {
+    .flag__grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
     }
-  }
 
-  @media (max-width: 899px) {
     .case__fig {
       padding-left: 0;
     }
@@ -246,16 +388,13 @@ const [flagship, ...rest] = projects;
       column-gap: 10px;
     }
 
-    /* 番号は、題名の 1 行目にそろえる（題名が 2 行になると、真ん中では浮いて見える） */
     .case__no {
       align-self: start;
-      padding-top: calc(
-        (var(--fs-h3) * var(--lh-heading) - var(--fs-label) * 1.5) / 2
-      );
+      padding-top: 6px;
     }
 
-    .case__fig {
-      padding: 4px 0 28px;
+    .wk__all {
+      width: 100%;
     }
   }
 </style>

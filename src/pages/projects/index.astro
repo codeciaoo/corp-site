@@ -10,14 +10,17 @@ export const prerender = true;
 
 const projects = await getPublishedProjects();
 const number = (index: number): string => String(index + 1).padStart(2, "0");
+const statuses = Array.from(new Set(projects.map(p => p.data.status)));
 ---
 
 <Base
+  darkHero
   title="実績"
   description="CodeCiaoがつくってきたシステムを、置き換えたものと進め方と一緒に紹介します。"
 >
   <div class="top">
     <PageHero
+      theme="dark"
       en="Work"
       label="実績"
       title="これまでと これから"
@@ -27,7 +30,39 @@ const number = (index: number): string => String(index + 1).padStart(2, "0");
     </PageHero>
   </div>
 
-  <ul class="rows">
+  <div class="flt" data-filter-bar>
+    <div class="flt__in">
+      <p class="flt__lab mono">Filter / 状況で絞る</p>
+      <div class="flt__btns" role="group" aria-label="状況の絞り込み">
+        <button
+          class="flt__btn"
+          type="button"
+          aria-pressed="true"
+          data-filter="all"
+        >
+          <span>すべて</span>
+          <span class="mono flt__cnt">{projects.length}</span>
+        </button>
+        {
+          statuses.map(status => (
+            <button
+              class="flt__btn"
+              type="button"
+              aria-pressed="false"
+              data-filter={status}
+            >
+              <span>{status}</span>
+              <span class="mono flt__cnt">
+                {projects.filter(p => p.data.status === status).length}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <ul class="rows" data-filter-list>
     {
       projects.map((project, index) => (
         <CaseRow project={project} no={number(index)} lead={index === 0} />
@@ -40,8 +75,30 @@ const number = (index: number): string => String(index + 1).padStart(2, "0");
   />
 </Base>
 
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-filter-bar]");
+  const list = document.querySelector<HTMLElement>("[data-filter-list]");
+  if (bar && list) {
+    const btns = Array.from(
+      bar.querySelectorAll<HTMLButtonElement>("[data-filter]")
+    );
+    const items = Array.from(
+      list.querySelectorAll<HTMLElement>("[data-status]")
+    );
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filter ?? "all";
+        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        items.forEach(item => {
+          const match = key === "all" || item.dataset.status === key;
+          item.hidden = !match;
+        });
+      });
+    });
+  }
+</script>
+
 <style>
-  /* 見出しの 1 句目「これまでと、」は、塗りが上へ抜けて線が残る。2 句目「これから。」は、線に塗りが満ちる */
   .top :global(.fx .ph:first-child) {
     --top: var(--lo);
     --bot: var(--lo);
@@ -57,11 +114,9 @@ const number = (index: number): string => String(index + 1).padStart(2, "0");
     --bot: var(--hi);
   }
 
-  /* --fs-d1 が 48px を下回る幅（648px 以下）では、1 句目を線の文字にしない。
-     細い字と補足の色で控えめに置く（線の文字は、小さいと画数の多い字がつぶれる） */
   @media (max-width: 648px) {
     .top :global(.fx .ph:first-child .ch) {
-      color: var(--ink-2);
+      color: var(--ink-dark-2);
       font-weight: var(--fw-regular);
       -webkit-text-stroke-width: 0;
     }
@@ -72,5 +127,82 @@ const number = (index: number): string => String(index + 1).padStart(2, "0");
     }
   }
 
-  /* 5 件の一覧。1 件目だけ墨の地（左右の余白と、上下の余白は、行のほうで取る） */
+  .flt {
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 var(--m);
+  }
+
+  .flt__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 28px;
+  }
+
+  .flt__lab {
+    padding: 14px 0;
+    color: var(--ink-2);
+  }
+
+  .flt__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  .flt__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 52px;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-regular);
+    cursor: pointer;
+    transition: color 0.3s var(--ease);
+  }
+
+  .flt__btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .flt__btn:hover {
+    color: var(--ink);
+  }
+
+  .flt__btn[aria-pressed="true"] {
+    color: var(--ink);
+    font-weight: var(--fw-bold);
+  }
+
+  .flt__btn[aria-pressed="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .flt__btn[aria-pressed="true"] .flt__cnt {
+    color: var(--teal-deep);
+  }
+
+  .flt__cnt {
+    color: var(--ink-2);
+  }
+
+  .rows :global(.row[hidden]) {
+    display: none;
+  }
 </style>

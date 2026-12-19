@@ -1,14 +1,10 @@
 // サイトで実際に使う文字だけを抜き出した Web フォントを生成する。
-// 和文フォントは全グリフだと 1 書体 600KB〜1MB あるため、src/ 配下の文字を走査して
-// 必要な字だけのサブセットにし、src/assets/fonts/ とフォント定義の CSS を書き出す。
-// （public/ ではなく src/assets/ に置く。ファイル名のハッシュ付けと配信は Vite に任せる）
-//
-// 和文の各書体は 2 つに分ける:
-//   critical … 最初の画面（ヘッダー、各ページ冒頭の見出しとリード）で使う字
-//   rest     … それ以外の字。必要になったときに読み込まれる
-// こうすると、最初の画面の文字は小さなファイルだけで確定する。
-// preload はしない。CSS を HTML に埋め込んでいるのでフォントの取得はすぐ始まり、
-// preload すると最初の描画（FCP）を待たせるだけになる（Lighthouse で計測して外した）。
+// 書体構成（和文の品格と現代的な読みやすさの両立）:
+//   - Shippori Mincho（見出し・言い切り。東京築地活版製造所に着想を得た明朝体）
+//   - Newsreader Variable（欧文ディスプレイ・イタリック）
+//   - Noto Sans JP（本文・UI）
+//   - Inter Variable（欧文本文・数字）
+//   - Geist Mono Variable（控えめな番号・図版ラベル）
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,36 +14,29 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(root, "src");
 const OUT_DIR = join(root, "src", "assets", "fonts");
 const CSS_OUT = join(root, "src", "styles", "fonts.generated.css");
-// 最初の画面に出ない字のフォントは、別の CSS に分けて、あとから読み込む（Base.astro）。
-// 全部を同時に読むと、遅い回線で帯域を取り合い、最初の画面の字が出るのが遅れる（LCP が 2.5 秒を超えた）
 const CSS_REST_OUT = join(root, "src", "styles", "fonts.rest.generated.css");
 
 const TEXT_EXT = new Set([".astro", ".ts", ".md", ".json"]);
-// メンバーのポートフォリオは別の書体（システムフォント）で組むので、走査から外す
 const SKIP_DIRS = [];
 
-// 最初の画面に出る文字の出どころ
 const CRITICAL_FILES = [
   "src/components/home/Hero.astro",
   "src/components/site/Header.astro",
   "src/data/site.ts",
 ];
 const PAGE_HERO_TAG = /<PageHero\b[\s\S]*?>/g;
-// 詳細ページの冒頭（PageHero を使わず、データから組むもの）に出る、大きい字の項目。
-// リードや要約まで入れると、最初に読むフォントが大きくなりすぎるので、見出しになる項目だけにする
+const TITLE_ATTR = /\btitle="([^"]*)"/g;
+const FX_TEXT_ATTR = /<Fx\b[^>]*\btext="([^"]*)"/g;
 const CRITICAL_LINES = [
-  // 実績: frontmatter の題名、状況、これまで、これから
   { dir: "src/content/projects", pattern: /^(title|status|before|after):.*$/gm },
-  // 採用: 職種の見出しと区分
-  { file: "src/data/careers.ts", pattern: /^\s*(heading|kind):.*$/gm },
-  // メンバー: 氏名と役割
   { file: "src/data/members.ts", pattern: /^\s*(name|role):.*$/gm },
 ];
 
 const ASCII =
   " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-const LATIN = `${ASCII} ©·×—–‘’“”…→←↑↓↗`;
-const LATIN_RANGE = "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2026";
+const LATIN = `${ASCII}\u00A0©·×—–‘’“”…→←↑↓↗⇄`;
+const LATIN_RANGE =
+  "U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2026, U+2190-2193, U+2197, U+21C4";
 
 const isAscii = ch => ch <= "\u007f";
 
@@ -56,23 +45,46 @@ async function walk(dir, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) await walk(path, out);
-    else if (TEXT_EXT.has(extname(entry.name)) && !entry.name.includes(".generated.")) out.push(path);
+    else if (TEXT_EXT.has(extname(entry.name)) && !entry.name.includes(".generated.")) {
+      out.push(path);
+    }
   }
   return out;
 }
 
-const nonAscii = text => [...text].filter(ch => !isAscii(ch) && ch !== "﻿");
+const nonAscii = text => [...text].filter(ch => !isAscii(ch) && ch !== "\uFEFF");
+
+const stripNoise = text =>
+  text
+    .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|\s)\/\/.*$/gm, "$1");
 
 async function collect() {
   const all = new Set();
   const critical = new Set();
+  const minchoCritical = new Set();
   for (const file of await walk(SRC_DIR)) {
     const text = await readFile(file, "utf8");
     nonAscii(text).forEach(ch => all.add(ch));
-    for (const tag of text.match(PAGE_HERO_TAG) ?? []) nonAscii(tag).forEach(ch => critical.add(ch));
+    for (const tag of text.match(PAGE_HERO_TAG) ?? []) {
+      nonAscii(tag).forEach(ch => critical.add(ch));
+      for (const m of tag.matchAll(TITLE_ATTR)) {
+        nonAscii(m[1]).forEach(ch => minchoCritical.add(ch));
+      }
+    }
+    for (const m of text.matchAll(FX_TEXT_ATTR)) {
+      nonAscii(m[1]).forEach(ch => minchoCritical.add(ch));
+    }
   }
+  nonAscii("こんにちは新しい仕組みさよならこれまでのやり方まずはから").forEach(ch =>
+    minchoCritical.add(ch),
+  );
   for (const file of CRITICAL_FILES) {
-    nonAscii(await readFile(join(root, file), "utf8")).forEach(ch => critical.add(ch));
+    nonAscii(stripNoise(await readFile(join(root, file), "utf8"))).forEach(ch =>
+      critical.add(ch),
+    );
   }
   for (const source of CRITICAL_LINES) {
     const files = source.file
@@ -80,14 +92,24 @@ async function collect() {
       : (await readdir(join(root, source.dir))).map(name => join(root, source.dir, name));
     for (const file of files) {
       const text = await readFile(file, "utf8");
-      for (const line of text.match(source.pattern) ?? []) nonAscii(line).forEach(ch => critical.add(ch));
+      for (const line of text.match(source.pattern) ?? []) {
+        nonAscii(line).forEach(ch => critical.add(ch));
+        if (source.dir === "src/content/projects" && line.startsWith("title:")) {
+          nonAscii(line).forEach(ch => minchoCritical.add(ch));
+        }
+      }
     }
   }
   const rest = [...all].filter(ch => !critical.has(ch));
-  return { critical: [...critical].sort(), rest: rest.sort() };
+  const minchoRest = [...all].filter(ch => !minchoCritical.has(ch));
+  return {
+    critical: [...critical].sort(),
+    rest: rest.sort(),
+    minchoCritical: [...minchoCritical].sort(),
+    minchoRest: minchoRest.sort(),
+  };
 }
 
-/** 文字の並びを unicode-range の表記（連続する符号位置はまとめる）にする */
 function toUnicodeRange(chars) {
   const points = [...new Set(chars.map(ch => ch.codePointAt(0)))].sort((a, b) => a - b);
   const ranges = [];
@@ -104,12 +126,13 @@ function toUnicodeRange(chars) {
   }
   ranges.push([start, previous]);
   const hex = value => value.toString(16).toUpperCase();
-  return ranges.map(([from, to]) => (from === to ? `U+${hex(from)}` : `U+${hex(from)}-${hex(to)}`)).join(", ");
+  return ranges
+    .map(([from, to]) => (from === to ? `U+${hex(from)}` : `U+${hex(from)}-${hex(to)}`))
+    .join(", ");
 }
 
-const { critical, rest } = await collect();
+const { critical, rest, minchoCritical, minchoRest } = await collect();
 
-// 和文は Noto Sans JP の 2 つの太さだけ（本文 400、見出しと強調 700）。欧文は Inter が受け持つ
 const JP_FONTS = [
   {
     family: "Noto Sans JP",
@@ -123,20 +146,35 @@ const JP_FONTS = [
     file: "@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff2",
     name: "noto-sans-jp-700",
   },
+  {
+    family: "Shippori Mincho",
+    weight: 500,
+    file: "@fontsource/shippori-mincho/files/shippori-mincho-japanese-500-normal.woff2",
+    name: "shippori-mincho-500",
+  },
 ];
 
 const LATIN_FONTS = [
   {
     family: "Inter",
     weight: "400 700",
+    style: "normal",
     file: "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
     name: "inter",
-    // 和文に欧文書体の字幅が混ざらないよう、欧文の範囲だけに当てる
+    unicodeRange: LATIN_RANGE,
+  },
+  {
+    family: "Newsreader",
+    weight: "400 600",
+    style: "italic",
+    file: "@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
+    name: "newsreader-italic",
     unicodeRange: LATIN_RANGE,
   },
   {
     family: "Geist Mono",
     weight: "400 500",
+    style: "normal",
     file: "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2",
     name: "geist-mono",
     unicodeRange: LATIN_RANGE,
@@ -148,7 +186,17 @@ const written = new Set();
 const faces = [];
 const restFaces = [];
 
-async function emit({ family, weight, name, source, text, options = {}, unicodeRange, deferred = false }) {
+async function emit({
+  family,
+  weight,
+  style = "normal",
+  name,
+  source,
+  text,
+  options = {},
+  unicodeRange,
+  deferred = false,
+}) {
   const subset = await subsetFont(source, text, { targetFormat: "woff2", ...options });
   const fileName = `${name}.woff2`;
   written.add(fileName);
@@ -157,7 +205,7 @@ async function emit({ family, weight, name, source, text, options = {}, unicodeR
     [
       "@font-face {",
       `  font-family: "${family}";`,
-      "  font-style: normal;",
+      `  font-style: ${style};`,
       `  font-weight: ${weight};`,
       "  font-display: swap;",
       `  src: url("../assets/fonts/${fileName}") format("woff2");`,
@@ -167,25 +215,28 @@ async function emit({ family, weight, name, source, text, options = {}, unicodeR
       .filter(Boolean)
       .join("\n"),
   );
-  console.log(`${name.padEnd(28)} ${(subset.length / 1024).toFixed(1).padStart(7)} KB`);
+  console.log(`${name.padEnd(32)} ${(subset.length / 1024).toFixed(1).padStart(7)} KB`);
 }
 
 for (const font of JP_FONTS) {
   const source = await readFile(join(root, "node_modules", font.file));
+  const isMincho = font.family === "Shippori Mincho";
+  const crit = isMincho ? minchoCritical : critical;
+  const defer = isMincho ? minchoRest : rest;
   await emit({
     ...font,
     name: `${font.name}-critical`,
     source,
-    text: critical.join(""),
-    unicodeRange: toUnicodeRange(critical),
+    text: crit.join(""),
+    unicodeRange: toUnicodeRange(crit),
   });
-  if (rest.length > 0) {
+  if (defer.length > 0) {
     await emit({
       ...font,
       name: `${font.name}-rest`,
       source,
-      text: rest.join(""),
-      unicodeRange: toUnicodeRange(rest),
+      text: defer.join(""),
+      unicodeRange: toUnicodeRange(defer),
       deferred: true,
     });
   }

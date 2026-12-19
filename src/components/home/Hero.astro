@@ -1,49 +1,83 @@
 ---
+// トップページの冒頭。
+// 温かな和紙の面に、静かな等高線・水紋のキャンバスと、
+// しっぽり明朝 × Newsreader の組版、和紙と青磁ガラスの静物写真を配する。
+import Arrow from "@/components/site/Arrow.astro";
 import Fx from "@/components/site/Fx.astro";
 import Glyph from "@/components/site/Glyph.astro";
-
-const columns = Array.from({ length: 12 }, (_, index) => index);
 ---
 
 <section class="hero" data-hero aria-label="CodeCiao">
-  <div class="hero__grid" aria-hidden="true">
-    {columns.map(index => <i style={`--k:${index}`} />)}
-  </div>
+  <canvas class="hero__canvas" data-ink-canvas aria-hidden="true"></canvas>
 
   <div class="hero__in">
-    <h1 class="hero__h1">
-      <span class="pair" data-hero-part>
-        <span class="pair__lab mono" aria-hidden="true">
-          <span class="pair__ic is-solid"></span>
-          Hello / Ciao, new systems.
-        </span>
-        <Fx
-          class="pair__jp"
-          text="こんにちは 新しい仕組み"
-          mode="hello"
-          reveal={false}
-        />
-      </span>
-      <span class="pair" data-hero-part>
-        <span class="pair__lab mono" aria-hidden="true">
-          <span class="pair__ic"></span>
-          Goodbye / Ciao, old ways.
-        </span>
-        <Fx
-          class="pair__jp"
-          text="さよなら これまでのやり方"
-          mode="goodbye"
-          reveal={false}
-        />
-      </span>
-    </h1>
+    <div class="hero__top">
+      <div class="hero__copy">
+        <h1 class="hero__h1">
+          <span class="pair" data-hero-part>
+            <span class="pair__lab" aria-hidden="true">
+              <span class="pair__ic is-solid"></span>
+              <span class="serif-it pair__en">Hello</span>
+              <span class="pair__sep">/</span>
+              <span class="mono">新しい仕組み</span>
+            </span>
+            <Fx
+              class="pair__jp"
+              text="こんにちは 新しい仕組み"
+              mode="hello"
+              reveal={false}
+            />
+          </span>
+          <span class="pair" data-hero-part>
+            <span class="pair__lab" aria-hidden="true">
+              <span class="pair__ic"></span>
+              <span class="serif-it pair__en">Goodbye</span>
+              <span class="pair__sep">/</span>
+              <span class="mono">これまでのやり方</span>
+            </span>
+            <Fx
+              class="pair__jp"
+              text="さよなら これまでのやり方"
+              mode="goodbye"
+              reveal={false}
+            />
+          </span>
+        </h1>
 
-    <p class="hero__lead phrase">
-      Ciao（チャオ）は出会いにも別れにも使うイタリア語のあいさつです。CodeCiaoは、紙やExcel、手作業で続けてきた業務を、長く使えるシステムに置き換えるソフトウェア会社です。
-    </p>
+        <p class="hero__lead phrase">
+          Ciao（チャオ）は出会いにも別れにも使うイタリア語のあいさつです。複雑な業務システムを、AIで、速く、確かにつくる。設計から自動検証まで仕組みにし、長く使える形で届けます。
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--lg btn--solid" href="/contact">
+            相談する
+            <Arrow />
+          </a>
+          <a class="link hero__sub" href="#approach">
+            <span class="dot" aria-hidden="true"></span>
+            つくり方を読む
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__photo" data-slide-in>
+        <img
+          src="/images/editorial/hero-material.webp"
+          srcset="/images/editorial/hero-material-sm.webp 720w, /images/editorial/hero-material.webp 1200w"
+          sizes="(max-width: 767px) 90vw, (max-width: 1080px) 620px, 42vw"
+          width="1200"
+          height="675"
+          alt="石の上に重ねた和紙と、朝の光を通す青磁色のガラス"
+          fetchpriority="high"
+        />
+        <figcaption class="hero__cap mono">
+          <span>紙の記録から 澄み切った仕組みへ</span>
+        </figcaption>
+      </figure>
+    </div>
 
     <div class="ciao-wrap">
-      <div class="ciao" data-ciao data-glyphs="2" role="img" aria-label="CIAO">
+      <div class="ciao" data-ciao data-glyphs="1.6" role="img" aria-label="CIAO">
         <Glyph name="c" index={0} />
         <Glyph name="i" index={1} />
         <Glyph name="a" index={2} />
@@ -53,60 +87,67 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
   </div>
 </section>
 
+<script>
+  import { initInkContours } from "@/scripts/hero-ink";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-ink-canvas]");
+  if (canvas) {
+    initInkContours(canvas, { theme: "light" });
+  }
+</script>
+
 <style>
   .hero {
     position: relative;
     min-height: calc(100svh - var(--hd));
-    padding: 0 var(--m) clamp(20px, 3.4vh, 36px);
+    padding: 0 var(--m) clamp(24px, 3.2vh, 40px);
     display: flex;
     flex-direction: column;
     overflow: clip;
+    background: var(--paper);
+    --sec-bg: var(--paper);
+    color: var(--ink);
+    --gl-line: var(--teal);
+    --gl-fill: var(--teal);
   }
 
-  .hero__grid {
+  .hero__canvas {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--m) - var(--g) / 2);
-    right: calc(var(--m) - var(--g) / 2);
-    display: grid;
-    grid-template-columns: repeat(var(--cols), 1fr);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     pointer-events: none;
-  }
-
-  .hero__grid i {
-    border-left: 1px solid var(--rule-2);
-    transform-origin: 50% 0;
-  }
-
-  .hero__grid i:last-child {
-    border-right: 1px solid var(--rule-2);
-  }
-
-  :global(html.js:not(.rm)) .hero__grid i {
-    transform: scaleY(0);
-  }
-
-  :global(html.js.is-go:not(.rm)) .hero__grid i {
-    transform: none;
-    transition: transform 1.4s var(--ease) calc(var(--k) * 40ms);
   }
 
   .hero__in {
     position: relative;
+    z-index: 2;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(22px, 3vh, 38px);
+    gap: clamp(20px, 3vh, 36px);
+  }
+
+  .hero__top {
     display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
-    column-gap: var(--g);
-    padding-top: clamp(24px, 4.4vh, 48px);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    column-gap: clamp(24px, 3.4vw, 52px);
+    row-gap: 24px;
+    align-items: center;
+  }
+
+  .hero__copy {
+    min-width: 0;
   }
 
   .hero__h1 {
-    grid-column: 1 / span 7;
     display: grid;
-    gap: clamp(14px, 2.4vh, 26px);
+    gap: clamp(10px, 1.5vh, 18px);
     font-weight: inherit;
+    min-height: 2.8em;
   }
 
   .pair {
@@ -116,21 +157,28 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
   .pair__lab {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     color: var(--ink-2);
-    margin-bottom: clamp(6px, 1vh, 12px);
-    text-transform: none;
-    /* ラベルは 1 行で置く（Safari は、見出しの行そろえの指定を引き継いで 2 行に折ることがある） */
+    margin-bottom: 4px;
     white-space: nowrap;
   }
 
-  /* 番号は置かない（節の番号と重なるため）。丸の塗りと線で「こんにちは／さよなら」を示す */
+  .pair__en {
+    font-size: var(--fs-h4);
+    line-height: 1.2;
+    color: var(--teal-deep);
+  }
+
+  .pair__sep {
+    opacity: 0.4;
+  }
+
   .pair__ic {
     flex: none;
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px var(--teal);
+    box-shadow: inset 0 0 0 1.25px var(--teal);
   }
 
   .pair__ic.is-solid {
@@ -139,34 +187,83 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
 
   .pair :global(.pair__jp) {
     display: block;
+    font-family: var(--f-serif);
     font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
+    font-weight: var(--fw-medium);
     font-size: var(--fs-hero);
-    line-height: var(--lh-display);
-    letter-spacing: var(--ls-display);
-    --st: 46ms;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    --st: 42ms;
   }
 
-  /* リードは、下層ページと同じ 8 列目から、同じ大きさで置く */
+  @media (min-width: 1120px) {
+    .pair :global(.pair__jp) {
+      font-size: var(--fs-d3);
+      white-space: nowrap;
+    }
+
+    .ciao {
+      max-width: min(100%, 740px);
+    }
+  }
+
+  .pair :global(.fx) {
+    --stroke: 0.85px;
+  }
+
   .hero__lead {
-    grid-column: 8 / -1;
-    align-self: start;
-    padding-top: 4px;
+    margin-top: clamp(16px, 2.2vh, 26px);
+    max-width: 31em;
     font-size: var(--fs-lead);
-    line-height: 1.95;
+    line-height: 1.88;
+    color: var(--ink-2);
+  }
+
+  .hero__actions {
+    margin-top: clamp(18px, 2.4vh, 26px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+
+  .hero__sub {
+    color: var(--ink);
+  }
+
+  .hero__photo {
+    margin: 0;
+    align-self: center;
+  }
+
+  .hero__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: clamp(230px, 34vh, 320px);
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    box-shadow: 0 22px 54px rgba(25, 24, 22, 0.08);
+  }
+
+  .hero__cap {
+    margin-top: 8px;
+    color: var(--ink-2);
+    text-align: right;
   }
 
   .ciao-wrap {
-    grid-column: 1 / -1;
-    align-self: end;
-    position: relative;
-    margin-top: clamp(40px, 6vh, 64px);
+    margin-top: auto;
+    padding-top: clamp(4px, 1vh, 12px);
+    width: 100%;
   }
 
   .ciao {
     display: flex;
     gap: 2.37%;
     width: 100%;
+    max-width: min(100%, 920px);
+    margin: 0 auto;
     touch-action: manipulation;
   }
 
@@ -178,7 +275,6 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
     margin: 0 -2.1% 0 -1.5%;
   }
 
-  /* 線は、起動時に描く。JS が動かなくても 3 秒後には出す */
   :global(html.js:not(.rm)) .ciao :global(.gl__line) {
     stroke-dasharray: 1 1;
     stroke-dashoffset: 1.001;
@@ -191,54 +287,32 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
     }
   }
 
-  @media (max-width: 1023px) {
-    .hero__h1 {
-      grid-column: 1 / -1;
+  @media (max-width: 1080px) {
+    .hero__top {
+      grid-template-columns: 1fr;
     }
 
-    .hero__lead {
-      grid-column: 1 / span 8;
-      margin-top: 28px;
-      max-width: 36em;
+    .hero__photo {
+      max-width: 620px;
     }
 
-    .hero__in {
-      grid-template-rows: auto auto 1fr;
+    .hero__cap {
+      text-align: left;
     }
-
   }
 
   @media (max-width: 767px) {
-    .hero__grid i:nth-child(n + 5) {
-      display: none;
-    }
-
-    .hero__grid i:nth-child(4) {
-      border-right: 1px solid var(--rule-2);
-    }
-
     .hero__h1 {
-      gap: 22px;
+      gap: 20px;
     }
 
-    .hero__lead {
-      grid-column: 1 / -1;
-      margin-top: 26px;
+    .hero__actions .btn {
+      width: 100%;
     }
 
-    /* 線の文字が 38px になる。線が細く見えるので、少し太くして字間を広げる。
-       48px 未満の字は線を引かない共通の決まり（site.css の --fx-big）があるが、ここは例外にする。
-       「さよなら これまでのやり方」はほぼかなで、38px でも字の中がつぶれない（SYSTEM.md「かなだけの語は線のままでよい」）。
-       コンセプトの「線と塗り」を、スマートフォンの最初の画面で見せるため */
     .pair :global(.fx) {
-      --stroke: 1.1px;
+      --stroke: 0.9px;
       --fx-big: 1px;
-      letter-spacing: 0.02em;
     }
-
-    .ciao-wrap {
-      margin-top: 44px;
-    }
-
   }
 </style>

@@ -1,0 +1,639 @@
+---
+// 開発サービスのご案内。
+// 5つの強み、発注できる4つの領域、契約の形と開始までの流れをまとめる。
+import Arrow from "@/components/site/Arrow.astro";
+import Cta from "@/components/site/Cta.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import PageIndex from "@/components/site/PageIndex.astro";
+import Phrases from "@/components/site/Phrases.astro";
+import SectionHead from "@/components/site/SectionHead.astro";
+import { ENGAGEMENTS, FLOW, SERVICES } from "@/data/home";
+import Base from "@/layouts/Base.astro";
+import { getPublishedProjects } from "@/lib/projects";
+
+export const prerender = true;
+
+const projects = await getPublishedProjects();
+const projectTitles = new Map(
+  projects.map(project => [`/projects/${project.id}`, project.data.title.replaceAll("|", "")]),
+);
+
+const SECTIONS = [
+  { no: "01", href: "#strengths", en: "Strengths", title: "5つの強み" },
+  { no: "02", href: "#offerings", en: "Offerings", title: "発注できる範囲" },
+  { no: "03", href: "#contracts", en: "Contracts", title: "契約の形と流れ" },
+  { no: "04", href: "#related", en: "Related", title: "関連する案内" },
+];
+
+const PILLARS = [
+  {
+    en: "Domain",
+    title: "業務理解力",
+    body: "レジ・予約・顧客管理・在庫・会計まわりなど、画面が動くだけでは終わらない複雑な業務ルールを設計します。",
+  },
+  {
+    en: "Velocity",
+    title: "開発生産性",
+    body: "設計書を仕様の基準とし、AIエージェントが実装からテスト通過までを担当する開発プロセスを運用しています。",
+  },
+  {
+    en: "Assurance",
+    title: "品質保証",
+    body: "書いたAIとは別のAIによる検証と、過去の失敗から作った自動チェック、人による最終承認を組み合わせます。",
+  },
+  {
+    en: "Engineering",
+    title: "技術力",
+    body: "JavaやTypeScriptの設計・AWS基盤・認証とデータ分離・RAGの組み込みまで本番運用を前提に構成します。",
+  },
+  {
+    en: "Continuity",
+    title: "継続性",
+    body: "設計書・テスト結果・手順書・解説動画を残します。引き継ぎの後も社内のチームで直して使い続けられます。",
+  },
+];
+
+const RELATED = [
+  {
+    en: "Quality",
+    title: "品質保証の仕組み",
+    body: "発注前の不安に対する考え方と、開発中の検証記録をまとめています。",
+    href: "/quality",
+    external: false,
+  },
+  {
+    en: "Approach",
+    title: "AI駆動開発の進め方",
+    body: "設計・実装・別のAIによる検証・自動チェック・人の判断という5つの工程を紹介します。",
+    href: "/approach",
+    external: false,
+  },
+  {
+    en: "Partners",
+    title: "協業のご案内",
+    body: "ITコンサルティング会社やSIerとの役割分担とFAQです。",
+    href: "/partners",
+    external: false,
+  },
+  {
+    en: "Journal",
+    title: "技術ブログ（Zenn）",
+    body: "日々の設計やAI駆動開発の検証で得た知見を公開しています。",
+    href: "https://zenn.dev/p/codeciao",
+    external: true,
+  },
+];
+---
+
+<Base
+  title="開発サービス"
+  description="業務システムの新規開発、生成AIの組み込み、クラウド移行、AI駆動開発の導入に対応します。複雑な業務システムを、AIで、速く、確かにつくるCodeCiaoのサービス一覧です。"
+>
+  <PageHero
+    en="Services"
+    label="開発サービス"
+    title="頼める範囲と|進め方"
+    lead="複雑な業務システムを、AIで、速く、確かにつくる。新規開発から生成AIの組み込み、移行、開発体制の導入まで4つの領域で引き受けます。"
+  >
+    <PageIndex items={SECTIONS} />
+  </PageHero>
+
+  <!-- 01 5つの強み -->
+  <section class="sec grid" id="strengths" aria-labelledby="h-strengths">
+    <SectionHead no="01" en="Strengths" title="5つの強み" id="h-strengths" />
+    <div class="body">
+      <p class="lead-copy phrase">
+        AIでコードを書くこと自体は当たり前になりつつあります。CodeCiaoは複雑な業務を正しく設計し、検証して長く使える形で届けることに力を入れています。
+      </p>
+      <ol class="pl-list">
+        {
+          PILLARS.map((item, index) => (
+            <li class="pl-row">
+              <span class="mono pl-no" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="pl-head">
+                <span class="serif-it pl-en">{item.en}</span>
+                <h3 class="pl-ttl">{item.title}</h3>
+              </span>
+              <p class="pl-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 発注できる範囲 -->
+  <section class="sec sec--tint grid" id="offerings" aria-labelledby="h-offerings">
+    <SectionHead no="02" en="Offerings" title="発注できる範囲" id="h-offerings" />
+    <div class="body">
+      <div class="of-grid">
+        {
+          SERVICES.map(service => {
+            const relLabel = service.related
+              ? service.related.label ?? projectTitles.get(service.related.href) ?? "詳しく見る"
+              : "";
+            return (
+              <article class="of-card">
+                <div class="of-top">
+                  <span class="serif-it of-en">{service.en}</span>
+                  <h3 class="of-verb">{service.verb}</h3>
+                </div>
+                <p class="of-ttl">{service.title}</p>
+                <p class="of-body">{service.body}</p>
+                <ul class="tags of-tags">
+                  {service.tags.map(tag => <li>{tag}</li>)}
+                </ul>
+                {service.related && (
+                  <a class="of-rel" href={service.related.href}>
+                    <span class="of-rel-lab mono">Related</span>
+                    <span class="of-rel-txt">{relLabel}</span>
+                    <span class="of-rel-go" aria-hidden="true">
+                      <Arrow />
+                    </span>
+                  </a>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 契約の形と流れ -->
+  <section class="sec grid" id="contracts" aria-labelledby="h-contracts">
+    <SectionHead no="03" en="Contracts" title="契約の形と流れ" id="h-contracts" />
+    <div class="body">
+      <p class="lead-copy phrase">
+        案件の決まり具合に合わせて2つの契約から選べます。どの契約でも、成果物と引き継ぎ資料までを範囲に含めます。
+      </p>
+      <div class="ct-grid">
+        {
+          ENGAGEMENTS.map(item => (
+            <article class="ct-card">
+              <div class="ct-top">
+                <span class="serif-it ct-mark" aria-hidden="true">
+                  {item.mark}
+                </span>
+                <span class="mono ct-contract">{item.contract}</span>
+              </div>
+              <h3 class="ct-ttl">{item.title}</h3>
+              <p class="ct-body">{item.body}</p>
+              <ul class="dots ct-pts">
+                {item.points.map(point => <li>{point}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <ol class="fl-list" aria-label="相談から開始までの流れ">
+        {
+          FLOW.map((step, index) => (
+            <li class="fl-item">
+              <span class="mono fl-no" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="fl-ttl">{step.title}</h3>
+              <p class="fl-body">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="ct-note">
+        ヒアリングから2日以内に、進め方の提案と見積を出します。急ぐ場合は最短1週間で開始できます。
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 関連する案内 -->
+  <section class="sec sec--tint grid" id="related" aria-labelledby="h-related">
+    <SectionHead no="04" en="Related" title="関連する案内" id="h-related" />
+    <div class="body">
+      <ul class="rl-list">
+        {
+          RELATED.map(item => (
+            <li>
+              <a
+                class="rl-row"
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                <span class="serif-it rl-en">{item.en}</span>
+                <span class="rl-main">
+                  <span class="rl-ttl">
+                    <Phrases text={item.title} />
+                  </span>
+                  <span class="rl-body">{item.body}</span>
+                </span>
+                <span class="rl-go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cta lead="どの契約や範囲が合うか決まっていなくても構いません。現在の状況を教えてください。" />
+</Base>
+
+<style>
+  .body {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .lead-copy {
+    max-width: 38em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
+  }
+
+  /* 01 5つの強み */
+  .pl-list {
+    margin-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .pl-row {
+    display: grid;
+    grid-template-columns: 40px minmax(160px, 0.42fr) minmax(0, 1fr);
+    column-gap: var(--g);
+    align-items: baseline;
+    padding: clamp(22px, 2.5vw, 32px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pl-no {
+    color: var(--ink-2);
+  }
+
+  .pl-head {
+    display: grid;
+    gap: 2px;
+  }
+
+  .pl-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .pl-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+  }
+
+  .pl-body {
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+    max-width: 34em;
+  }
+
+  /* 02 発注できる範囲 */
+  .of-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .of-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px) clamp(20px, 2.8vw, 36px) clamp(28px, 3vw, 40px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .of-card:nth-child(even) {
+    padding-left: clamp(20px, 2.8vw, 36px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .of-top {
+    display: grid;
+    gap: 4px;
+  }
+
+  .of-en {
+    font-size: var(--fs-h4);
+    color: var(--teal);
+  }
+
+  .of-verb {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-d3);
+    line-height: 1.25;
+  }
+
+  .of-ttl {
+    margin-top: 16px;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-h4);
+  }
+
+  .of-body {
+    margin-top: 10px;
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  .of-tags {
+    margin-top: 18px;
+  }
+
+  .of-rel {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .of-card .of-rel {
+    margin-top: 24px;
+  }
+
+  .of-rel-lab {
+    grid-column: 1;
+    color: var(--ink-2);
+  }
+
+  .of-rel-txt {
+    grid-column: 1;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+  }
+
+  .of-rel-go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--teal-deep);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.35s var(--ease);
+  }
+
+  .of-rel-go::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--teal-deep);
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    transition: clip-path 0.45s var(--ease);
+  }
+
+  .of-rel:hover .of-rel-go,
+  .of-rel:focus-visible .of-rel-go {
+    color: var(--paper-3);
+  }
+
+  .of-rel:hover .of-rel-go::before,
+  .of-rel:focus-visible .of-rel-go::before {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .of-rel-go :global(.arw) {
+    width: 12px;
+    height: 9px;
+  }
+
+  /* 03 契約の形と流れ */
+  .ct-grid {
+    margin-top: clamp(32px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .ct-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.8vw, 32px) clamp(26px, 3vw, 36px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ct-card + .ct-card {
+    padding-left: clamp(20px, 2.8vw, 32px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .ct-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ct-mark {
+    font-size: var(--fs-d3);
+    line-height: 1;
+    color: var(--teal);
+  }
+
+  .ct-contract {
+    color: var(--ink-2);
+  }
+
+  .ct-ttl {
+    margin-top: 20px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+  }
+
+  .ct-body {
+    margin-top: 12px;
+    color: var(--ink-2);
+  }
+
+  .ct-pts {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: var(--fs-small);
+  }
+
+  .fl-list {
+    margin-top: clamp(36px, 4.4vw, 56px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: 24px;
+    border-top: 1px solid var(--ink);
+    padding-top: 24px;
+  }
+
+  .fl-item {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .fl-no {
+    color: var(--teal);
+  }
+
+  .fl-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+  }
+
+  .fl-body {
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  .ct-note {
+    margin-top: 24px;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+
+  /* 04 関連する案内 */
+  .rl-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .rl-list li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rl-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    column-gap: var(--g);
+    align-items: center;
+    padding: 22px 0;
+    text-decoration: none;
+    transition: padding-left 0.4s var(--ease);
+  }
+
+  .rl-row:hover,
+  .rl-row:focus-visible {
+    padding-left: 10px;
+  }
+
+  .rl-en {
+    font-size: var(--fs-h4);
+    color: var(--teal);
+  }
+
+  .rl-main {
+    display: grid;
+    gap: 4px;
+  }
+
+  .rl-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+  }
+
+  .rl-body {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+
+  .rl-go {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--teal-deep);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.35s var(--ease);
+  }
+
+  .rl-go::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--teal-deep);
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    transition: clip-path 0.45s var(--ease);
+  }
+
+  .rl-row:hover .rl-go,
+  .rl-row:focus-visible .rl-go {
+    color: var(--paper-3);
+  }
+
+  .rl-row:hover .rl-go::before,
+  .rl-row:focus-visible .rl-go::before {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .rl-go :global(.arw) {
+    width: 13px;
+    height: 9px;
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-column: 1 / -1;
+    }
+
+    .fl-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pl-row,
+    .rl-row {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+    }
+
+    .rl-go {
+      display: none;
+    }
+
+    .of-grid,
+    .ct-grid,
+    .fl-list {
+      grid-template-columns: 1fr;
+    }
+
+    .of-card,
+    .of-card:nth-child(even),
+    .ct-card,
+    .ct-card + .ct-card {
+      padding: 26px 0;
+      border-right: 0;
+    }
+  }
+</style>

@@ -1,24 +1,42 @@
 ---
 import Glyph from "./Glyph.astro";
-import { COMPANY, FOOTER_NAV } from "@/data/site";
+import { COMPANY, CONTACT_EMAIL, FOOTER_NAV } from "@/data/site";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="ft">
   <div class="ft__top">
-    <p class="ft__say">
-      <span class="mono">Ciao</span>
-      こんにちはも さよならも Ciao
-    </p>
+    <div class="ft__brand">
+      <p class="ft__kicker serif-it">Ciao, Tokyo</p>
+      <p class="ft__say">こんにちはも さよならも Ciao</p>
+      <p class="ft__mail">
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+    </div>
+
     <nav aria-label="フッターメニュー">
       <ul class="ft__nav">
         {
-          FOOTER_NAV.map(item => (
+          FOOTER_NAV.map((item, index) => (
             <li>
-              <a href={item.href}>
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
                 <span class="dot" aria-hidden="true" />
-                {item.label}
+                <span class="ft__idx mono">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="nb">
+                  {item.label}
+                  {item.external && (
+                    <span class="ft__ext" aria-hidden="true">
+                      ↗
+                    </span>
+                  )}
+                </span>
               </a>
             </li>
           ))
@@ -30,7 +48,7 @@ const year = new Date().getFullYear();
   <div
     class="ft__wm"
     data-wordmark
-    data-glyphs="1.5"
+    data-glyphs="1.4"
     role="img"
     aria-label="CODECIAO"
   >
@@ -57,36 +75,80 @@ const year = new Date().getFullYear();
 
 <style>
   .ft {
-    padding: clamp(64px, 8vw, 112px) var(--m) 28px;
-    border-top: 1px solid var(--ink);
+    position: relative;
+    overflow: clip;
+    background: var(--void);
+    color: var(--ink-dark);
+    --ink: var(--ink-dark);
+    --ink-2: var(--ink-dark-2);
+    --rule: var(--rule-dark);
+    --teal: var(--signal);
+    --teal-deep: var(--signal);
+    --gl-line: var(--signal);
+    --gl-fill: var(--signal);
+    padding: clamp(72px, 8.5vw, 120px) var(--m) 34px;
+    border-top: 1px solid var(--rule-dark);
   }
 
   .ft__top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 32px 48px;
+    gap: 36px 56px;
     flex-wrap: wrap;
   }
 
-  .ft__say {
+  .ft__brand {
     display: grid;
     gap: 10px;
-    font-feature-settings: "palt";
-    font-weight: var(--fw-bold);
-    font-size: var(--fs-h3);
-    line-height: var(--lh-heading);
-    letter-spacing: var(--ls-heading);
   }
 
-  .ft__say .mono {
-    color: var(--ink-2);
+  .ft__kicker {
+    font-size: var(--fs-h4);
+    color: var(--signal);
+    letter-spacing: 0.02em;
+  }
+
+  .ft__say {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+    color: var(--ink-dark);
+  }
+
+  .ft__mail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--f-mono);
+    font-size: var(--fs-small);
+    color: var(--ink-dark-2);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    transition: color 0.3s var(--ease);
+  }
+
+  .ft__mail a:hover,
+  .ft__mail a:focus-visible {
+    color: var(--signal);
   }
 
   .ft__nav {
     display: grid;
-    grid-template-columns: repeat(3, auto);
-    gap: 0 44px;
+    grid-template-columns: repeat(3, minmax(150px, auto));
+    gap: 0 36px;
+  }
+
+  .ft__ext {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: var(--fs-caption);
+    color: var(--ink-dark-2);
+  }
+
+  .ft__nav li {
+    border-bottom: 1px solid var(--rule-dark-2);
   }
 
   .ft__nav a {
@@ -94,21 +156,33 @@ const year = new Date().getFullYear();
     align-items: center;
     gap: 10px;
     min-height: 44px;
+    padding: 8px 0;
     font-size: var(--fs-small);
-    font-weight: var(--fw-bold);
     line-height: 1.4;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-decoration: none;
+    color: var(--ink-dark);
+    white-space: nowrap;
+    transition: color 0.3s var(--ease);
+  }
+
+  .ft__nav a:hover,
+  .ft__nav a:focus-visible {
+    color: var(--signal);
+  }
+
+  .ft__idx {
+    color: var(--ink-dark-2);
   }
 
   .ft__wm {
     display: flex;
     gap: 1.2%;
-    margin-top: clamp(56px, 8vw, 112px);
+    margin-top: clamp(60px, 8vw, 116px);
   }
 
   .ft__gap {
-    flex: 0 0 0.4%;
+    flex: 0 0 0.6%;
   }
 
   .ft__wm :global(.gl--a) {
@@ -121,17 +195,16 @@ const year = new Date().getFullYear();
 
   .ft__row {
     margin-top: 28px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-dark);
     display: flex;
     justify-content: space-between;
-    gap: 6px 24px;
+    gap: 8px 24px;
     flex-wrap: wrap;
-    color: var(--ink-2);
+    color: var(--ink-dark-2);
     text-transform: none;
   }
 
-  /* 住所は、番地までと建物名のあいだでだけ折り返す */
   .ft__addr {
     display: flex;
     flex-wrap: wrap;
@@ -142,10 +215,16 @@ const year = new Date().getFullYear();
     white-space: nowrap;
   }
 
+  @media (max-width: 1080px) {
+    .ft__nav {
+      grid-template-columns: repeat(2, minmax(160px, auto));
+    }
+  }
+
   @media (max-width: 767px) {
     .ft__nav {
-      grid-template-columns: repeat(2, auto);
-      gap: 0 28px;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
     }
 
     .ft__row {

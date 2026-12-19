@@ -1,81 +1,107 @@
 @import "./fonts.generated.css";
 
-/* ページ遷移: 対応ブラウザでは、紙が下から上へ入れ替わる */
 @view-transition {
   navigation: auto;
 }
 
 :root {
-  --paper: #f5f1e8;
-  --paper-2: #ebe4d6;
-  --ink: #11201f;
-  --ink-2: #4e5b59;
-  --teal: #009a9a;
-  --teal-deep: #0b6b6b;
-  --mist: #d4e9e4;
-  --rule: rgba(17, 32, 31, 0.16);
-  --rule-2: rgba(17, 32, 31, 0.07);
+  /* ─── 和紙・石・松煙墨・青磁ティールの落ち着いた色彩設計 ─── */
+  --paper: #f6f3ec;       /* 温かな和紙の白 */
+  --paper-2: #ece7dc;     /* やわらかな生成りの石肌 */
+  --paper-3: #fcfaf6;     /* わずかに明るい楮紙 */
+  --void: #171a19;        /* 冷たくない、深い松煙墨 */
+  --void-2: #202423;      /* 墨の上の静かな段差 */
+  --void-3: #282d2b;
 
-  /* 書体は 2 つ。和文は Noto Sans JP、欧文と数字は Inter。ラベルだけ等幅の Geist Mono */
+  /* ─── 文字色（すべて AA / AAA 基準） ─── */
+  --ink: #191816;         /* 主文字: 16.5:1 on paper */
+  --ink-2: #57534b;       /* 補足: 6.8:1 on paper */
+  --ink-dark: #f2ede3;    /* 墨上の主文字: 14.8:1 */
+  --ink-dark-2: #aba69b;  /* 墨上の補足: 6.9:1 */
+
+  /* ─── ブランドのティール（ネオンを避けた、品格ある青磁・深い海松藍） ─── */
+  --teal: #146e6a;        /* 大きい見出し・線・ロゴ（paper上で 5.5:1） */
+  --teal-deep: #0e5451;   /* 小さい文字・リンク・主ボタン（paper上で 8.2:1） */
+  --signal: #82c2ba;      /* 墨上の落ち着いた青磁色（void上で 8.4:1） */
+  --signal-dim: rgba(130, 194, 186, 0.36);
+  --signal-soft: rgba(130, 194, 186, 0.12);
+  --ochre: #8e5624;       /* 控えめな弁柄・黄土（人の確認の印） */
+  --ochre-dark: #dfb07a;
+  --mist: #d9e6e3;
+
+  /* ─── 烏口で引いたような繊細な罫線 ─── */
+  --rule: rgba(25, 24, 22, 0.14);
+  --rule-2: rgba(25, 24, 22, 0.065);
+  --rule-dark: rgba(242, 237, 227, 0.16);
+  --rule-dark-2: rgba(242, 237, 227, 0.075);
+  --glass-light: rgba(246, 243, 236, 0.92);
+  --glass-dark: rgba(23, 26, 25, 0.95);
+
+  /* ─── 書体（しっぽり明朝 × Newsreader × Noto Sans JP × Inter） ─── */
+  --f-serif: "Shippori Mincho", "Newsreader", "Hiragino Mincho ProN",
+    "Yu Mincho", "Times New Roman", serif;
   --f-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Yu Gothic", "Meiryo", sans-serif;
   --f-mono: "Geist Mono", "Noto Sans JP", ui-monospace, "SFMono-Regular", Menlo,
     monospace;
 
-  /* 太さは 2 つだけ */
   --fw-regular: 400;
+  --fw-medium: 500;
   --fw-bold: 700;
 
-  /* 文字の大きさ。この段階だけを使う（値を直接書かない） */
-  --fs-mega: clamp(46px, 10.4vw, 168px); /* ページ末尾の呼びかけ */
-  --fs-hero: clamp(31px, min(4.6vw, 8.6vh), 72px); /* トップページの 2 行 */
-  --fs-d1: clamp(40px, 7.4vw, 116px); /* ページ冒頭の見出し */
-  --fs-d2: clamp(34px, 5.4vw, 84px); /* セクションの主役になる言葉、大きい数字 */
-  --fs-d3: clamp(30px, 3.5vw, 54px); /* 言い切り、長いタイトル */
-  /* 狭い画面で、短い語と数字（案件の番号、承認済みの数字）を画面の主役にする。899px 以下だけで使う */
-  --fs-num: clamp(64px, 20.5vw, 96px);
-  /* 狭い画面で、2〜4 字の動詞（できること）を幅いっぱいに近い大きさで置く。767px 以下だけで使う（375px で 67.5px） */
-  --fs-verb: clamp(48px, 18vw, 72px);
-  --fs-h2: clamp(24px, 2.3vw, 34px);
-  --fs-h3: clamp(20px, 1.8vw, 26px);
-  --fs-h4: clamp(17px, 1.4vw, 20px);
+  /* ─── 文字の段階 ─── */
+  --fs-mega: clamp(46px, 9.8vw, 152px);
+  --fs-hero: clamp(32px, min(4.6vw, 7.6vh), 72px);
+  --fs-d1: clamp(36px, 6.2vw, 96px);
+  --fs-d2: clamp(30px, 4.4vw, 68px);
+  --fs-d3: clamp(26px, 3vw, 46px);
+  --fs-num: clamp(54px, 16vw, 88px);
+  --fs-verb: clamp(44px, 14vw, 64px);
+  --fs-h2: clamp(23px, 2.2vw, 32px);
+  --fs-h3: clamp(19px, 1.65vw, 24px);
+  --fs-h4: clamp(16px, 1.25vw, 19px);
   --fs-lead: 17px;
-  --fs-body: 16px;
+  --fs-body: 15.5px;
   --fs-small: 14px;
   --fs-caption: 13px;
   --fs-label: 12px;
-  --fs-input: 16px; /* 入力欄。16px 未満にしない（iOS が画面を拡大するため） */
+  --fs-input: 16px;
 
   --lh-display: 1.24;
-  --lh-heading: 1.5;
-  --lh-body: 1.9;
-  --lh-lead: 1.95; /* ページ冒頭のリード */
-  --lh-list: 1.8; /* 箇条書き */
-  --ls-display: 0;
+  --lh-heading: 1.54;
+  --lh-body: 1.95;
+  --lh-lead: 2.02;
+  --lh-list: 1.88;
+  --ls-display: 0.01em;
   --ls-heading: 0.02em;
-  --ls-body: 0.04em;
-  --ls-label: 0.06em;
+  --ls-body: 0.035em;
+  --ls-label: 0.07em;
 
-  --m: 48px;
+  /* ─── 余白・間（ma） ─── */
+  --m: clamp(24px, 4.2vw, 64px);
   --g: 24px;
   --cols: 12;
-  --hd: 72px;
+  --hd: 76px;
+  --sec-y: clamp(92px, 10.5vw, 168px);
+  --sec-y-tight: clamp(56px, 6vw, 96px);
 
-  --ease: cubic-bezier(0.7, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0.2, 0.75, 0.15, 1);
-  --dur: 0.85s;
-  --st: 40ms;
+  /* ─── 紙と墨の速度曲線 ─── */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.95s;
+  --st: 42ms;
 
-  --sec-y: clamp(88px, 11vw, 168px);
-  /* 前の節の続き（話題が変わらない所）は、上の余白を小さくする */
-  --sec-y-tight: clamp(56px, 6.6vw, 96px);
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 8px;
+  --r-pill: 999px;
 }
 
 @media (max-width: 1023px) {
   :root {
     --m: 32px;
     --g: 20px;
-    --fs-hero: clamp(31px, 6vw, 56px);
+    --fs-hero: clamp(32px, 5.6vw, 56px);
   }
 }
 
@@ -84,16 +110,15 @@
     --m: 20px;
     --g: 12px;
     --cols: 4;
-    --hd: 60px;
-    --fs-hero: clamp(33px, 10.2vw, 44px);
+    --hd: 64px;
+    --fs-hero: clamp(30px, 8.8vw, 42px);
     --fs-lead: 16px;
     --fs-body: 15px;
-    /* 節の上下の余白。狭い画面では 88px だと、節の間の空きが画面の 1 割を超える */
-    --sec-y: 64px;
+    --sec-y: 72px;
   }
 }
 
-/* ───────── base ───────── */
+/* ───────── Base Reset ───────── */
 *,
 *::before,
 *::after {
@@ -103,9 +128,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* 押したときの反応は、線に塗りが満ちる動きで返す（:active）。ブラウザ既定の水色は出さない */
   -webkit-tap-highlight-color: transparent;
-  scroll-padding-top: calc(var(--hd) + 16px);
+  scroll-padding-top: calc(var(--hd) + 24px);
   background: var(--paper);
 }
 
@@ -129,8 +153,60 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-wrap: anywhere;
   line-break: strict;
-  /* 文章には和文と英数字の間の空白を書かない。境目のアキは、対応ブラウザが自動で入れる */
   text-autospace: normal;
+}
+
+/* 設計モード（線 / 設計）: 極めて静かなトレーシングペーパー風の罫線 */
+.bp-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+  background-image: linear-gradient(
+      to right,
+      rgba(20, 110, 106, 0.085) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(20, 110, 106, 0.085) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+html.is-blueprint .bp-grid {
+  opacity: 1;
+}
+
+html.is-blueprint main > section:not(.sec--ink):not(.ph--dark) {
+  background: #f1f4f2;
+}
+
+html.is-blueprint .fx[data-state="solid"] {
+  --top: var(--hi);
+  --bot: var(--hi);
+}
+
+html.is-blueprint .fx[data-state="solid"] .ch,
+html.is-blueprint .fx[data-state="solid"] .ch::after {
+  -webkit-text-stroke-color: var(--line);
+  transition-delay: 0ms;
+}
+
+html.is-blueprint .fx[data-state="solid"] .gl {
+  --a: 0;
+  --b: 0;
+}
+
+html.is-blueprint .btn--solid::before {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+html.is-blueprint .btn--solid {
+  color: inherit;
+}
+
+html.is-blueprint .dot.is-on::after {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
 }
 
 img,
@@ -166,7 +242,6 @@ b {
   font-weight: var(--fw-bold);
 }
 
-/* 見出しは句の切れ目で折り返し、行の長さをそろえる（対応ブラウザのみ） */
 h1,
 h2,
 h3,
@@ -175,7 +250,6 @@ h4 {
   text-wrap: balance;
 }
 
-/* 本文は、行末に 1〜2 字だけ残さない。箇条書きと表は、語の途中で折らない */
 p,
 li,
 dd,
@@ -193,7 +267,6 @@ th {
   word-break: auto-phrase;
 }
 
-/* 本文も句の切れ目で折り返す（語の途中で切らない）。狭い画面では行が短く、右端がそろわなくなるので使わない */
 @media (min-width: 768px) {
   p,
   figcaption {
@@ -201,10 +274,6 @@ th {
   }
 }
 
-/* ここまでの auto-phrase は Chrome でしか働かない（開発サーバー用）。
-   ビルド結果には scripts/phrase-wrap.mjs が文節の切れ目（幅のない空白）を入れ、処理した要素に data-bx を付ける。
-   その要素は「切れ目以外では折らない」指定にして、どのブラウザでも同じ位置で折り返す。 */
-/* ほかの折り返しの指定（.phrase や部品ごとの指定）より、必ずこちらを優先する */
 [data-bx] {
   word-break: keep-all !important;
   overflow-wrap: break-word;
@@ -227,7 +296,7 @@ textarea {
 
 ::selection {
   background: var(--teal);
-  color: var(--paper);
+  color: var(--paper-3);
 }
 
 :focus-visible {
@@ -236,7 +305,12 @@ textarea {
   border-radius: 2px;
 }
 
-/* 読み上げ専用（画面には出さない） */
+.sec--ink :focus-visible,
+.ph--dark :focus-visible,
+.ft :focus-visible {
+  outline-color: var(--signal);
+}
+
 .sr {
   position: absolute !important;
   width: 1px;
@@ -252,14 +326,14 @@ textarea {
 .skip {
   position: absolute;
   left: 12px;
-  top: -60px;
-  z-index: 100;
-  background: var(--ink);
-  color: var(--paper);
+  top: -72px;
+  z-index: 120;
+  background: var(--void);
+  color: var(--ink-dark);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 18px;
   font-size: var(--fs-small);
   text-decoration: none;
 }
@@ -268,7 +342,19 @@ textarea {
   top: 12px;
 }
 
-/* 等幅のラベル。書いたとおりの大文字・小文字で出す */
+/* ───────── Typography Classes ───────── */
+.serif {
+  font-family: var(--f-serif);
+  font-weight: var(--fw-medium);
+  font-feature-settings: "palt";
+}
+
+.serif-it {
+  font-family: "Newsreader", "Shippori Mincho", serif; /* 型の外: 欧文イタリック */
+  font-style: italic;
+  font-weight: var(--fw-regular);
+}
+
 .mono {
   font-family: var(--f-mono);
   font-size: var(--fs-label);
@@ -277,15 +363,14 @@ textarea {
   letter-spacing: var(--ls-label);
 }
 
-/* ───────── 文字の型。見出しと本文は、この型のどれかで組む ───────── */
 .t-mega,
 .t-d1,
 .t-d2,
 .t-d3 {
-  font-weight: var(--fw-bold);
+  font-family: var(--f-serif);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
-  /* 見出しは字幅を詰めて組む（かなと約物のアキをそろえる） */
   font-feature-settings: "palt";
 }
 
@@ -305,7 +390,7 @@ textarea {
 
 .t-d3 {
   font-size: var(--fs-d3);
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
 .t-h2,
@@ -318,8 +403,10 @@ textarea {
 }
 
 .t-h2 {
+  font-family: var(--f-serif);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-h2);
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .t-h3 {
@@ -346,26 +433,23 @@ textarea {
 
 .t-caption {
   font-size: var(--fs-caption);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
-/* 数字は幅をそろえる */
 .t-num {
   font-feature-settings: "tnum";
   letter-spacing: -0.02em;
 }
 
-/* 開発サーバー用（ビルド結果では、上の [data-bx] の指定が優先される） */
 .phrase {
   word-break: auto-phrase;
 }
 
-/* 折り返さない箱（役割の 1 つぶん、製品名など） */
 .nb {
   white-space: nowrap;
 }
 
-/* ───────── layout ───────── */
+/* ───────── Layout & Surface Polarity ───────── */
 .wrap {
   padding-inline: var(--m);
 }
@@ -376,7 +460,6 @@ textarea {
   column-gap: var(--g);
 }
 
-/* メニューを開いている間は、後ろのページを動かさない */
 html.menu-open {
   overflow: hidden;
 }
@@ -385,9 +468,10 @@ html.menu-open {
   position: relative;
   padding: var(--sec-y) var(--m);
   border-top: 1px solid var(--rule);
+  background: var(--paper);
+  --sec-bg: var(--paper);
 }
 
-/* 前の節の続き。上の余白を小さくし、区切りの罫線を出さない */
 .sec--tight {
   padding-top: var(--sec-y-tight);
   border-top: 0;
@@ -395,49 +479,42 @@ html.menu-open {
 
 .sec--tint {
   --sec-bg: var(--paper-2);
-  /* 薄い面の上のティールは、少し濃くして 3:1 以上を保つ */
-  --teal: #007f7f;
+  --teal: #11625f;
   background: var(--paper-2);
 }
 
 .sec--ink {
-  --sec-bg: #11201f;
-  background: var(--ink);
-  color: var(--paper);
-  --rule: rgba(245, 241, 232, 0.2);
-  --rule-2: rgba(245, 241, 232, 0.09);
-  --ink-2: #a9b6b2;
-  --teal-deep: #5fd0c4;
-  --teal: #19b3b0;
-  --btn-over: var(--paper);
-  --btn-over-ink: var(--ink);
+  --sec-bg: var(--void);
+  background: var(--void);
+  color: var(--ink-dark);
+  --ink: var(--ink-dark);
+  --ink-2: var(--ink-dark-2);
+  --rule: var(--rule-dark);
+  --rule-2: var(--rule-dark-2);
+  --teal: var(--signal);
+  --teal-deep: var(--signal);
+  --btn-over: var(--ink-dark);
+  --btn-over-ink: var(--void);
   border-top: 0;
 }
 
-/* ───────── 線（outline）と 塗り（solid）の 2 状態 ─────────
-   線の文字は「地の色で塗った字に、外側へ線を付ける」方法で描く。
-   Noto Sans JP も Inter も字の中で輪郭が重なっているので、中を透明にすると重なりの線が見えてしまう。
-   そのため、地の色が紙以外の場所では --sec-bg に地の色を入れておく（.sec--tint、.sec--ink は設定済み）。 */
+/* ───────── 線（outline）と塗り（solid）の 2 状態 ─────────
+   明朝体でも美しく読めるよう、線は品のある細さで描画する */
 .fx {
   --lo: -8%;
   --hi: 108%;
   --top: var(--hi);
   --bot: var(--hi);
-  /* 線の色は、ロゴの字形（CIAO、O の図）と同じティール。線の文字は 48px 以上にだけ使う決まりなので、
-     この色で読める。墨の面では、明るいほうに切り替える（下の .sec--ink .fx） */
   --line: var(--teal);
   --fill: var(--teal);
-  /* 見える線の太さ。字の大きさに比例させる（小さい字でも中がつぶれない）。
-     上限は 1px。これより太いと、大きい字で濁点の 2 本がつながる */
-  --stroke: clamp(0.6px, 0.022em, 1px);
-  /* 線の文字は 48px 以上にだけ使う。字の大きさが 48px 未満なら 0px、48px 以上なら 1px になる長さ。
-     1em は使う要素（.ch とその疑似要素）の字の大きさで決まるので、幅で大きさが変わる字にも、そのまま効く。
-     48px 未満の字では、線を引かず、細い字（400）と --ink-2 の層（.ch::before）を代わりに見せる */
+  --stroke: clamp(0.6px, 0.018em, 0.95px);
   --fx-big: clamp(0px, (1em - 47.99px) * 100000, 1px);
 }
 
-.sec--ink .fx {
-  --line: var(--teal-deep);
+.sec--ink .fx,
+.ph--dark .fx {
+  --line: var(--signal);
+  --fill: var(--signal);
 }
 
 .fx[data-state="solid"] {
@@ -450,7 +527,6 @@ html.menu-open {
   --bot: var(--lo);
 }
 
-/* JS が動くまでの間は、開始状態で待つ（最終状態が一瞬見えるのを防ぐ） */
 html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] {
   --top: var(--hi);
   --bot: var(--hi);
@@ -477,12 +553,9 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="solid"] {
     calc(var(--fx-big) * 100000)
   );
   paint-order: stroke fill;
-  transition: -webkit-text-stroke-color 0.2s linear;
+  transition: -webkit-text-stroke-color 0.25s linear;
 }
 
-/* 48px 未満の字の「線」の代わり。塗り（::after）の届いていない所にだけ、細い字と補足の色で見せる。
-   塗りが下から満ちると、細い字が下から太字とティールに切り替わる。塗りが上へ抜けると、細い字に戻る。
-   48px 以上の字では、右端を左の画面外へ送って、何も描かない */
 .fx .ch::before {
   content: attr(data-c);
   position: absolute;
@@ -526,31 +599,27 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="solid"] {
   transition:
     clip-path var(--dur) var(--ease)
       calc(var(--d0, 0ms) + var(--i, 0) * var(--st)),
-    -webkit-text-stroke-color 0.2s linear;
+    -webkit-text-stroke-color 0.25s linear;
 }
 
-/* 塗り切ったら、線を消して塗りだけにする（太い字の中がつぶれない）。
-   線が消えるのは満ちたあと。抜けるとき（solid から離れるとき）は、すぐに線を戻す */
 .fx[data-state="solid"] .ch,
 .fx[data-state="solid"] .ch::after {
   -webkit-text-stroke-color: transparent;
   transition-delay: calc(
-    var(--d0, 0ms) + var(--i, 0) * var(--st) + var(--dur) * 0.75
+    var(--d0, 0ms) + var(--i, 0) * var(--st) + var(--dur) * 0.72
   );
 }
 
 .fx[data-state="solid"] .ch::after {
   transition-delay:
     calc(var(--d0, 0ms) + var(--i, 0) * var(--st)),
-    calc(var(--d0, 0ms) + var(--i, 0) * var(--st) + var(--dur) * 0.75);
+    calc(var(--d0, 0ms) + var(--i, 0) * var(--st) + var(--dur) * 0.72);
 }
 
 html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .ch {
   -webkit-text-stroke-color: var(--line);
 }
 
-/* 48px 未満の字は、上の .ch::before の仕組みで、線の代わりに細い字になる（どの状態でも線は出ない）。
-   .fx--quiet-sm は、767px 以下では塗りにもしない（細い字と補足の色のまま置く。「これまで」の一覧と同じ見せ方） */
 @media (max-width: 767px) {
   .fx.fx--quiet-sm .ch {
     color: var(--ink-2);
@@ -564,21 +633,16 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .ch {
   }
 }
 
-/* 見出しの句の間は、読点の代わりに空白で区切る。空きは約 0.33em にする。
-   空白の字の幅（約 0.24em）に、この分を足す。word-spacing は使わない
-   （Safari で、行の長さをそろえる指定 text-wrap: balance と重なると、1 行に収まる見出しが 2 行に折れる） */
 .fx .ph.sp {
-  margin-right: 0.09em;
+  margin-right: 0.14em;
 }
 
-/* 約物の位置（かっこ類）。字幅の詰めは palt に任せる */
 .ykr,
 .ykl,
 .ykc {
   margin: 0;
 }
 
-/* 和文と英数字の境目のアキ（四分より少し狭く） */
 .fx .aq {
   margin-right: 0.14em;
 }
@@ -590,7 +654,7 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .ch {
   transition: none !important;
 }
 
-/* ロゴの字形（SVG パス）。--a: 上から抜けた量、--b: 下から満ちた量（0〜1） */
+/* ───────── ロゴの字形 ───────── */
 .gl {
   position: relative;
   display: block;
@@ -612,7 +676,7 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .ch {
 
 .gl use {
   stroke: var(--gl-line, var(--teal));
-  stroke-width: var(--sw, 3);
+  stroke-width: var(--sw, 2.5);
   stroke-linejoin: round;
 }
 
@@ -624,7 +688,6 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .ch {
   fill: var(--gl-fill, var(--teal));
 }
 
-/* 字形は SVG の高さの 3.7%〜96.3% にある。--b = 0.25 なら、字形の高さの 25% まで満ちる */
 .gl__fill {
   clip-path: polygon(
     -10% calc(97.5% - var(--b) * 95%),
@@ -659,14 +722,14 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .gl {
   --b: 0;
 }
 
-/* ───────── 小さな部品 ───────── */
+/* ───────── 共通の小部品（誠実で静かな意匠） ───────── */
 .dot {
   position: relative;
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--teal);
+  box-shadow: inset 0 0 0 1.25px var(--teal);
   overflow: hidden;
   flex: none;
 }
@@ -677,7 +740,7 @@ html.js:not(.rm) .fx:not(.is-live)[data-pre="hidden"] .gl {
   inset: 0;
   background: var(--teal);
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  transition: clip-path 0.45s var(--ease);
+  transition: clip-path 0.5s var(--ease);
 }
 
 .dot.is-on::after,
@@ -688,7 +751,7 @@ a:focus-visible > .dot::after,
 
 a:active > .dot::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  transition-duration: 0.18s;
+  transition-duration: 0.2s;
 }
 
 @media (hover: hover) {
@@ -701,22 +764,24 @@ a:active > .dot::after {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal-deep);
   min-height: 44px;
-  padding: 13px 22px;
+  padding: 13px 24px;
   font-size: var(--fs-small);
   font-weight: var(--fw-bold);
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-decoration: none;
   color: var(--ink);
   overflow: hidden;
   isolation: isolate;
   cursor: pointer;
+  transition: color 0.35s var(--ease);
 }
 
 .btn::before {
@@ -724,7 +789,27 @@ a:active > .dot::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--teal);
+  background: var(--teal-deep);
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  transition: clip-path 0.55s var(--ease);
+}
+
+.btn--solid {
+  color: var(--paper-3);
+  box-shadow: inset 0 0 0 1px var(--teal-deep);
+}
+
+.btn--solid::before {
+  background: var(--teal-deep);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.btn--solid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-over, var(--void));
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
   transition: clip-path 0.55s var(--ease);
 }
@@ -733,161 +818,115 @@ a:active > .dot::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.btn--solid::before {
+.btn:not(.btn--solid):focus-visible,
+.btn:not(.btn--solid):active {
+  color: var(--paper-3);
+}
+
+.btn--solid:focus-visible,
+.btn--solid:active {
+  color: var(--btn-over-ink, var(--ink-dark));
+}
+
+.btn--solid:focus-visible::after,
+.btn--solid:active::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* 塗りのボタンは、ホバーとフォーカスで墨の塗りが下から満ちる（線に戻すと、主ボタンが弱く見える） */
-.btn--solid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--btn-over, var(--ink));
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  transition: clip-path 0.55s var(--ease);
+/* 墨の面でのボタン（静かな青磁 × 墨） */
+.sec--ink .btn,
+.ph--dark .btn {
+  color: var(--ink-dark);
+  box-shadow: inset 0 0 0 1px var(--signal-dim);
 }
 
-.btn--solid {
-  transition: color 0.3s linear;
+.sec--ink .btn::before,
+.ph--dark .btn::before {
+  background: var(--signal);
 }
 
-.btn--solid:focus-visible {
-  color: var(--btn-over-ink, var(--paper));
+.sec--ink .btn--solid,
+.ph--dark .btn--solid {
+  color: var(--void);
+  box-shadow: inset 0 0 0 1px var(--signal);
 }
 
-.btn--solid:focus-visible::after {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+.sec--ink .btn--solid::after,
+.ph--dark .btn--solid::after {
+  background: var(--ink-dark);
 }
 
-/* 紙 2 の面では、ボタンの塗りを濃いティール、字を紙の色にする。
-   この面のティール（#007f7f）は、墨の字でも紙の色の字でも 4.5:1 に届かない。濃いティールと紙の色なら 5.6:1 */
-.sec--tint .btn::before {
-  background: var(--teal-deep);
-}
-
-.sec--tint .btn--solid,
-.sec--tint .btn:not(.btn--solid):focus-visible,
-.sec--tint .btn:not(.btn--solid):active {
-  color: var(--paper);
-}
-
-@media (hover: hover) {
-  .sec--tint .btn:not(.btn--solid):hover {
-    color: var(--paper);
-  }
-}
-
-/* 墨の面では、塗りが満ちたあとの文字を墨にする（紙の色のままだと、明るいティールの上で読みにくい） */
 .sec--ink .btn:not(.btn--solid):focus-visible,
-.sec--ink .btn:not(.btn--solid):active {
-  color: var(--ink);
+.sec--ink .btn:not(.btn--solid):active,
+.ph--dark .btn:not(.btn--solid):focus-visible,
+.ph--dark .btn:not(.btn--solid):active {
+  color: var(--void);
 }
 
-@media (hover: hover) {
-  .sec--ink .btn:not(.btn--solid):hover {
-    color: var(--ink);
-  }
-}
-
-/* ホバーの塗りは、ホバーできる端末だけ（タッチ端末で塗りが残らないように） */
 @media (hover: hover) {
   .btn:hover::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 
+  .btn:not(.btn--solid):hover {
+    color: var(--paper-3);
+  }
+
   .btn--solid:hover {
-    color: var(--btn-over-ink, var(--paper));
+    color: var(--btn-over-ink, var(--ink-dark));
   }
 
   .btn--solid:hover::after {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
-}
 
-/* 指で押したときも、線に塗りが満ちる（ホバーのない端末でも「こんにちは」が起きる）。
-   押している間だけ見えればよいので、速くする */
-.btn:active::before {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  transition-duration: 0.18s;
-}
+  .sec--ink .btn:not(.btn--solid):hover,
+  .ph--dark .btn:not(.btn--solid):hover {
+    color: var(--void);
+  }
 
-.btn--solid:active {
-  color: var(--btn-over-ink, var(--paper));
-}
-
-.btn--solid:active::after {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  transition-duration: 0.18s;
+  .sec--ink .btn--solid:hover,
+  .ph--dark .btn--solid:hover {
+    color: var(--void);
+  }
 }
 
 .btn--lg {
-  padding: 19px 30px;
+  padding: 17px 30px;
   font-size: var(--fs-body);
 }
 
 .btn .arw {
   width: 14px;
   height: 10px;
-  flex: none;
-  transition: transform 0.45s var(--ease);
-}
-
-.btn:focus-visible .arw {
-  transform: translateX(3px);
+  transition: transform 0.5s var(--ease);
 }
 
 @media (hover: hover) {
   .btn:hover .arw {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
+}
+
+.btn:focus-visible .arw,
+.btn:active .arw {
+  transform: translateX(4px);
+}
+
+.btn[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   font-size: var(--fs-small);
   font-weight: var(--fw-bold);
-  line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  min-height: 44px;
-  padding-block: 6px;
-}
-
-.link .dot {
-  width: 10px;
-  height: 10px;
-}
-
-/* 箇条書き。丸の大きさ、字下げ、文字の大きさを全ページでそろえる。
-   塗りの丸が既定。.dots--line は線の丸（まだ確かめていないこと、歓迎する条件など） */
-.dots li {
-  position: relative;
-  padding-left: 22px;
-  font-size: var(--fs-body);
-  line-height: var(--lh-list);
-}
-
-.dots li + li {
-  margin-top: 8px;
-}
-
-.dots li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--lh-list) * 0.5em - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--teal);
-}
-
-.dots--line li::before {
-  background: none;
-  box-shadow: inset 0 0 0 1.5px var(--teal);
 }
 
 .tags {
@@ -897,171 +936,106 @@ a:active > .dot::after {
 }
 
 .tags li {
-  font-size: var(--fs-caption);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  padding: 7px 11px 8px;
-  border-radius: 99px;
-  box-shadow: inset 0 0 0 1px var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 2px 2px 4px;
+  margin-right: 10px;
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
   white-space: nowrap;
 }
 
-/* 本文中のリンク */
-.prose a,
-a.inline {
-  color: var(--teal-deep);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-.prose a:hover,
-a.inline:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* ───────── reduced motion ───────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* ───────── page transition ─────────
-   ヘッダーはどのページでも同じなので、切り替えの動きから外す（Header.astro の view-transition-name）。
-   古いヘッダーの像は出さず、新しいヘッダーをそのまま置く。View Transitions の無いブラウザでは何もしない */
-::view-transition-group(site-header),
-::view-transition-new(site-header) {
-  animation: none;
-}
-
-::view-transition-old(site-header) {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
-    animation: vt-out 0.5s var(--ease) both;
-  }
-
-  ::view-transition-new(root) {
-    animation: vt-in 0.6s var(--ease) both;
-  }
-}
-
-@keyframes vt-out {
-  to {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(-24px);
-  }
-}
-
-@keyframes vt-in {
-  from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(24px);
-  }
-
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: none;
-  }
-}
-
-/* ───────── 長文（実績の詳細・方針など Markdown 由来の本文） ───────── */
-.prose {
-  max-width: 40em;
-  font-size: var(--fs-body);
-  line-height: 2;
-}
-
-.prose > * + * {
-  margin-top: 1.1em;
-}
-
-.prose h2 {
-  margin-top: 2.6em;
-  padding-top: 1.1em;
-  border-top: 1px solid var(--ink);
-  font-size: var(--fs-h2);
-  line-height: 1.4;
-  letter-spacing: var(--ls-heading);
-  font-feature-settings: "palt";
-}
-
-.prose h2:first-child {
-  margin-top: 0;
-}
-
-.prose h3 {
-  margin-top: 2em;
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--ls-heading);
-  font-feature-settings: "palt";
-}
-
-.prose h3 + p {
-  margin-top: 0.5em;
-}
-
-.prose ul,
-.prose ol {
+.dots {
   display: grid;
-  gap: 0.5em;
+  gap: 10px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-list);
 }
 
-.prose ul > li {
+.dots li {
   position: relative;
-  padding-left: 1.5em;
+  padding-left: 22px;
 }
 
-.prose ul > li::before {
+.dots li::before {
   content: "";
   position: absolute;
-  left: 0.2em;
-  top: 0.78em;
-  width: 8px;
-  height: 8px;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--teal);
 }
 
-.prose ol {
-  counter-reset: prose;
+.dots--line li::before {
+  background: none;
+  box-shadow: inset 0 0 0 1.25px var(--teal);
 }
 
-.prose ol > li {
+.prose {
+  display: grid;
+  gap: 1.2em;
+  max-width: 38em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.prose h3 {
+  margin-top: 1.3em;
+  font-family: var(--f-serif);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+
+.prose ul {
+  display: grid;
+  gap: 8px;
+}
+
+.prose li {
   position: relative;
-  padding-left: 2.4em;
-  counter-increment: prose;
+  padding-left: 20px;
 }
 
-.prose ol > li::before {
-  content: counter(prose, decimal-leading-zero);
+.prose li::before {
+  content: "";
   position: absolute;
   left: 0;
-  top: 0.55em;
-  font-family: var(--f-mono);
-  font-size: var(--fs-label);
-  line-height: 1.5;
-  color: var(--ink-2);
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
 }
 
-.prose strong {
-  font-weight: var(--fw-bold);
+.prose a {
+  color: var(--teal-deep);
+  text-underline-offset: 0.25em;
+}
+
+/* スクロール連動の静かな立ち上がり（透明にはしない） */
+[data-slide-in] {
+  transform: translateY(0);
+  transition: transform 0.9s var(--ease) var(--d0, 0ms);
+}
+
+html.js:not(.rm) [data-slide-in]:not(.is-in) {
+  transform: translateY(14px);
+}
+
+html.rm *,
+html.rm *::before,
+html.rm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.rm [data-slide-in] {
+  transform: none !important;
 }

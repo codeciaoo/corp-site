@@ -1,0 +1,439 @@
+---
+// 品質保証のご案内。
+// 発注側の不安を仕組みと承認済みの記録で解消する。未検証の数値や非公開情報は掲載しない。
+import Arrow from "@/components/site/Arrow.astro";
+import Cta from "@/components/site/Cta.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import PageIndex from "@/components/site/PageIndex.astro";
+import SectionHead from "@/components/site/SectionHead.astro";
+import Base from "@/layouts/Base.astro";
+
+export const prerender = true;
+
+const SECTIONS = [
+  { no: "01", href: "#concerns", en: "Concerns", title: "5つの不安と対策" },
+  { no: "02", href: "#evidence", en: "Evidence", title: "開発中の記録" },
+  { no: "03", href: "#human", en: "Human", title: "人が決めること" },
+  { no: "04", href: "#honesty", en: "Limits", title: "明記している前提" },
+  { no: "05", href: "#handover", en: "Hand over", title: "引き継ぎと継続性" },
+];
+
+const CONCERNS = [
+  {
+    q: "仕様と実装がズレませんか",
+    a: "実装の前に設計書とテスト計画を書きます。途中で仕様が変わったら、コードだけでなく設計書も同じ更新で直します。",
+  },
+  {
+    q: "AIの見落としがそのまま残りますか",
+    a: "書いたAIとは会話を共有しない別のAIが、変更とテストを検証します。差し戻すときは観測した事実だけを渡します。",
+  },
+  {
+    q: "同じ失敗が繰り返されませんか",
+    a: "一度起きた失敗はルールと自動テストに変えます。次からは人の注意力に頼らず、自動のチェックが変更を止めます。",
+  },
+  {
+    q: "権限やデータ分離は確かめていますか",
+    a: "管理者権限ではなく、本番と同じ権限で結合テストを実行します。別事業者のデータが見えないことをリリース前に確認します。",
+  },
+  {
+    q: "納品後に社内で直せなくなりませんか",
+    a: "Markdownの設計書・テスト結果・手順書・解説動画を残します。別の担当者がそのまま運用を続けられる状態で渡します。",
+  },
+];
+
+const EVIDENCE = [
+  {
+    value: "261 → 1",
+    label: "管理者権限で接続する結合テストのクラス数",
+    note: "開発中の業務基幹SaaSで、本番と同じ権限によるデータ分離の検証へ切り替えました。",
+  },
+  {
+    value: "25分 → 2分",
+    label: "データ移行の結合テストにかかる時間",
+    note: "移行コードを期限付きの部品として本体と分け、依存関係を自動テストで検査します。",
+  },
+  {
+    value: "16.6% → 9.3%",
+    label: "人がAIの作業を訂正した割合",
+    note: "開発中の業務基幹SaaSの7月と9月の値です。会話の記録を人が読んで分類しました。",
+  },
+  {
+    value: "30分 → 5分",
+    label: "デプロイにかかる時間",
+    note: "不動産ポータルサイトのEC2からECSへの移行記録です。コンテナ検査と人の承認を組み込みました。",
+  },
+];
+
+const HUMAN_DECISIONS = [
+  "金額",
+  "納品物の最終確認",
+  "アーキテクチャの大きな変更",
+  "セキュリティ",
+  "人に関わる判断",
+];
+
+const LIMITS = [
+  {
+    title: "未検証の数値は載せない",
+    body: "一般的な生産性向上率や、実測していない削減率は書きません。案件ごとの集計時点と前提条件を明記して示します。",
+  },
+  {
+    title: "開発中と完了を分ける",
+    body: "業務基幹SaaSはまだリリース前です。本番運用後の障害件数は、公開後に確認できた範囲から記録します。",
+  },
+  {
+    title: "非公開情報を守る",
+    body: "公開実績では社名や業種の詳細を出さず、置き換えた内容と進め方だけを紹介しています。",
+  },
+];
+
+const DELIVERABLES = [
+  { en: "Design Doc", title: "設計書", body: "Markdownで書いた設計書を、仕様の基準として渡します。" },
+  { en: "Runbook", title: "手順書と引き継ぎ資料", body: "運用や障害対応を別の担当者が続けられる形で書きます。" },
+  { en: "Video", title: "解説動画", body: "仕組みと決定の理由を動画で残し、新任メンバーにも共有できます。" },
+  { en: "Training", title: "研修と伴走", body: "実際の課題を使い、AIへの指示と検証のやり方をチームへ渡します。" },
+];
+---
+
+<Base
+  darkHero
+  title="品質保証"
+  description="AI駆動開発の不安を、設計書基準・別のAIによる検証・自動チェック・人による承認の仕組みで解消します。開発中の記録と前提条件も公開しています。"
+>
+  <PageHero
+    theme="dark"
+    en="Quality"
+    label="品質保証"
+    title="確かめてから|届ける"
+    lead="AIがコードを速く書けるようになった分、品質を確かめる工程を仕組みにしています。人が見落としやすい変更を、別のAIと自動チェックで止めます。"
+  >
+    <PageIndex items={SECTIONS} />
+  </PageHero>
+
+  <!-- 01 5つの不安と対策 -->
+  <section class="sec grid" id="concerns" aria-labelledby="h-concerns">
+    <SectionHead no="01" en="Concerns" title="5つの不安と対策" id="h-concerns" />
+    <div class="body">
+      <dl class="cn-list">
+        {
+          CONCERNS.map(item => (
+            <div class="cn-row">
+              <dt class="cn-q">{item.q}</dt>
+              <dd class="cn-a">{item.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 開発中の記録 -->
+  <section class="sec sec--ink grid" id="evidence" aria-labelledby="h-evidence">
+    <SectionHead no="02" en="Evidence" title="開発中の記録" id="h-evidence" />
+    <div class="body">
+      <p class="lead-copy phrase">
+        良いところだけを切り取らず、実際に開発の中で記録した変化を前提条件と一緒に載せています。
+      </p>
+      <dl class="ev-list">
+        {
+          EVIDENCE.map(item => (
+            <div class="ev-item">
+              <dt class="ev-lab">{item.label}</dt>
+              <dd class="ev-val">{item.value}</dd>
+              <dd class="ev-note">{item.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="ev-actions">
+        <a class="btn btn--lg" href="/approach">
+          つくり方を見る
+          <Arrow />
+        </a>
+        <a class="link ev-sub" href="/projects/core-saas">
+          業務基幹SaaSの実績を読む
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 人が決めること -->
+  <section class="sec grid" id="human" aria-labelledby="h-human">
+    <SectionHead no="03" en="Human" title="人が決めること" id="h-human" />
+    <div class="body">
+      <p class="lead-copy phrase">
+        すべての工程を通過したあと、次の5つの領域は担当者が自分で確かめて判断します。ここで初めて完了とします。
+      </p>
+      <ol class="hm-list">
+        {
+          HUMAN_DECISIONS.map((item, index) => (
+            <li class="hm-row">
+              <span class="mono hm-no" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="hm-txt">{item}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 明記している前提 -->
+  <section class="sec sec--tint grid" id="honesty" aria-labelledby="h-honesty">
+    <SectionHead no="04" en="Limits" title="明記している前提" id="h-honesty" />
+    <div class="body">
+      <ul class="lm-grid">
+        {
+          LIMITS.map(item => (
+            <li class="lm-card">
+              <h3 class="lm-ttl">{item.title}</h3>
+              <p class="lm-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 引き継ぎと継続性 -->
+  <section class="sec grid" id="handover" aria-labelledby="h-handover">
+    <SectionHead
+      no="05"
+      en="Hand over"
+      title="引き継ぎと継続性"
+      id="h-handover"
+    />
+    <div class="body">
+      <ul class="dl-grid">
+        {
+          DELIVERABLES.map(item => (
+            <li class="dl-card">
+              <span class="serif-it dl-en">{item.en}</span>
+              <h3 class="dl-ttl">{item.title}</h3>
+              <p class="dl-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cta lead="品質の基準やテストの進め方について、具体的な案件に合わせて説明できます。" />
+</Base>
+
+<style>
+  .body {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .lead-copy {
+    max-width: 38em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
+  }
+
+  /* 01 5つの不安と対策 */
+  .cn-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .cn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    column-gap: clamp(20px, 3vw, 44px);
+    row-gap: 10px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cn-q {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.45;
+  }
+
+  .cn-a {
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  /* 02 開発中の記録 */
+  .ev-list {
+    margin-top: clamp(32px, 4.4vw, 52px);
+    border-top: 1px solid var(--ink-dark);
+  }
+
+  .ev-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--g);
+    row-gap: 6px;
+    padding: clamp(24px, 3vw, 34px) 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .ev-val {
+    grid-column: 1;
+    grid-row: 1;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-d3);
+    line-height: 1.1;
+    color: var(--signal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ev-lab {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    color: var(--ink-dark);
+  }
+
+  .ev-note {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink-dark-2);
+  }
+
+  .ev-actions {
+    margin-top: clamp(30px, 4vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .ev-sub {
+    color: var(--ink-dark);
+  }
+
+  /* 03 人が決めること */
+  .hm-list {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .hm-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--g);
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hm-no {
+    color: var(--ochre);
+  }
+
+  .hm-txt {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+  }
+
+  /* 04 明記している前提 */
+  .lm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(20px, 2.8vw, 36px);
+    row-gap: 24px;
+    border-top: 1px solid var(--ink);
+    padding-top: 26px;
+  }
+
+  .lm-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+  }
+
+  .lm-body {
+    margin-top: 10px;
+    font-size: var(--fs-small);
+    line-height: 1.85;
+    color: var(--ink-2);
+  }
+
+  /* 05 引き継ぎと継続性 */
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+
+  .dl-card {
+    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.8vw, 32px) clamp(26px, 3vw, 36px) 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .dl-card:nth-child(even) {
+    padding-left: clamp(20px, 2.8vw, 32px);
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .dl-en {
+    font-size: var(--fs-small);
+    color: var(--teal);
+  }
+
+  .dl-ttl {
+    margin-top: 10px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+  }
+
+  .dl-body {
+    margin-top: 10px;
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-column: 1 / -1;
+    }
+
+    .cn-row,
+    .ev-item,
+    .lm-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ev-note {
+      grid-column: 1;
+      grid-row: 3;
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .dl-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dl-card,
+    .dl-card:nth-child(even) {
+      padding: 24px 0;
+      border-right: 0;
+    }
+
+    .ev-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

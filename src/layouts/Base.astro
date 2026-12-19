@@ -11,8 +11,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   noindex?: boolean;
-  /** ヘッダーとフッターを出さない（単体で渡す資料用のページ） */
   bare?: boolean;
+  darkHero?: boolean;
 }
 
 const {
@@ -21,6 +21,7 @@ const {
   ogImage = "/og.png",
   noindex = false,
   bare = false,
+  darkHero = false,
 } = Astro.props;
 
 const { pathname } = Astro.url;
@@ -57,15 +58,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f1e8" />
+    <meta name="theme-color" content={darkHero ? "#171a19" : "#f6f3ec"} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    {/* 最初の画面に出ない字のフォントは、最初の描画のあとで読み込む。
-         全部のフォントを同時に読むと、遅い回線で帯域を取り合い、最初の画面の字が出るのが遅れる。
-         CSS は media="print" で先に取っておき、最初の描画（first-contentful-paint）を確かめてから全体に効かせる。
-         描画の通知が使えないブラウザでは load のあと、どちらも来なければ 3 秒後に効かせる。
-         JS が動かないときは普通に読む */}
     <link rel="stylesheet" href={restFontsUrl} media="print" id="rest-fonts" />
     <noscript><link rel="stylesheet" href={restFontsUrl} /></noscript>
     <script is:inline>
@@ -77,13 +73,16 @@ const jsonLd = {
           done = true;
           link.media = "all";
         };
-        var types = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
-        if (types.indexOf("paint") !== -1) {
-          new PerformanceObserver(function (list) {
-            if (list.getEntriesByName("first-contentful-paint").length) apply();
-          }).observe({ type: "paint", buffered: true });
+        var once = { once: true, passive: true };
+        addEventListener("scroll", apply, once);
+        addEventListener("pointerdown", apply, once);
+        addEventListener("keydown", apply, once);
+        if (document.readyState === "complete") {
+          setTimeout(apply, 150);
         } else {
-          addEventListener("load", apply);
+          addEventListener("load", function () {
+            setTimeout(apply, 150);
+          });
         }
         setTimeout(apply, 3000);
       })();
@@ -115,8 +114,9 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>
+    <div class="bp-grid" aria-hidden="true"></div>
     <GlyphDefs />
-    {!bare && <Header pathname={pathname} />}
+    {!bare && <Header pathname={pathname} initialDark={darkHero} />}
     <main id="main">
       <slot />
     </main>

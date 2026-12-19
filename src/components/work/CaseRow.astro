@@ -32,6 +32,7 @@ const headingId = `h-${project.id}`;
 <li
   class:list={["row", { "row--lead": lead, "sec--ink": lead }]}
   id={project.id}
+  data-status={data.status}
 >
   <article class="row__in" aria-labelledby={headingId}>
     <div class="row__rail">
@@ -91,7 +92,7 @@ const headingId = `h-${project.id}`;
   }
 
   .row--lead {
-    --sec-bg: var(--ink);
+    --sec-bg: var(--void);
   }
 
   /* 墨の地と、そのすぐ下の行は、地の色の変わり目が区切りになる。罫線は出さない */
@@ -198,7 +199,12 @@ const headingId = `h-${project.id}`;
 
   .row__link:focus-visible .row__go,
   .row__link:active .row__go {
-    color: var(--ink);
+    color: var(--paper-3);
+  }
+
+  .row--lead .row__link:focus-visible .row__go,
+  .row--lead .row__link:active .row__go {
+    color: var(--void);
   }
 
   .row__link:focus-visible .row__go :global(.arw),
@@ -212,7 +218,11 @@ const headingId = `h-${project.id}`;
     }
 
     .row__link:hover .row__go {
-      color: var(--ink);
+      color: var(--paper-3);
+    }
+
+    .row--lead .row__link:hover .row__go {
+      color: var(--void);
     }
 
     .row__link:hover .row__go :global(.arw) {

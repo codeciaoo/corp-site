@@ -82,9 +82,15 @@ devDependencies:
   '@fontsource-variable/inter':
     specifier: ^5.3.0
     version: 5.3.0
+  '@fontsource-variable/newsreader':
+    specifier: ^5.3.1
+    version: 5.3.1
   '@fontsource/noto-sans-jp':
     specifier: ^5.3.0
     version: 5.3.0
+  '@fontsource/shippori-mincho':
+    specifier: ^5.3.1
+    version: 5.3.1
   '@storybook/addon-a11y':
     specifier: ^8.5.6
     version: 8.5.6(storybook@8.5.6)
@@ -1280,8 +1286,16 @@ packages:
     resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
     dev: true
 
+  /@fontsource-variable/newsreader@5.3.1:
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+    dev: true
+
   /@fontsource/noto-sans-jp@5.3.0:
     resolution: {integrity: sha512-OZbBzZ8LrFRs2RFT2Cc0HUV2C2ZeSfyEXhDJWR0EZuZaraJfRubpvrFmUnCljuBDEkw8Vn6CE/+nf9dj9b+0lg==}
+    dev: true
+
+  /@fontsource/shippori-mincho@5.3.1:
+    resolution: {integrity: sha512-DaXHjE31B2TG8iuP7iW/RxwpzAa2pcPOQ6VHJDGkRIETO3gw5aLOHycL2Va1Kdft9t5TUyeBQqdrnjQK/57Ebw==}
     dev: true
 
   /@formatjs/ecma402-abstract@2.3.6:
@@ -1959,7 +1973,7 @@ packages:
   /@paulirish/trace_engine@0.0.65:
     resolution: {integrity: sha512-Qsm6F5C8xf6ZzQXbQc2+wcpe6sggfs/gvc/ytqSurdvYg3kyW0ECHCqE0CWBKZpqgjVfPNX9c7SCS3r2nEIRGg==}
     dependencies:
-      legacy-javascript: 0.0.1
+      legacy-javascript: 0.0.4
       third-party-web: 0.30.0
     dev: true
 
@@ -7579,8 +7593,8 @@ packages:
     engines: {node: '>=6'}
     dev: false
 
-  /legacy-javascript@0.0.1:
-    resolution: {integrity: sha512-lPyntS4/aS7jpuvOlitZDFifBCb4W8L/3QU0PLbUTUj+zYah8rfVjYic88yG7ZKTxhS5h9iz7duT8oUXKszLhg==}
+  /legacy-javascript@0.0.4:
+    resolution: {integrity: sha512-UTmeKBVxnfJcpmpOvzzNnLsQT99BXHpPlc/ZKddIRmWmrR0fw6335I3lq4+sJoP60UTbBNaYsGYVPc65YB1x3A==}
     dev: true
 
   /leven@3.1.0:

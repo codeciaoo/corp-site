@@ -1,18 +1,21 @@
-// サイト共通の動き。「線と塗り」の状態遷移、ロゴ字形のばね、ヘッダー、Before → After の切り替え。
-// 文字や内容は JS なしでも最終状態で読める。ここは状態を動かすだけ。
-import { splitFxHtml } from "@/lib/fx";
+// サイト共通の動き。
+// 1. 線と塗りの状態遷移（Fx）
+// 2. ロゴ字形のばね物理（CIAO）
+// 3. ヘッダー進捗・ダーク/ライト自動切替・メニュー（Focus Trap）
+// 4. 設計 / 検証（Blueprint）モード切替
+// 5. スポットライト追従・数字カウントアップ・スクロール連動
 
 const doc = document.documentElement;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = <T extends Element = HTMLElement>(
   selector: string,
-  root: ParentNode = document,
+  root: ParentNode = document
 ): T | null => root.querySelector<T>(selector);
 
 const $$ = <T extends Element = HTMLElement>(
   selector: string,
-  root: ParentNode = document,
+  root: ParentNode = document
 ): T[] => Array.from(root.querySelectorAll<T>(selector));
 
 /* ───────── 1. 線と塗りの状態遷移 ───────── */
@@ -20,7 +23,6 @@ const $$ = <T extends Element = HTMLElement>(
 const parts = (scope: HTMLElement): HTMLElement[] =>
   scope.hasAttribute("data-pre") ? [scope] : $$("[data-pre]", scope);
 
-/** 開始状態に置く（トランジションなし） */
 const arm = (scope: HTMLElement): void => {
   const list = parts(scope);
   list.forEach(part => {
@@ -31,7 +33,6 @@ const arm = (scope: HTMLElement): void => {
   list.forEach(part => part.classList.remove("no-tr"));
 };
 
-/** 最終状態へ動かす */
 const go = (scope: HTMLElement): void => {
   parts(scope).forEach(part => {
     part.classList.add("is-live");
@@ -44,7 +45,7 @@ const play = (scope: HTMLElement): void => {
   go(scope);
 };
 
-/* ───────── 2. 字形の線幅を、大きさによらず px でそろえる ───────── */
+/* ───────── 2. 字形の線幅を px でそろえる ───────── */
 
 const sizeStrokes = (): void => {
   $$("[data-glyphs]").forEach(group => {
@@ -52,12 +53,12 @@ const sizeStrokes = (): void => {
     if (!glyph) return;
     const height = glyph.getBoundingClientRect().height;
     if (!height) return;
-    const px = Number(group.dataset.glyphs) * (innerWidth < 768 ? 0.8 : 1);
+    const px = Number(group.dataset.glyphs) * (innerWidth < 768 ? 0.85 : 1);
     group.style.setProperty("--sw", ((px * 200) / height).toFixed(3));
   });
 };
 
-/* ───────── 3. 字形のばね（臨界減衰） ───────── */
+/* ───────── 3. ロゴ字形のばね物理 ───────── */
 
 type Mode = "base" | "in" | "out";
 
@@ -68,13 +69,12 @@ interface Letter {
   va: number;
   vb: number;
   mode: Mode;
-  /** スクロールなどで決まる、ふだんの塗りの量 */
   base: number;
   hold: boolean;
   pending: boolean;
 }
 
-const OMEGA = 9;
+const OMEGA = 9.5;
 const letters: Letter[] = [];
 let running = false;
 let lastTime = 0;
@@ -95,7 +95,7 @@ const stepSpring = (
   letter: Letter,
   key: "a" | "b",
   target: number,
-  dt: number,
+  dt: number
 ): boolean => {
   const velocityKey = key === "a" ? "va" : "vb";
   letter[velocityKey] +=
@@ -168,7 +168,6 @@ const leave = (letter: Letter): void => {
   kick();
 };
 
-/** 1 回だけ、下から満ちて上へ抜ける（手を振る） */
 const pulse = (letter: Letter): void => {
   if (letter.mode === "base") {
     letter.mode = "in";
@@ -178,7 +177,7 @@ const pulse = (letter: Letter): void => {
   }
 };
 
-const wave = (list: Letter[], gap = 150): void => {
+const wave = (list: Letter[], gap = 140): void => {
   list.forEach((letter, index) => setTimeout(() => pulse(letter), index * gap));
 };
 
@@ -196,11 +195,28 @@ const bindPointer = (list: Letter[]): void => {
   });
 };
 
-/* ───────── 4. ヘッダー（進捗の線・メニュー） ───────── */
+/* ───────── 4. ヘッダー・進捗・ダーク/ライト自動切替 ───────── */
 
 const progress = $("[data-progress]");
+const scrollPctNodes = $$("[data-scroll-pct]");
 const hero = $("[data-hero]");
+const header = $("[data-header]");
 const heroLetters = $$("[data-ciao] .gl").map(makeLetter);
+const darkBands = $$(".hero-dark, .ph--dark, .sec--ink, .ft");
+
+const updateHeaderSurface = (): void => {
+  if (!header) return;
+  const probeY = header.getBoundingClientRect().bottom + 4;
+  let onDark = false;
+  for (const band of darkBands) {
+    const rect = band.getBoundingClientRect();
+    if (rect.top <= probeY && rect.bottom >= probeY) {
+      onDark = true;
+      break;
+    }
+  }
+  header.classList.toggle("is-dark", onDark);
+};
 
 let ticking = false;
 const onScroll = (): void => {
@@ -208,22 +224,72 @@ const onScroll = (): void => {
   ticking = true;
   requestAnimationFrame(() => {
     ticking = false;
-    // 最初の画面を過ぎたかどうか（狭い画面のヘッダーの「相談する」を出す合図）
-    doc.classList.toggle("is-scrolled", scrollY > innerHeight * 0.8);
+    doc.classList.toggle("is-scrolled", scrollY > innerHeight * 0.72);
     const max = doc.scrollHeight - innerHeight;
-    progress?.style.setProperty(
-      "--p",
-      max > 0 ? (scrollY / max).toFixed(4) : "0",
-    );
+    const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    progress?.style.setProperty("--p", ratio.toFixed(4));
+    const pctText = `${(ratio * 100).toFixed(1).padStart(4, "0")}%`;
+    scrollPctNodes.forEach(node => {
+      node.textContent = pctText;
+    });
+    updateHeaderSurface();
+
     if (reducedMotion || !hero || heroLetters.length === 0) return;
-    // スクロールに合わせて、CIAO が 1 字ずつ塗られていく
-    const amount = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.62)));
+    const amount = Math.min(
+      1,
+      Math.max(0, scrollY / Math.max(1, hero.offsetHeight * 0.58))
+    );
     heroLetters.forEach((letter, index) => {
-      letter.base = Math.min(1, Math.max(0, (amount - index * 0.13) / 0.5));
+      letter.base = Math.min(1, Math.max(0, (amount - index * 0.12) / 0.5));
     });
     kick();
   });
 };
+
+/* ───────── 5. 設計 / 検証（Blueprint）モード切替 ───────── */
+
+const setupBlueprintToggle = (): void => {
+  const buttons = $$<HTMLButtonElement>("[data-blueprint-toggle]");
+  if (buttons.length === 0) return;
+
+  const sync = (isBp: boolean): void => {
+    doc.classList.toggle("is-blueprint", isBp);
+    buttons.forEach(btn => {
+      btn.setAttribute("aria-pressed", String(isBp));
+      const stateNode = $("[data-mode-label]", btn);
+      if (stateNode) stateNode.textContent = isBp ? "線 / 設計" : "塗り / 検証";
+    });
+    $$("[data-mode-badge]").forEach(node => {
+      node.textContent = isBp ? "DESIGN / 設計線" : "VERIFIED / 検証済";
+    });
+    window.dispatchEvent(
+      new CustomEvent("codeciao:mode", { detail: { blueprint: isBp } })
+    );
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      sync(!doc.classList.contains("is-blueprint"));
+    });
+  });
+
+  // キーボードショートカット: B キー（入力欄以外）
+  addEventListener("keydown", event => {
+    if (
+      event.key.toLowerCase() !== "b" ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("input, textarea, select, [contenteditable]")) return;
+    sync(!doc.classList.contains("is-blueprint"));
+  });
+};
+
+/* ───────── 6. モバイルメニュー ───────── */
 
 const setupMenu = (): void => {
   const button = $<HTMLButtonElement>("[data-menu-button]");
@@ -231,8 +297,8 @@ const setupMenu = (): void => {
   const label = $("[data-menu-label]");
   if (!button || !menu) return;
   const ciao = $("[data-menu-ciao]", menu);
-  // メニューの後ろにある部分。開いている間は、操作もフォーカスもできないようにする
   const behind = $$("main, footer, .skip");
+
   const setOpen = (open: boolean): void => {
     button.setAttribute("aria-expanded", String(open));
     doc.classList.toggle("menu-open", open);
@@ -243,36 +309,36 @@ const setupMenu = (): void => {
       ciao.dataset.state = open ? "solid" : "hidden";
     }
   };
+
   button.addEventListener("click", () => {
     const open = button.getAttribute("aria-expanded") !== "true";
     setOpen(open);
-    // 開いたら、メニューの箱にフォーカスを移す（次の Tab で最初の項目へ進む）。
-    // 最初の項目に移すと、Safari では枠と塗りの丸が付いて、現在のページの印に見える
     if (open) {
       menu.setAttribute("tabindex", "-1");
       menu.focus({ preventScroll: true });
     }
   });
+
   menu.addEventListener("click", event => {
     if ((event.target as Element).closest("a")) setOpen(false);
   });
-  // 開いている間に Tab で回る範囲（ロゴ、閉じるボタン、メニューの項目）。
-  // 後ろのページは inert なので、最後の項目の次は、ブラウザが文書そのものへフォーカスを移してしまう
+
   const logo = $<HTMLElement>(".hd__logo");
   const ring = (): HTMLElement[] =>
-    [logo, button, ...$$<HTMLElement>("a[href]", menu)].filter(
-      (el): el is HTMLElement => el !== null,
+    [logo, button, ...$$<HTMLElement>("a[href], button", menu)].filter(
+      (el): el is HTMLElement => el !== null && el.offsetParent !== null
     );
+
   addEventListener("keydown", event => {
     if (!doc.classList.contains("menu-open")) return;
     if (event.key === "Escape") {
       setOpen(false);
-      // フォーカスを戻すときに、ページを動かさない（ヘッダーは画面の上に留まっている）
       button.focus({ preventScroll: true });
       return;
     }
     if (event.key !== "Tab") return;
     const items = ring();
+    if (items.length === 0) return;
     const first = items[0];
     const last = items[items.length - 1];
     const active = document.activeElement;
@@ -284,18 +350,76 @@ const setupMenu = (): void => {
       last.focus({ preventScroll: true });
     }
   });
+
   matchMedia("(min-width: 900px)").addEventListener("change", event => {
     if (event.matches) setOpen(false);
   });
 };
 
-/* ───────── 5. 起動 ───────── */
+/* ───────── 7. カーソル追従スポットライト ───────── */
+
+const setupSpotlights = (): void => {
+  if (reducedMotion || !matchMedia("(hover: hover)").matches) return;
+  $$("[data-spotlight]").forEach(card => {
+    card.addEventListener(
+      "pointermove",
+      event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty(
+          "--mx",
+          `${(event.clientX - rect.left).toFixed(1)}px`
+        );
+        card.style.setProperty(
+          "--my",
+          `${(event.clientY - rect.top).toFixed(1)}px`
+        );
+      },
+      { passive: true }
+    );
+  });
+};
+
+/* ───────── 8. 数字カウントアップ ───────── */
+
+const setupCounters = (): void => {
+  if (reducedMotion) return;
+  const targets = $$("[data-count]");
+  if (targets.length === 0) return;
+
+  const observer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        observer.unobserve(el);
+        const end = Number(el.dataset.count ?? "0");
+        const decimals = Number(el.dataset.decimals ?? "0");
+        const duration = 900;
+        const started = performance.now();
+        const tick = (now: number): void => {
+          const p = Math.min(1, (now - started) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (end * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = end.toFixed(decimals);
+        };
+        requestAnimationFrame(tick);
+      }
+    },
+    { threshold: 0.4 }
+  );
+
+  targets.forEach(el => observer.observe(el));
+};
+
+/* ───────── 9. 起動 ───────── */
 
 const boot = (): void => {
-  // iOS の Safari は、touchstart のリスナーが 1 つも無いと :active を出さないことがある。
-  // 押したときの塗り（site.css の :active）を働かせるために、空のリスナーを置く
   document.addEventListener("touchstart", () => {}, { passive: true });
   setupMenu();
+  setupBlueprintToggle();
+  setupSpotlights();
+  setupCounters();
   sizeStrokes();
   onScroll();
   addEventListener("scroll", onScroll, { passive: true });
@@ -303,7 +427,10 @@ const boot = (): void => {
   let resizeTimer = 0;
   addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(sizeStrokes, 120);
+    resizeTimer = window.setTimeout(() => {
+      sizeStrokes();
+      updateHeaderSurface();
+    }, 120);
   });
 
   const wordmark = $("[data-wordmark]");
@@ -313,7 +440,6 @@ const boot = (): void => {
   letters.push(...heroLetters, ...wordmarkLetters);
 
   if (reducedMotion) {
-    // 動かさない。CIAO は線から塗りへの 4 段を静止で見せる
     heroLetters.forEach((letter, index) => {
       letter.el.style.setProperty("--b", (index / 3).toFixed(3));
     });
@@ -326,45 +452,54 @@ const boot = (): void => {
   const heroParts = hero ? $$("[data-hero-part]", hero) : [];
   heroParts.forEach(arm);
 
-  // 画面に入ったら、線から塗りへ。
-  // 「要素の 35% が見えた」か「画面の高さの 3 割ぶん見えた」ら動かす
-  // （画面より背の高い要素は、35% が見える瞬間が来ないことがあるため）
   const revealObserver = new IntersectionObserver(
     entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const enough =
-          entry.intersectionRatio >= 0.35 ||
-          entry.intersectionRect.height >= innerHeight * 0.3;
+          entry.intersectionRatio >= 0.28 ||
+          entry.intersectionRect.height >= innerHeight * 0.24;
         if (!enough) continue;
         revealObserver.unobserve(entry.target);
         go(entry.target as HTMLElement);
       }
     },
     {
-      threshold: [0, 0.05, 0.1, 0.2, 0.35, 0.5],
-      rootMargin: "0px 0px -6% 0px",
+      threshold: [0, 0.05, 0.12, 0.28, 0.5],
+      rootMargin: "0px 0px -4% 0px",
+    }
+  );
+
+  const slideObserver = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        slideObserver.unobserve(entry.target);
+        entry.target.classList.add("is-in");
+      }
     },
+    { threshold: 0.12 }
   );
 
   const reveals = $$("[data-reveal]").filter(
-    el => !el.closest("[data-hero-part]"),
+    el => !el.closest("[data-hero-part]")
   );
   reveals.forEach(arm);
 
-  // 字形の列（工程の図など）も同じ仕組みで動かす
+  $$("[data-slide-in]").forEach(el => slideObserver.observe(el));
+
   if (wordmark) {
     const wordmarkObserver = new IntersectionObserver(
       entries => {
         if (!entries[0].isIntersecting) return;
         wordmarkObserver.disconnect();
-        setTimeout(() => wave(wordmarkLetters, 140), 200);
+        setTimeout(() => wave(wordmarkLetters, 130), 200);
       },
-      { threshold: 0.6 },
+      { threshold: 0.45 }
     );
     wordmarkObserver.observe(wordmark);
     wordmark.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse") wave(wordmarkLetters, 90);
+      if (event.pointerType === "mouse") wave(wordmarkLetters, 85);
     });
   }
 
@@ -384,15 +519,14 @@ const boot = (): void => {
 
   const start = (): void => {
     sizeStrokes();
+    updateHeaderSurface();
     doc.classList.add("is-go");
     reveals.forEach(el => revealObserver.observe(el));
 
     if (!hero) return;
-    // トップページの振付: 線を描く → こんにちは（満ちる）→ さよなら（抜ける）→ CIAO が手を振る
     $$<SVGElement>("[data-ciao] .gl__line").forEach((line, index) => {
-      line.style.transition = `stroke-dashoffset 1.3s cubic-bezier(.65,0,.25,1) ${200 + index * 110}ms`;
+      line.style.transition = `stroke-dashoffset 1.2s cubic-bezier(.65,0,.25,1) ${140 + index * 100}ms`;
       line.style.strokeDashoffset = "0";
-      // 描き終わったら点線の指定を外す。残すと、閉じた線の始まりと終わりが角でつながらず、細い切れ目が見える
       line.addEventListener(
         "transitionend",
         () => {
@@ -402,9 +536,9 @@ const boot = (): void => {
       );
     });
     heroParts.forEach((part, index) => {
-      setTimeout(() => go(part), 450 + index * 420);
+      setTimeout(() => go(part), 320 + index * 340);
     });
-    setTimeout(() => wave(heroLetters), 1100);
+    setTimeout(() => wave(heroLetters), 920);
     setInterval(() => {
       const idle =
         scrollY < 40 && !document.hidden && !heroLetters.some(l => l.hold);
@@ -412,11 +546,10 @@ const boot = (): void => {
     }, 9000);
   };
 
-  // 書体が届いてから動かす（代替書体のまま動き出さないように）。届かなくても 1.2 秒で始める
   const fontsReady = document.fonts?.ready ?? Promise.resolve();
   Promise.race([
     fontsReady,
-    new Promise(resolve => setTimeout(resolve, 1200)),
+    new Promise(resolve => setTimeout(resolve, 1100)),
   ]).then(() => requestAnimationFrame(start));
 };
 

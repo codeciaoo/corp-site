@@ -1,0 +1,575 @@
+---
+// 5つの工程のインタラクティブ校正シート（Proof Folio）。
+// 機械的なログ風UIではなく、建築家の検印シートのように静かで丁寧に読める形で工程を見せる。
+import Glyph from "@/components/site/Glyph.astro";
+import { STEPS } from "@/data/home";
+
+const TOTAL = STEPS.length;
+
+interface ProofSheet {
+  stage: string;
+  headline: string;
+  summary: string;
+  checks: string[];
+  stateLabel: string;
+}
+
+const SHEETS: ProofSheet[] = [
+  {
+    stage: "01 / Design",
+    headline: "設計書とテストの計画を先に書く",
+    summary:
+      "実装に入る前に設計書を読み、分からないことを質問し、テストの計画を先に定めます。仕様が変わる場合は実装と同時に設計書も直します。",
+    checks: [
+      "設計書をMarkdownで書き、実装とは別に管理します",
+      "実装の変更と設計書の変更を、同時に出します",
+      "判断の理由をあとから読める記録に残します",
+    ],
+    stateLabel: "線 / 設計",
+  },
+  {
+    stage: "02 / Build",
+    headline: "AIエージェントが実装し テストを通す",
+    summary:
+      "実装はAIエージェントが担当します。先に決めたテストを通過するところまでを実装とし、この時点ではまだ合格とは呼びません。",
+    checks: [
+      "AIへの依頼は、確かめられる完了条件で書きます",
+      "大きな作業は工程ごとに分けて受け渡します",
+      "書いたAI自身の報告だけで完了にしません",
+    ],
+    stateLabel: "途中 / 実装",
+  },
+  {
+    stage: "03 / Audit",
+    headline: "会話を共有しない別のAIが確かめる",
+    summary:
+      "書いたAIとは会話の履歴を共有しない別のAIが、変更の内容と境界条件を独立して判定します。",
+    checks: [
+      "書く役と確かめる役を、仕組みとして分けます",
+      "経緯を知らない視点で抜けや誤りを探します",
+      "差し戻すときは観測した事実だけを書きます",
+    ],
+    stateLabel: "確認 / 別のAI",
+  },
+  {
+    stage: "04 / Guard",
+    headline: "過去の失敗から作った自動のチェックで止める",
+    summary:
+      "一度起きた失敗はルールとテストに変えます。同じ失敗が起きると、次からは自動のチェックが変更を止めます。",
+    checks: [
+      "仕様とのずれ、データの分離、SQLの書き方を検査します",
+      "失敗したテストと未実行のテストを合格にしません",
+      "修正したあと、すべての検査をやり直します",
+    ],
+    stateLabel: "確認 / 自動検査",
+  },
+  {
+    stage: "05 / Decide",
+    headline: "大切な判断は 人が最後に決める",
+    summary:
+      "すべての工程を通過したあと、下の5つの領域は担当者が自分で確かめて判断します。ここで初めて全体を塗ります。",
+    checks: [
+      "金額",
+      "納品物の最終確認",
+      "アーキテクチャの大きな変更",
+      "セキュリティ / 人に関わる判断",
+    ],
+    stateLabel: "塗 / 確認済み",
+  },
+];
+---
+
+<div class="pf" data-studio>
+  <div class="pf__bar">
+    <p class="pf__cap">
+      <span class="serif-it pf__en">Proof Folio</span>
+      <span class="mono">/ 工程を順に確かめる</span>
+    </p>
+    <div class="pf__controls">
+      <button class="pf__play" type="button" data-studio-play>
+        <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true">
+          <path d="M1.5 1l7 4-7 4z" fill="currentColor"></path>
+        </svg>
+        <span data-studio-play-label>順番に見る</span>
+      </button>
+      <button class="pf__next" type="button" data-studio-next>
+        次の工程へ
+      </button>
+    </div>
+  </div>
+
+  <div class="pf__grid">
+    <ol class="pf__steps" role="tablist" aria-label="検証の5工程">
+      {
+        STEPS.map((step, index) => (
+          <li role="presentation">
+            <button
+              class="pf__step"
+              type="button"
+              role="tab"
+              id={`gate-tab-${index}`}
+              aria-selected={index === 4 ? "true" : "false"}
+              aria-controls={`gate-panel-${index}`}
+              data-studio-tab={index}
+            >
+              <span class="pf__no mono">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="pf__copy">
+                <span class="pf__verb">{step.verb}</span>
+                <span class="pf__name">{step.title}</span>
+              </span>
+              <span class="pf__pct mono">
+                {Math.round((index / (TOTAL - 1)) * 100)}%
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="pf__sheet">
+      <div class="pf__seal-row">
+        <div
+          class="pf__ring fx"
+          data-studio-ring
+          data-glyphs="1.4"
+          style="--to:1;--b:1;--a:0"
+        >
+          <Glyph name="o" />
+        </div>
+        <div class="pf__meter">
+          <p class="pf__meter-lab mono">塗りの量</p>
+          <p class="pf__meter-val t-num" data-studio-pct>100%</p>
+          <div class="pf__track" aria-hidden="true">
+            <i data-studio-bar style="transform: scaleX(1)"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf__panels">
+        {
+          SHEETS.map((sheet, index) => (
+            <div
+              class:list={["pf__panel", { "is-active": index === 4 }]}
+              role="tabpanel"
+              id={`gate-panel-${index}`}
+              aria-labelledby={`gate-tab-${index}`}
+              hidden={index !== 4}
+              data-studio-panel={index}
+            >
+              <div class="pf__meta">
+                <span class="serif-it pf__stage">{sheet.stage}</span>
+                <span class="mono pf__state">{sheet.stateLabel}</span>
+              </div>
+              <h3 class="pf__ttl">{sheet.headline}</h3>
+              <p class="pf__sum">{sheet.summary}</p>
+              <ul class="pf__checks">
+                {sheet.checks.map(check => (
+                  <li>
+                    <span
+                      class:list={["pf__chk-dot", { "is-solid": index === 4 }]}
+                      aria-hidden="true"
+                    />
+                    <span>{check}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-studio]").forEach(studio => {
+    const tabs = Array.from(
+      studio.querySelectorAll<HTMLButtonElement>("[data-studio-tab]")
+    );
+    const panels = Array.from(
+      studio.querySelectorAll<HTMLElement>("[data-studio-panel]")
+    );
+    const ringGlyph = studio.querySelector<HTMLElement>("[data-studio-ring] .gl");
+    const pctNode = studio.querySelector<HTMLElement>("[data-studio-pct]");
+    const barNode = studio.querySelector<HTMLElement>("[data-studio-bar]");
+    const playBtn = studio.querySelector<HTMLButtonElement>("[data-studio-play]");
+    const playLabel = studio.querySelector<HTMLElement>(
+      "[data-studio-play-label]"
+    );
+    const nextBtn = studio.querySelector<HTMLButtonElement>("[data-studio-next]");
+
+    let current = tabs.length - 1;
+    let timer = 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const show = (index: number): void => {
+      current = index;
+      const ratio = tabs.length > 1 ? index / (tabs.length - 1) : 1;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.classList.toggle("is-passed", i < index);
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+      if (ringGlyph) {
+        ringGlyph.style.setProperty("--a", "0");
+        ringGlyph.style.setProperty("--b", ratio.toFixed(3));
+      }
+      if (pctNode) pctNode.textContent = `${Math.round(ratio * 100)}%`;
+      if (barNode) barNode.style.transform = `scaleX(${ratio.toFixed(3)})`;
+    };
+
+    const stop = (): void => {
+      if (timer) {
+        clearInterval(timer);
+        timer = 0;
+      }
+      if (playLabel) playLabel.textContent = "順番に見る";
+      playBtn?.setAttribute("aria-pressed", "false");
+    };
+
+    const play = (): void => {
+      if (timer) {
+        stop();
+        return;
+      }
+      if (reduced) {
+        show((current + 1) % tabs.length);
+        return;
+      }
+      show(0);
+      if (playLabel) playLabel.textContent = "止める";
+      playBtn?.setAttribute("aria-pressed", "true");
+      timer = window.setInterval(() => {
+        if (current >= tabs.length - 1) {
+          stop();
+          return;
+        }
+        show(current + 1);
+      }, 1900);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        stop();
+        show(index);
+      });
+    });
+
+    playBtn?.addEventListener("click", play);
+    nextBtn?.addEventListener("click", () => {
+      stop();
+      show((current + 1) % tabs.length);
+    });
+
+    show(4);
+  });
+</script>
+
+<style>
+  .pf {
+    border-top: 1px solid var(--ink-dark);
+    border-bottom: 1px solid var(--rule-dark);
+    --gl-line: var(--signal);
+    --gl-fill: var(--signal);
+  }
+
+  .pf__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .pf__cap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--ink-dark-2);
+  }
+
+  .pf__en {
+    font-size: var(--fs-h4);
+    color: var(--signal);
+  }
+
+  .pf__controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pf__play,
+  .pf__next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--r-pill);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+      background 0.3s var(--ease),
+      color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .pf__play {
+    border: 1px solid var(--signal);
+    background: var(--signal);
+    color: var(--void);
+  }
+
+  .pf__play:hover,
+  .pf__play:focus-visible {
+    background: var(--ink-dark);
+    border-color: var(--ink-dark);
+  }
+
+  .pf__next {
+    border: 1px solid var(--rule-dark);
+    background: transparent;
+    color: var(--ink-dark);
+  }
+
+  .pf__next:hover,
+  .pf__next:focus-visible {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+
+  .pf__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+
+  .pf__steps {
+    border-right: 1px solid var(--rule-dark);
+  }
+
+  .pf__steps li + li {
+    border-top: 1px solid var(--rule-dark-2);
+  }
+
+  .pf__step {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 22px 24px 22px 0;
+    background: transparent;
+    border: 0;
+    color: var(--ink-dark-2);
+    text-align: left;
+    cursor: pointer;
+    min-height: 82px;
+    transition:
+      color 0.3s var(--ease),
+      padding-left 0.35s var(--ease);
+  }
+
+  .pf__step:hover {
+    color: var(--ink-dark);
+  }
+
+  .pf__step.is-passed .pf__no {
+    color: var(--signal);
+  }
+
+  .pf__step[aria-selected="true"] {
+    color: var(--ink-dark);
+    padding-left: 16px;
+    box-shadow: inset 2px 0 0 var(--signal);
+  }
+
+  .pf__step[aria-selected="true"] .pf__no,
+  .pf__step[aria-selected="true"] .pf__pct {
+    color: var(--signal);
+  }
+
+  .pf__copy {
+    display: grid;
+    gap: 2px;
+  }
+
+  .pf__verb {
+    font-size: var(--fs-caption);
+    opacity: 0.78;
+  }
+
+  .pf__name {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-medium);
+    line-height: 1.4;
+  }
+
+  .pf__pct {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pf__sheet {
+    padding: clamp(24px, 3.2vw, 44px) 0 clamp(24px, 3.2vw, 44px) clamp(24px, 3.6vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .pf__seal-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.8vw, 32px);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule-dark-2);
+  }
+
+  .pf__ring {
+    width: clamp(68px, 6.8vw, 92px);
+    flex: none;
+  }
+
+  .pf__ring :global(.gl__fill) {
+    transition: clip-path 0.7s var(--ease);
+  }
+
+  .pf__meter {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .pf__meter-lab {
+    color: var(--ink-dark-2);
+  }
+
+  .pf__meter-val {
+    font-family: var(--f-serif);
+    font-size: var(--fs-d3);
+    font-weight: var(--fw-medium);
+    line-height: 1.05;
+    color: var(--signal);
+  }
+
+  .pf__track {
+    margin-top: 8px;
+    height: 2px;
+    background: var(--rule-dark);
+    overflow: hidden;
+  }
+
+  .pf__track i {
+    display: block;
+    height: 100%;
+    background: var(--signal);
+    transform-origin: 0 50%;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .pf__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .pf__stage {
+    font-size: var(--fs-h4);
+    color: var(--signal);
+  }
+
+  .pf__state {
+    color: var(--ink-dark-2);
+  }
+
+  .pf__ttl {
+    margin-top: 14px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+    color: var(--ink-dark);
+  }
+
+  .pf__sum {
+    margin-top: 14px;
+    max-width: 34em;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-dark-2);
+  }
+
+  .pf__checks {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-dark-2);
+    display: grid;
+    gap: 10px;
+  }
+
+  .pf__checks li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: baseline;
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: var(--ink-dark);
+  }
+
+  .pf__chk-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.25px var(--signal);
+    transform: translateY(-1px);
+  }
+
+  .pf__chk-dot.is-solid {
+    background: var(--signal);
+  }
+
+  @media (max-width: 1023px) {
+    .pf__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf__steps {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .pf__sheet {
+      padding: 28px 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pf__controls {
+      width: 100%;
+    }
+
+    .pf__play,
+    .pf__next {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .pf__step {
+      padding-right: 0;
+    }
+  }
+</style>

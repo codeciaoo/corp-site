@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   href: string;
   en: string;
+  external?: boolean;
 }
 
 export const SITE_NAME = "CodeCiao";
@@ -9,16 +10,25 @@ export const SITE_URL = "https://code-ciao.com";
 export const CONTACT_EMAIL = "assistant@codeciao.com";
 
 export const SITE_DESCRIPTION =
-  "CodeCiaoは、紙やExcel、手作業で続けてきた業務を長く使えるシステムに置き換えるソフトウェア会社です。業務システムの新規開発、生成AIの組み込み、移行に対応します。";
+  "複雑な業務システムを、AIで、速く、確かにつくるソフトウェア会社です。業務システムの新規開発、生成AIの組み込み、移行、AI駆動開発の導入に対応します。";
 
 export const NAV: NavItem[] = [
+  { label: "サービス", href: "/services", en: "Services" },
   { label: "つくり方", href: "/approach", en: "Approach" },
   { label: "実績", href: "/projects", en: "Work" },
+  { label: "協業", href: "/partners", en: "Partners" },
   { label: "会社", href: "/about", en: "About" },
 ];
 
 export const FOOTER_NAV: NavItem[] = [
   ...NAV,
+  { label: "品質保証", href: "/quality", en: "Quality" },
+  {
+    label: "技術ブログ",
+    href: "https://zenn.dev/p/codeciao",
+    en: "Blog",
+    external: true,
+  },
   { label: "お問い合わせ", href: "/contact", en: "Contact" },
   { label: "個人情報保護方針", href: "/privacy-policy", en: "Privacy" },
 ];

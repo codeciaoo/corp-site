@@ -25,7 +25,9 @@ const routesArg = process.argv.find(arg => arg.startsWith("--routes="));
 
 const ROUTES = [
   "/",
+  "/services",
   "/approach",
+  "/quality",
   "/projects",
   "/projects/core-saas",
   "/projects/safety-ai",
@@ -33,6 +35,7 @@ const ROUTES = [
   "/projects/aws-account-platform",
   "/projects/ec2-to-ecs",
   "/about",
+  "/partners",
   "/members",
   "/members/tahara",
   "/members/ichinose",
@@ -138,8 +141,8 @@ const TYPE_SKIP = [
 ];
 const TYPE_RULES = [
   [/font-size:\s*([^;]+);/, /^(var\(--fs-[a-z0-9]+\)|var\(--wk-h2\)|[\d.]+em|inherit)$/],
-  [/font-weight:\s*([^;]+);/, /^(var\(--fw-(regular|bold)\)|inherit)$/],
-  [/font-family:\s*([^;]+);/, /^(var\(--f-(sans|mono)\)|inherit)$/],
+  [/font-weight:\s*([^;]+);/, /^(var\(--fw-(regular|medium|bold)\)|inherit)$/],
+  [/font-family:\s*([^;]+);/, /^(var\(--f-(sans|serif|mono)\)|inherit)$/],
 ];
 
 async function checkTypeTokens() {

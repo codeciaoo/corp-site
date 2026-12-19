@@ -5,20 +5,21 @@ import { COMPANY, CONTACT_EMAIL, NAV } from "@/data/site";
 
 interface Props {
   pathname: string;
+  initialDark?: boolean;
 }
 
-const { pathname } = Astro.props;
+const { pathname, initialDark = false } = Astro.props;
 const isCurrent = (href: string): boolean =>
   pathname === href || pathname.startsWith(`${href}/`);
-// 狭い画面で追従するボタン
 const quick = { href: "/contact", label: "相談する" };
 ---
 
-<header class="hd" data-header>
+<header class:list={["hd", { "is-dark": initialDark }]} data-header>
   <div class="hd__in">
     <a class="hd__logo" href="/" aria-label="CodeCiaoのトップページへ">
       <Logo />
     </a>
+
     {
       !isCurrent("/contact") && (
         <a class="btn btn--solid hd__quick" href={quick.href} data-quick>
@@ -26,6 +27,7 @@ const quick = { href: "/contact", label: "相談する" };
         </a>
       )
     }
+
     <button
       class="hd__menu"
       type="button"
@@ -36,6 +38,7 @@ const quick = { href: "/contact", label: "相談する" };
       <span class="hd__bars" aria-hidden="true"><i></i><i></i></span>
       <span data-menu-label>メニュー</span>
     </button>
+
     <nav class="hd__nav" id="gnav" aria-label="メインメニュー" data-menu>
       <ul>
         {
@@ -55,27 +58,41 @@ const quick = { href: "/contact", label: "相談する" };
           ))
         }
       </ul>
+
+      <button
+        class="hd__mode"
+        type="button"
+        aria-pressed="false"
+        aria-label="設計の線と検証の塗りを切り替える"
+        data-blueprint-toggle
+      >
+        <span class="hd__mode-dot" aria-hidden="true"></span>
+        <span class="mono" data-mode-label>塗り / 検証</span>
+      </button>
+
       <a
         class="btn hd__cta"
         href="/contact"
         aria-current={isCurrent("/contact") ? "page" : undefined}
       >
         お問い合わせ
-        <svg class="arw" viewBox="0 0 14 10" aria-hidden="true"
-          ><path
+        <svg class="arw" viewBox="0 0 14 10" aria-hidden="true">
+          <path
             d="M0 5h12M8 1l4 4-4 4"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"></path></svg
-        >
+            stroke-width="1.35"
+          ></path>
+        </svg>
       </a>
+
       <div class="hd__foot" aria-hidden="true">
         <div
           class="hd__ciao fx"
           data-pre="hidden"
           data-post="solid"
           data-state="hidden"
-          data-glyphs="1.5"
+          data-glyphs="1.4"
           data-menu-ciao
         >
           <Glyph name="c" index={0} />
@@ -98,9 +115,26 @@ const quick = { href: "/contact", label: "相談する" };
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--paper);
-    /* ページの切り替えで、ヘッダーだけは動かさない（site.css の page transition） */
+    background: var(--glass-light);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink);
     view-transition-name: site-header;
+    transition:
+      background 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+
+  .hd.is-dark {
+    background: var(--glass-dark);
+    color: var(--ink-dark);
+    --ink: var(--ink-dark);
+    --ink-2: var(--ink-dark-2);
+    --rule: var(--rule-dark);
+    --teal: var(--signal);
+    --teal-deep: var(--signal);
+    --btn-over: var(--ink-dark);
+    --btn-over-ink: var(--void);
   }
 
   .hd__in {
@@ -118,34 +152,41 @@ const quick = { href: "/contact", label: "相談する" };
     flex: none;
     min-height: 44px;
     color: var(--teal);
+    transition: color 0.35s var(--ease);
   }
 
   .hd__logo :global(svg) {
-    height: 22px;
+    height: 21px;
     width: auto;
   }
 
   .hd__nav {
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 28px;
   }
 
   .hd__nav ul {
     display: flex;
-    gap: 30px;
+    gap: 28px;
   }
 
   .hd__nav li a {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     text-decoration: none;
     font-size: var(--fs-small);
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.06em;
+    font-weight: var(--fw-regular);
+    letter-spacing: 0.05em;
     line-height: 1;
     min-height: 44px;
+    white-space: nowrap;
+    transition: color 0.25s var(--ease);
+  }
+
+  .hd__nav li a[aria-current="page"] {
+    font-weight: var(--fw-bold);
   }
 
   .hd__en {
@@ -153,16 +194,64 @@ const quick = { href: "/contact", label: "相談する" };
     color: var(--ink-2);
   }
 
-  .hd__menu {
-    display: none;
+  /* 静かな活版風の「線 / 塗」スイッチ（囲いすぎず、さりげなく） */
+  .hd__mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.25s var(--ease);
   }
 
-  .hd__foot {
-    display: none;
+  .hd__mode:hover,
+  .hd__mode:focus-visible {
+    color: var(--ink);
   }
 
-  /* 狭い画面で、ページを送ったら出す「相談する」。
-     広い画面ではナビの「お問い合わせ」があるので出さない */
+  .hd__mode[aria-pressed="true"] {
+    color: var(--teal-deep);
+  }
+
+  .hd.is-dark .hd__mode[aria-pressed="true"] {
+    color: var(--signal);
+  }
+
+  .hd__mode-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: inset 0 0 0 1.25px var(--teal);
+    transition: background 0.25s var(--ease);
+  }
+
+  .hd__mode[aria-pressed="true"] .hd__mode-dot {
+    background: transparent;
+  }
+
+  .hd.is-dark .hd__cta {
+    color: var(--ink-dark);
+    box-shadow: inset 0 0 0 1px var(--signal-dim);
+  }
+
+  .hd.is-dark .hd__cta::before {
+    background: var(--signal);
+  }
+
+  .hd.is-dark .hd__cta:hover,
+  .hd.is-dark .hd__cta:focus-visible,
+  .hd.is-dark .hd__cta:active {
+    color: var(--void);
+  }
+
+  .hd__menu,
+  .hd__foot,
   .hd__quick {
     display: none;
   }
@@ -181,23 +270,28 @@ const quick = { href: "/contact", label: "相談する" };
     left: 0;
     right: 0;
     bottom: 0;
-    height: 2px;
+    height: 1.5px;
     background: var(--teal);
     transform-origin: 0 50%;
     transform: scaleX(var(--p, 0));
   }
 
-  @media (max-width: 1023px) {
-    .hd__nav {
-      gap: 22px;
+  @media (max-width: 1120px) {
+    .hd__nav,
+    .hd__nav ul {
+      gap: 16px;
     }
 
-    .hd__nav ul {
-      gap: 20px;
+    .hd__mode {
+      padding: 0 4px;
     }
   }
 
   @media (max-width: 899px) {
+    .hd__in {
+      position: relative;
+    }
+
     .hd__menu {
       display: inline-flex;
       align-items: center;
@@ -205,14 +299,14 @@ const quick = { href: "/contact", label: "相談する" };
       font-size: var(--fs-caption);
       font-weight: var(--fw-bold);
       line-height: 1;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink);
       background: none;
       border: 0;
-      border-radius: 99px;
-      box-shadow: inset 0 0 0 1.5px var(--teal);
+      border-radius: var(--r-pill);
+      box-shadow: inset 0 0 0 1px var(--teal-deep);
       min-height: 44px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -223,13 +317,6 @@ const quick = { href: "/contact", label: "相談する" };
       width: 14px;
     }
 
-    /* 最初の画面を過ぎたら、メニューの左に「相談する」を出す。長いページの途中からでも 1 回で相談へ進める。
-       場所を空けるために、メニューは文字を外して丸いボタンにする */
-    .hd__in {
-      position: relative;
-    }
-
-    /* 出ていない間は場所を取らない（メニューのボタンを押しのけない）ように、重ねて置く */
     .hd__quick {
       display: inline-flex;
       position: absolute;
@@ -239,9 +326,16 @@ const quick = { href: "/contact", label: "相談する" };
       visibility: hidden;
       opacity: 0;
       transform: translateY(-6px);
-      /* 消すときは、すぐに消す。メニューのボタンは同じ瞬間に「メニュー」の文字付きの幅へ戻るので、
-         消える動きを付けると、2 つのボタンが重なって見える */
       transition: none;
+    }
+
+    .hd.is-dark .hd__quick {
+      color: var(--void);
+      box-shadow: inset 0 0 0 1px var(--signal);
+    }
+
+    .hd.is-dark .hd__quick::before {
+      background: var(--signal);
     }
 
     :global(html.is-scrolled:not(.menu-open)) .hd__quick {
@@ -250,7 +344,7 @@ const quick = { href: "/contact", label: "相談する" };
       transform: none;
       transition:
         opacity 0.3s linear,
-        transform 0.4s var(--ease);
+        transform 0.45s var(--ease);
     }
 
     :global(html.is-scrolled:not(.menu-open)) .hd__menu {
@@ -270,20 +364,19 @@ const quick = { href: "/contact", label: "相談する" };
       white-space: nowrap;
     }
 
-
     .hd__bars i {
       display: block;
-      height: 1.5px;
-      background: var(--ink);
+      height: 1.25px;
+      background: currentColor;
       transition: transform 0.4s var(--ease);
     }
 
     :global(.menu-open) .hd__bars i:first-child {
-      transform: translateY(2.75px) rotate(45deg);
+      transform: translateY(2.6px) rotate(45deg);
     }
 
     :global(.menu-open) .hd__bars i:last-child {
-      transform: translateY(-2.75px) rotate(-45deg);
+      transform: translateY(-2.6px) rotate(-45deg);
     }
 
     .hd__nav {
@@ -292,29 +385,42 @@ const quick = { href: "/contact", label: "相談する" };
       right: 0;
       top: var(--hd);
       bottom: 0;
+      height: calc(100svh - var(--hd));
       background: var(--paper);
+      color: var(--ink);
+      --ink: #191816;
+      --ink-2: #57534b;
+      --rule: rgba(25, 24, 22, 0.14);
+      --teal: #146e6a;
+      --teal-deep: #0e5451;
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      padding: 8px var(--m) 32px;
+      padding: 16px var(--m) 36px;
       overflow-y: auto;
       overscroll-behavior: contain;
       visibility: hidden;
       clip-path: inset(0 0 100% 0);
       transition:
-        clip-path 0.6s var(--ease),
-        visibility 0s 0.6s;
+        clip-path 0.55s var(--ease),
+        visibility 0s 0.55s;
+    }
+
+    :global(.menu-open) .hd {
+      background: var(--paper);
+      color: #191816;
     }
 
     :global(.menu-open) .hd__nav {
       visibility: visible;
       clip-path: inset(0 0 0 0);
-      transition: clip-path 0.6s var(--ease);
+      transition: clip-path 0.55s var(--ease);
     }
 
     .hd__nav ul {
       flex-direction: column;
       gap: 0;
+      border-top: 1px solid var(--rule);
     }
 
     .hd__nav li {
@@ -325,17 +431,16 @@ const quick = { href: "/contact", label: "相談する" };
       display: flex;
       width: 100%;
       padding: 20px 0;
-      font-feature-settings: "palt";
+      font-family: var(--f-serif);
       font-size: var(--fs-h2);
-      font-weight: var(--fw-bold);
+      font-weight: var(--fw-medium);
       line-height: 1.4;
-      letter-spacing: var(--ls-heading);
       gap: 14px;
     }
 
     .hd__nav li a .dot {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
     }
 
     .hd__en {
@@ -343,19 +448,27 @@ const quick = { href: "/contact", label: "相談する" };
       margin-left: auto;
     }
 
-    .hd__cta {
-      margin-top: 28px;
-      justify-content: center;
-      padding: 19px 24px;
-      font-size: var(--fs-body);
+    .hd__mode {
+      margin-top: 20px;
+      justify-content: flex-start;
+      padding: 0;
+      border-bottom: 1px solid var(--rule);
     }
 
-    /* メニューの中のお問い合わせは、ページ末尾と同じ塗りのボタンにする */
+    .hd__cta {
+      margin-top: 24px;
+      justify-content: center;
+      padding: 18px 24px;
+      font-size: var(--fs-body);
+      color: var(--paper-3);
+      box-shadow: inset 0 0 0 1px var(--teal-deep);
+    }
+
     .hd__cta::before {
+      background: var(--teal-deep);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    /* 空いた下の面に、線の CIAO を置く。メニューが開いたあと、1 字ずつ下から塗る */
     .hd__foot {
       display: block;
       margin-top: auto;
@@ -365,7 +478,9 @@ const quick = { href: "/contact", label: "相談する" };
     .hd__ciao {
       display: flex;
       gap: 2.37%;
-      --d0: 420ms;
+      --d0: 360ms;
+      --gl-line: var(--teal);
+      --gl-fill: var(--teal);
     }
 
     .hd__ciao :global(.gl--a) {
@@ -387,7 +502,6 @@ const quick = { href: "/contact", label: "相談する" };
     }
   }
 
-  /* 幅 360px 未満では、ロゴに重なるので「相談する」を出さない（メニューの中にある） */
   @media (max-width: 359px) {
     .hd__quick {
       display: none;
