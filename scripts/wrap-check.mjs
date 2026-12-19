@@ -30,7 +30,15 @@ let base = option("base", "");
 
 const ROUTES = [
   "/",
+  "/services",
   "/approach",
+  "/quality",
+  "/engineering",
+  "/engineering/ai-large-scale-business-system",
+  "/engineering/ai-agent-quality-gate",
+  "/engineering/ssot-business-system-ai",
+  "/engineering/ddd-architecture-ai",
+  "/partners",
   "/projects",
   "/projects/core-saas",
   "/projects/java-migration-tools",

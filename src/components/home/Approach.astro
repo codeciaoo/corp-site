@@ -1,10 +1,58 @@
 ---
-// 03 / つくり方。深い松煙墨の面に、静かな建築写真としっぽり明朝、
-// 5つの工程を順に確かめられる校正シート（Proof Folio）を配する。
-import VerificationStudio from "@/components/approach/VerificationStudio.astro";
+// 03 / 開発手法と品質保証。
+// 深い松煙墨の面で「AIの自己申告だけで納品しない」姿勢と、
+// 独立検証の仕組み図、実測記録の要点を簡潔に示す（5工程の対話シートは /approach が正）。
 import Arrow from "@/components/site/Arrow.astro";
-import Fx from "@/components/site/Fx.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
+
+const GATES = [
+  {
+    no: "01",
+    role: "実装",
+    title: "AIエージェント",
+    note: "設計書とテスト計画を前提に変更と単体テストを作成",
+    tone: "default",
+  },
+  {
+    no: "02",
+    role: "自動検証",
+    title: "差分・統合チェック",
+    note: "実際の差分・最新コミット・前後比較と修正前失敗を確認",
+    tone: "teal",
+  },
+  {
+    no: "03",
+    role: "独立検証",
+    title: "別セッションレビュー",
+    note: "会話履歴を共有しない別の視点で境界条件と仕様を確認",
+    tone: "teal",
+  },
+  {
+    no: "04",
+    role: "最終承認",
+    title: "人による判断",
+    note: "金額・最終確認・構成変更・セキュリティと人員を承認",
+    tone: "human",
+  },
+];
+
+const HIGHLIGHTS = [
+  {
+    value: "16.6% → 9.3%",
+    label: "AIの作業を人が訂正した割合",
+    note: "7月と9月の記録（会話ログを人が分類）",
+  },
+  {
+    value: "261 → 1",
+    label: "管理者権限で接続する結合テストクラス",
+    note: "本番同等の権限によるデータ分離検証へ切替",
+  },
+  {
+    value: "25分 → 2分",
+    label: "データ移行の結合テスト所要時間",
+    note: "移行処理を本体から分離し依存を自動検査",
+  },
+];
 ---
 
 <section
@@ -15,32 +63,52 @@ import SectionHead from "@/components/site/SectionHead.astro";
   <SectionHead no="03" en="Approach" title="開発手法" id="h-approach" big />
   <div class="body">
     <p class="ap__head">
-      <Fx text="検証を通したものだけを 届ける" />
+      AIが正しいと言っただけで 納品しない
     </p>
     <p class="ap__lead phrase">
-      AIエージェントが書いたコードは、独立したAIレビュー・自動チェック・担当者の確認を経て納品します。実装が速くなった分を、品質検証の仕組みづくりに充てています。
+      実装と検証を分離し、自動テストと独立したレビューを組み合わせています。検証の根拠が残る仕組みで、安心して任せられるAI駆動開発を行います。
     </p>
 
-    <figure class="ap__photo" data-slide-in>
-      <img
-        src="/images/editorial/gallery-alcove.webp"
-        width="1344"
-        height="756"
-        alt="朝の光が斜めに差す静かな土壁の空間と、くぼみに置かれた青磁の器"
-        loading="lazy"
-      />
-      <figcaption class="ap__cap mono">
-        シンプルにつくる 長く使い続けられる 説明できる形で引き継ぐ
+    <figure class="gate" data-slide-in>
+      <figcaption class="gate__cap mono">
+        <span>Quality Gate / 実装と検証の分離</span>
+        <span>多店舗向け業務基幹SaaSの運用例</span>
       </figcaption>
+      <ol class="gate__flow">
+        {
+          GATES.map(step => (
+            <li class:list={["gate__step", `is-${step.tone}`]}>
+              <p class="gate__meta mono">
+                <span>{step.no}</span>
+                <span>{step.role}</span>
+              </p>
+              <h3 class="gate__ttl">{step.title}</h3>
+              <p class="gate__note">{step.note}</p>
+            </li>
+          ))
+        }
+      </ol>
     </figure>
 
-    <div class="ap__studio">
-      <VerificationStudio />
-    </div>
+    <dl class="ap__metrics">
+      {
+        HIGHLIGHTS.map(item => (
+          <div class="ap__metric">
+            <dt class="ap__m-lab">{item.label}</dt>
+            <dd class="ap__m-val t-num">{item.value}</dd>
+            <dd class="ap__m-note mono">{item.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
     <div class="ap__actions">
-      <a class="btn btn--lg ap__link" href="/approach">
-        開発手法を詳しく見る
+      <a class="btn btn--lg ap__link" href="/quality#evidence">
+        検証記録を詳しく見る
+        <Arrow />
+      </a>
+      <a class="link ap__sub" href="/approach">
+        開発手法（5工程）を見る
         <Arrow />
       </a>
       <a class="link ap__sub" href="/engineering">
@@ -68,40 +136,145 @@ import SectionHead from "@/components/site/SectionHead.astro";
     font-size: var(--fs-d2);
     line-height: var(--lh-display);
     letter-spacing: var(--ls-display);
-    --st: 48ms;
+    color: var(--ink-dark);
   }
 
   .ap__lead {
-    margin-top: 24px;
-    max-width: 36em;
+    margin-top: 20px;
+    max-width: 38em;
     font-size: var(--fs-lead);
     line-height: var(--lh-lead);
     color: var(--ink-dark-2);
   }
 
-  .ap__photo {
-    margin: clamp(36px, 4.6vw, 56px) 0 0;
-  }
-
-  .ap__photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  /* 実装と検証の分離図版 */
+  .gate {
+    margin-top: clamp(32px, 4.2vw, 48px);
+    padding: clamp(20px, 2.4vw, 28px);
+    background: var(--void-2);
+    border: 1px solid var(--rule-dark);
     border-radius: var(--r-sm);
   }
 
-  .ap__cap {
-    margin-top: 10px;
+  .gate__cap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-dark);
     color: var(--ink-dark-2);
   }
 
-  .ap__studio {
-    margin-top: clamp(44px, 5.6vw, 72px);
+  .gate__flow {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .gate__step {
+    position: relative;
+    padding: 16px;
+    border: 1px solid var(--rule-dark);
+    border-radius: var(--r-sm);
+    background: var(--void);
+  }
+
+  .gate__step.is-teal {
+    border-color: var(--signal-dim);
+    background: rgba(130, 194, 186, 0.06);
+  }
+
+  .gate__step.is-human {
+    border-color: rgba(223, 176, 122, 0.45);
+    background: rgba(223, 176, 122, 0.06);
+  }
+
+  .gate__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink-dark-2);
+  }
+
+  .gate__step.is-teal .gate__meta {
+    color: var(--signal);
+  }
+
+  .gate__step.is-human .gate__meta {
+    color: var(--ochre-dark);
+  }
+
+  .gate__ttl {
+    margin-top: 10px;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h4);
+    line-height: 1.35;
+    color: var(--ink-dark);
+  }
+
+  .gate__note {
+    margin-top: 8px;
+    font-size: var(--fs-caption);
+    line-height: 1.65;
+    color: var(--ink-dark-2);
+  }
+
+  /* 実測記録ハイライト */
+  .ap__metrics {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink-dark);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .ap__metric {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 22px 20px 22px 0;
+    border-right: 1px solid var(--rule-dark);
+  }
+
+  .ap__metric + .ap__metric {
+    padding-left: 20px;
+  }
+
+  .ap__metric:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .ap__m-val {
+    order: 3;
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.15;
+    color: var(--signal);
+    white-space: nowrap;
+  }
+
+  .ap__m-lab {
+    order: 2;
+    margin-top: 8px;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    line-height: 1.5;
+    color: var(--ink-dark);
+  }
+
+  .ap__m-note {
+    order: 1;
+    margin-top: 6px;
+    color: var(--ink-dark-2);
   }
 
   .ap__actions {
-    margin-top: clamp(36px, 4.4vw, 52px);
+    margin-top: clamp(28px, 3.8vw, 42px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -125,6 +298,27 @@ import SectionHead from "@/components/site/SectionHead.astro";
     }
   }
 
+  @media (max-width: 1080px) {
+    .gate__flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ap__metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .ap__metric,
+    .ap__metric + .ap__metric {
+      padding: 20px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .ap__metric:last-child {
+      border-bottom: 0;
+    }
+  }
+
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -132,6 +326,16 @@ import SectionHead from "@/components/site/SectionHead.astro";
 
     .ap__lead {
       font-size: var(--fs-body);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .gate__flow {
+      grid-template-columns: 1fr;
+    }
+
+    .ap__actions .btn {
+      width: 100%;
     }
   }
 </style>

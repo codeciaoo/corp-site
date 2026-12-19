@@ -3,7 +3,6 @@
 // 繊細な罫線と余白で組んだ図録レイアウト。
 // 主力 SaaSの約190画面は、和紙に押したような19×10の輪の図で表現する。
 import Arrow from "@/components/site/Arrow.astro";
-import Figures from "@/components/site/Figures.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import StatusPill from "@/components/site/StatusPill.astro";
@@ -66,18 +65,10 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
           </div>
           <p class="plate__cap">
             <i class="plate__ic" aria-hidden="true"></i>
-            <span class="mono">設計書ベースの画面構成（1点1画面）</span>
+            <span class="mono">設計書ベースの画面構成（1点1画面 / 累計約1万コミット）</span>
           </p>
         </figure>
       </div>
-
-      {
-        flagship.data.figures && (
-          <div class="flag__figs">
-            <Figures items={flagship.data.figures} />
-          </div>
-        )
-      }
     </article>
 
     <ul class="cases">
@@ -259,10 +250,6 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
     border-radius: 50%;
     border: 1.25px solid var(--teal);
     flex: none;
-  }
-
-  .flag__figs {
-    margin-top: clamp(32px, 4vw, 48px);
   }
 
   .cases {

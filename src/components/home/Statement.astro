@@ -4,6 +4,7 @@
 // 繊細な1本の仕切りを左右に動かして見比べられる、静かなインタラクティブ見開き。
 import Arrow from "@/components/site/Arrow.astro";
 import Fx from "@/components/site/Fx.astro";
+import Glyph from "@/components/site/Glyph.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
 import { BEFORE_AFTER } from "@/data/home";
 
@@ -12,10 +13,26 @@ const cleanText = (value: string): string => value.replace(/\|/g, "");
 ---
 
 <section class="sec grid st" id="ciao" aria-labelledby="h-ciao">
-  <SectionHead no="01" en="Ciao" title="置き換えと刷新" id="h-ciao" big />
+  <SectionHead no="01" en="Ciao" title="ブランドの意味" id="h-ciao" big />
 
   <div class="body">
     <p class="st__head">
+      <span class="ph">こんにちは 新しい仕組み</span>
+      <span class="ph">さよなら これまでのやり方</span>
+    </p>
+
+    <p class="st__lead phrase">
+      Ciaoは出会いにも別れにも使うイタリア語のあいさつです。紙の日報やExcel集計、改修できないパッケージなど、現場の運用を切り替えるところまで担います。
+    </p>
+
+    <div class="ciao-strip" data-ciao data-glyphs="1.4" role="img" aria-label="CIAO">
+      <Glyph name="c" index={0} />
+      <Glyph name="i" index={1} />
+      <Glyph name="a" index={2} />
+      <Glyph name="o" index={3} />
+    </div>
+
+    <div class="st__subhead">
       <span class="ph">新しい仕組みを</span><span class="ph"
         ><Fx text="迎える" delay={180} /></span
       >
@@ -27,11 +44,7 @@ const cleanText = (value: string): string => value.replace(/\|/g, "");
           class="fx--quiet-sm"
         /></span
       >
-    </p>
-
-    <p class="st__lead phrase">
-      Ciaoは出会いにも別れにも使うイタリア語のあいさつです。紙の日報やExcel集計、改修できないパッケージ製品など、現場を支えてきた仕組みの置き換えを手がけてきました。新しいシステムをつくるだけでなく、これまでの運用を無理なく切り替えるところまで担います。
-    </p>
+    </div>
 
     <div class="morph" data-morph>
       <div class="morph__tabs" role="tablist" aria-label="置き換えの事例">
@@ -357,26 +370,75 @@ const cleanText = (value: string): string => value.replace(/\|/g, "");
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
-    font-size: var(--fs-d3);
-    line-height: 1.42;
+    font-size: var(--fs-d2);
+    line-height: 1.3;
     letter-spacing: var(--ls-display);
-    max-width: 18em;
+    color: var(--ink);
   }
 
   .st__head .ph {
-    display: inline-block;
+    display: block;
   }
 
   .st__lead {
-    margin-top: 24px;
+    margin-top: 20px;
     max-width: 38em;
     font-size: var(--fs-lead);
     line-height: var(--lh-lead);
     color: var(--ink-2);
   }
 
+  .ciao-strip {
+    margin-top: clamp(24px, 3vw, 36px);
+    display: flex;
+    gap: 2.37%;
+    width: 100%;
+    max-width: 420px;
+    --gl-line: var(--teal);
+    --gl-fill: var(--teal);
+    touch-action: manipulation;
+  }
+
+  .ciao-strip :global(.gl) {
+    cursor: crosshair;
+  }
+
+  .ciao-strip :global(.gl--a) {
+    margin: 0 -2.1% 0 -1.5%;
+  }
+
+  :global(html.js:not(.rm)) .ciao-strip :global(.gl__line) {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1.001;
+    animation: line-fallback 1.3s var(--ease) 3s forwards;
+  }
+
+  @keyframes line-fallback {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .st__subhead {
+    margin-top: clamp(36px, 4.4vw, 56px);
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.45;
+    letter-spacing: var(--ls-heading);
+  }
+
+  .st__subhead .ph {
+    display: inline-block;
+  }
+
+  .st__subhead .ph:nth-child(2) {
+    margin-right: 0.45em;
+  }
+
   .morph {
-    margin-top: clamp(44px, 5.2vw, 72px);
+    margin-top: clamp(24px, 3vw, 36px);
   }
 
   .morph__tabs {

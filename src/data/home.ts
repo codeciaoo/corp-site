@@ -62,6 +62,14 @@ export const SERVICES: Service[] = [
     related: { href: "/projects/core-saas" },
   },
   {
+    verb: "移行・刷新",
+    en: "Migrate",
+    title: "Java移行・クラウド刷新",
+    body: "Java・Jakarta EE・Struts移行の調査やテスト設計から、EC2からECSへの無停止移行まで対応します。影響調査やタグ変換を仕組み化し、根拠の残る形で進めます。",
+    tags: ["Java / Jakarta EE", "Struts → JSTL", "EC2 → ECS", "AWS / IaC"],
+    related: { href: "/projects/java-migration-tools" },
+  },
+  {
     verb: "AI活用",
     en: "Embed",
     title: "生成AIの業務組み込み",
@@ -70,15 +78,7 @@ export const SERVICES: Service[] = [
     related: { href: "/projects/safety-ai" },
   },
   {
-    verb: "移行",
-    en: "Migrate",
-    title: "Java移行・クラウド刷新",
-    body: "Java・Jakarta EE・Struts移行の調査やテスト設計から、EC2からECSへの無停止移行まで対応します。影響調査やタグ変換を仕組み化し、根拠の残る形で進めます。",
-    tags: ["Java / Jakarta EE", "Struts → JSTL", "EC2 → ECS", "AWS / IaC"],
-    related: { href: "/projects/java-migration-tools" },
-  },
-  {
-    verb: "定着支援",
+    verb: "導入支援",
     en: "Enable",
     title: "AI駆動開発の導入支援",
     body: "AIエージェントを活用した開発プロセスを、お客様のチームに合わせて導入します。閉域環境での構築から、手順書・解説動画・研修まで対応します。",

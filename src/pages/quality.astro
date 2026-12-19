@@ -1,6 +1,6 @@
 ---
-// 品質保証のご案内。
-// 発注側の不安を仕組みと承認済みの記録で解消する。未検証の数値や非公開情報は掲載しない。
+// 品質保証のご案内（検証記録・セキュリティ・品質管理の正）。
+// 開発手法の仕組みを「発注側の安心」へ翻訳し、実測記録は前提条件と限界を含めて公開する。
 import Arrow from "@/components/site/Arrow.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -11,34 +11,37 @@ import Base from "@/layouts/Base.astro";
 export const prerender = true;
 
 const SECTIONS = [
-  { no: "01", href: "#concerns", en: "Concerns", title: "よくある懸念への対策" },
+  { no: "01", href: "#concerns", en: "Concerns", title: "発注前の懸念と回答" },
   { no: "02", href: "#evidence", en: "Evidence", title: "検証・改善の記録" },
   { no: "03", href: "#security", en: "Security", title: "セキュリティ対策の5層" },
-  { no: "04", href: "#human", en: "Human", title: "人が判断する領域" },
-  { no: "05", href: "#honesty", en: "Policy", title: "数値と実績の公開方針" },
-  { no: "06", href: "#handover", en: "Hand over", title: "体制と引き継ぎ成果物" },
+  { no: "04", href: "#policy", en: "Policy", title: "数値と実績の公開方針" },
 ];
 
 const CONCERNS = [
   {
-    q: "仕様と実装が食い違いませんか",
-    a: "実装前に設計書とテスト計画を作成します。途中で仕様変更があれば、コードと同じ更新で設計書も直します。",
+    q: "仕様書とシステムが食い違いませんか",
+    tech: "設計書基準・SSOT",
+    a: "実装前に設計書とテスト計画を作成し、仕様変更はコードと同じタイミングで反映します。API仕様やDB構造からも型や定義書を生成し、不一致を防ぎます。",
   },
   {
-    q: "AIの見落としがそのまま残りませんか",
-    a: "実装を担当したAIとは会話履歴を共有しない別のAIが、変更内容とテストを独立して検証します。差し戻し時は推測を含めず、観測した事実だけを返します。",
+    q: "将来の機能追加や改修で障害が増えませんか",
+    tech: "DDD・約28,000件の自動テスト",
+    a: "業務ルールをドメインモデルに集め、モジュール間の依存を自動テストで検査します。単体・結合・E2Eの回帰検証で、既存機能への波及を早期に検出します。",
   },
   {
-    q: "同じ不具合を繰り返しませんか",
-    a: "一度発生したミスや不具合は、テストと静的解析のルールに追加します。次からは人の注意力に頼らず、自動チェックで変更を止めます。",
+    q: "AI開発を安心して任せられますか",
+    tech: "独立検証・品質ゲート",
+    a: "実装したAIの報告だけで完了にしません。会話履歴を共有しない別セッションのレビュー、差分に基づく自動チェック、担当者による最終承認を組み合わせます。",
   },
   {
-    q: "権限やデータ分離は検証していますか",
-    a: "管理者権限ではなく、本番と同じ権限で結合テストを実行します。他事業者のデータへアクセスできないことを、導入前に確認しています。",
+    q: "権限やデータ分離は本番相当で確認していますか",
+    tech: "本番同等権限の結合テスト",
+    a: "管理者権限ではなく本番と同じ権限で結合テストを実行します。他事業者のデータへアクセスできないことを、導入前に機械的に検証します。",
   },
   {
-    q: "納品後に社内で保守できなくなりませんか",
-    a: "Markdownの設計書・テスト結果・手順書・解説動画を残します。別の担当者が引き継いで運用・改修を続けられる状態で納品します。",
+    q: "将来別の会社や社内チームへ引き継げますか",
+    tech: "設計書更新・手順書・解説動画",
+    a: "Markdownの設計書・テスト結果・手順書・解説動画をリポジトリで管理します。特定個人に知識を閉じ込めない形で納品するため、後任の保守が可能です。",
   },
 ];
 
@@ -46,22 +49,22 @@ const EVIDENCE = [
   {
     value: "261 → 1",
     label: "管理者権限で接続する結合テストのクラス数",
-    note: "多店舗向け業務基幹SaaSの案件で、本番と同じ権限によるデータ分離検証へ切り替えました。",
+    note: "多店舗向け業務基幹SaaSの案件で、本番と同じ権限によるデータ分離検証へ切り替えました。件数そのものではなく検証条件の是正を示す記録です。",
   },
   {
     value: "25分 → 2分",
     label: "データ移行の結合テスト所要時間",
-    note: "移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。",
+    note: "移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。検証の待ち時間を抑え回帰テストを回しやすくしました。",
   },
   {
     value: "16.6% → 9.3%",
     label: "人がAIの作業を訂正した割合",
-    note: "多店舗向け業務基幹SaaSの案件における7月と9月の記録です。会話ログを人が読んで分類した値です。",
+    note: "多店舗向け業務基幹SaaSの案件における7月と9月の記録です。会話ログを人が読んで分類した値であり、時期ごとの作業内容の違いも影響します。",
   },
   {
     value: "30分 → 5分",
     label: "デプロイ所要時間",
-    note: "不動産ポータルサイトのEC2からECSへの移行実績です。コンテナ検査と人の承認フローを組み込みました。",
+    note: "不動産ポータルサイトのEC2からECSへの移行実績です。コンテナの自動検査と人の承認フローを組み込み、運用作業を月に約40時間削減しました。",
   },
 ];
 
@@ -93,37 +96,18 @@ const SECURITY_LAYERS = [
   },
 ];
 
-const HUMAN_DECISIONS = [
-  "金額",
-  "納品物の最終確認",
-  "アーキテクチャの大きな変更",
-  "セキュリティ",
-  "組織・人員に関わる判断",
-];
-
 const LIMITS = [
   {
     title: "実測していない数値は掲載しない",
-    body: "一般的な生産性向上率や、裏付けのない削減率は出しません。案件ごとの集計時期と前提条件をあわせて示します。",
+    body: "一般的な生産性向上率や、裏付けのない削減率は出しません。テスト件数やコミット数だけで品質を誇示せず、対象と背景をセットで示します。",
   },
   {
-    title: "集計条件と前提を明記する",
-    body: "各数値の対象範囲・集計時期・分類方法をあわせて示します。運用後に確認できる指標は、実測が取れ次第順次公開します。",
+    title: "集計条件と限界を明記する",
+    body: "各数値の対象範囲・集計時期・分類方法をあわせて示します。開発中の案件については、確認済みの記録と導入後に測る効果を区別します。",
   },
   {
     title: "守秘義務を徹底する",
     body: "公開実績では顧客社名や業種の詳細を伏せ、置き換えた業務内容と開発の進め方を紹介しています。",
-  },
-];
-
-const DELIVERABLES = [
-  { en: "Design Doc", title: "設計書", body: "Markdownで管理した設計書を、仕様の基準として納品します。" },
-  { en: "Runbook", title: "手順書と引き継ぎ資料", body: "日々の運用や障害対応を別の担当者が続けられる形で整理します。" },
-  { en: "Video", title: "解説動画", body: "システム構成や意思決定の背景を動画で残し、新規メンバーにも共有できます。" },
-  {
-    en: "Training",
-    title: "研修・セキュリティ講習",
-    body: "クラウドセキュリティ講習やAI駆動開発の実務研修を実施し、教材とあわせてチームへ定着させます。",
   },
 ];
 ---
@@ -131,27 +115,35 @@ const DELIVERABLES = [
 <Base
   darkHero
   title="品質保証"
-  description="設計書基準、独立したAIレビュー、自動チェック、人による最終承認を組み合わせた品質保証の仕組みと、検証・改善の記録を紹介します。"
+  description="発注前の懸念への回答、検証・改善の記録、セキュリティ対策の5層、数値と実績の公開方針をまとめています。"
 >
   <PageHero
     theme="dark"
     en="Quality"
     label="品質保証"
     title="確かめてから|届ける"
-    lead="AIで実装が速くなった分、品質検証の工程を仕組み化しています。見落としやすい変更は、独立したAIレビューと自動チェックで事前に止めます。"
+    lead="AIが書いたコードをAIが正しいと言っただけで納品しません。発注前の懸念と、現場で記録した検証データを公開しています。"
   >
     <PageIndex items={SECTIONS} />
   </PageHero>
 
-  <!-- 01 よくある懸念への対策 -->
+  <!-- 01 発注前の懸念と回答 -->
   <section class="sec grid" id="concerns" aria-labelledby="h-concerns">
-    <SectionHead no="01" en="Concerns" title="よくある懸念への対策" id="h-concerns" />
+    <SectionHead
+      no="01"
+      en="Concerns"
+      title="発注前の懸念と回答"
+      id="h-concerns"
+    />
     <div class="body">
       <dl class="cn-list">
         {
           CONCERNS.map(item => (
             <div class="cn-row">
-              <dt class="cn-q">{item.q}</dt>
+              <dt class="cn-head">
+                <span class="cn-q">{item.q}</span>
+                <span class="mono cn-tech">{item.tech}</span>
+              </dt>
               <dd class="cn-a">{item.a}</dd>
             </div>
           ))
@@ -161,11 +153,20 @@ const DELIVERABLES = [
   </section>
 
   <!-- 02 検証・改善の記録 -->
-  <section class="sec sec--ink grid" id="evidence" aria-labelledby="h-evidence">
-    <SectionHead no="02" en="Evidence" title="検証・改善の記録" id="h-evidence" />
+  <section
+    class="sec sec--ink grid"
+    id="evidence"
+    aria-labelledby="h-evidence"
+  >
+    <SectionHead
+      no="02"
+      en="Evidence"
+      title="検証・改善の記録"
+      id="h-evidence"
+    />
     <div class="body">
       <p class="lead-copy phrase">
-        良い結果だけを切り取らず、開発の中で実際に記録した変化を前提条件とあわせて公開しています。
+        良い結果だけを切り取らず、開発の中で記録した変化を前提条件とあわせて公開しています。
       </p>
       <dl class="ev-list">
         {
@@ -180,11 +181,11 @@ const DELIVERABLES = [
       </dl>
       <div class="ev-actions">
         <a class="btn btn--lg" href="/approach">
-          開発手法を見る
+          開発手法（5工程）を見る
           <Arrow />
         </a>
-        <a class="link ev-sub" href="/projects/core-saas">
-          業務基幹SaaSの実績を読む
+        <a class="link ev-sub" href="/engineering">
+          技術ノートで仕組みを読む
         </a>
       </div>
     </div>
@@ -200,7 +201,7 @@ const DELIVERABLES = [
     />
     <div class="body">
       <p class="lead-copy phrase">
-        案件ごとに守る場所と検査方法を整理します。人が基準を決め、ルール型の自動検査とAIレビューで継続的に確認する方針です。
+        案件ごとに守る場所と検査方法を整理します。人が基準を決め、ルール型の自動検査とAIレビューで継続的に確認します。
       </p>
       <dl class="sc-list">
         {
@@ -221,31 +222,18 @@ const DELIVERABLES = [
     </div>
   </section>
 
-  <!-- 04 人が判断する領域 -->
-  <section class="sec sec--tint grid" id="human" aria-labelledby="h-human">
-    <SectionHead no="04" en="Human" title="人が判断する領域" id="h-human" />
-    <div class="body">
-      <p class="lead-copy phrase">
-        自動チェックと独立検証を通過したあと、次の5領域は担当者が自分の目で確認して判断します。
-      </p>
-      <ol class="hm-list">
-        {
-          HUMAN_DECISIONS.map((item, index) => (
-            <li class="hm-row">
-              <span class="mono hm-no" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span class="hm-txt">{item}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- 05 数値と実績の公開方針 -->
-  <section class="sec grid" id="honesty" aria-labelledby="h-honesty">
-    <SectionHead no="05" en="Policy" title="数値と実績の公開方針" id="h-honesty" />
+  <!-- 04 数値と実績の公開方針 -->
+  <section
+    class="sec sec--tint grid"
+    id="policy"
+    aria-labelledby="h-honesty"
+  >
+    <SectionHead
+      no="04"
+      en="Policy"
+      title="数値と実績の公開方針"
+      id="h-honesty"
+    />
     <div class="body">
       <ul class="lm-grid">
         {
@@ -257,43 +245,17 @@ const DELIVERABLES = [
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <!-- 06 体制と引き継ぎ成果物 -->
-  <section class="sec sec--tint grid" id="handover" aria-labelledby="h-handover">
-    <SectionHead
-      no="06"
-      en="Hand over"
-      title="体制と引き継ぎ成果物"
-      id="h-handover"
-    />
-    <div class="body">
-      <p class="lead-copy phrase">
-        案件ごとに代表取締役の田原 翼が責任者として窓口と進行を担います。納品後も社内で保守・運用できるよう、次の成果物と支援を用意します。
-      </p>
-      <ul class="dl-grid">
-        {
-          DELIVERABLES.map(item => (
-            <li class="dl-card">
-              <span class="serif-it dl-en">{item.en}</span>
-              <h3 class="dl-ttl">{item.title}</h3>
-              <p class="dl-body">{item.body}</p>
-            </li>
-          ))
-        }
-      </ul>
       <div class="dl-links">
-        <a class="link" href="/engineering">
-          技術ノートを読む
+        <a class="link" href="/approach#hand-over">
+          引き継ぎ成果物の詳細を見る
           <Arrow />
         </a>
-        <a class="link" href="/members">
-          メンバーの経歴を見る
+        <a class="link" href="/about#continuity">
+          開発体制と継続性を見る
           <Arrow />
         </a>
-        <a class="link" href="/partners">
-          協業のご案内を見る
+        <a class="link" href="/projects/core-saas">
+          業務基幹SaaSの実績を読む
           <Arrow />
         </a>
       </div>
@@ -316,18 +278,28 @@ const DELIVERABLES = [
     color: var(--ink-2);
   }
 
-  /* 01 5つの不安と対策 */
+  .sec--ink .lead-copy {
+    color: var(--ink-dark-2);
+  }
+
+  /* 01 懸念と回答 */
   .cn-list {
     border-top: 1px solid var(--ink);
   }
 
   .cn-row {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     column-gap: clamp(20px, 3vw, 44px);
     row-gap: 10px;
     padding: 24px 0;
     border-bottom: 1px solid var(--rule);
+  }
+
+  .cn-head {
+    display: grid;
+    gap: 6px;
+    align-content: start;
   }
 
   .cn-q {
@@ -335,6 +307,10 @@ const DELIVERABLES = [
     font-weight: var(--fw-medium);
     font-size: var(--fs-h3);
     line-height: 1.45;
+  }
+
+  .cn-tech {
+    color: var(--teal-deep);
   }
 
   .cn-a {
@@ -350,7 +326,7 @@ const DELIVERABLES = [
 
   .ev-item {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     grid-template-rows: auto auto;
     column-gap: var(--g);
     row-gap: 6px;
@@ -442,32 +418,7 @@ const DELIVERABLES = [
     color: var(--ink-2);
   }
 
-  /* 04 人が決めること */
-  .hm-list {
-    margin-top: clamp(28px, 3.6vw, 44px);
-    border-top: 1px solid var(--ink);
-  }
-
-  .hm-row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: var(--g);
-    align-items: baseline;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .hm-no {
-    color: var(--ochre);
-  }
-
-  .hm-txt {
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-h2);
-  }
-
-  /* 04 明記している前提 */
+  /* 04 公開方針 */
   .lm-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -491,46 +442,8 @@ const DELIVERABLES = [
     color: var(--ink-2);
   }
 
-  /* 06 引き継ぎと継続性 */
-  .dl-grid {
-    margin-top: clamp(28px, 3.6vw, 44px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--ink);
-  }
-
-  .dl-card {
-    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.8vw, 32px) clamp(26px, 3vw, 36px) 0;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .dl-card:nth-child(even) {
-    padding-left: clamp(20px, 2.8vw, 32px);
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .dl-en {
-    font-size: var(--fs-small);
-    color: var(--teal);
-  }
-
-  .dl-ttl {
-    margin-top: 10px;
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-h2);
-  }
-
-  .dl-body {
-    margin-top: 10px;
-    color: var(--ink-2);
-    line-height: var(--lh-body);
-  }
-
   .dl-links {
-    margin-top: clamp(24px, 3vw, 34px);
+    margin-top: clamp(28px, 3.6vw, 40px);
     display: flex;
     flex-wrap: wrap;
     gap: 12px 32px;
@@ -569,16 +482,6 @@ const DELIVERABLES = [
   }
 
   @media (max-width: 767px) {
-    .dl-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .dl-card,
-    .dl-card:nth-child(even) {
-      padding: 24px 0;
-      border-right: 0;
-    }
-
     .ev-actions .btn {
       width: 100%;
     }

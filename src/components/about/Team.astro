@@ -40,6 +40,24 @@ import { MEMBERS } from "@/data/members";
       メンバーを見る
       <Arrow />
     </a>
+
+    <div class="tm__cont" id="continuity">
+      <h3 class="tm__cont-ttl">体制と継続性の考え方</h3>
+      <p class="tm__cont-lead">
+        少人数の会社でも継続して任せられるよう、特定個人に知識を閉じ込めない運用を徹底しています。
+      </p>
+      <ul class="dots tm__cont-list">
+        <li>
+          PM・バックエンド・フロントエンド・AIの専任メンバーを軸に、案件に応じて社員と業務委託パートナーで編成します
+        </li>
+        <li>
+          設計書・技術判断記録・自動テスト・手順書・解説動画をリポジトリで一元管理します
+        </li>
+        <li>
+          担当交代や社内チームへの内製化、他社への引き継ぎが必要になっても、同じ資料と検査基盤から作業を引き継げます
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -161,6 +179,34 @@ import { MEMBERS } from "@/data/members";
     grid-column: 1 / -1;
     justify-self: start;
     margin-top: clamp(36px, 4.4vw, 56px);
+  }
+
+  .tm__cont {
+    grid-column: 1 / -1;
+    margin-top: clamp(48px, 5.6vw, 76px);
+    padding-top: clamp(28px, 3.4vw, 42px);
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: calc(var(--hd) + 32px);
+  }
+
+  .tm__cont-ttl {
+    font-family: var(--f-serif);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .tm__cont-lead {
+    margin-top: 12px;
+    max-width: 38em;
+    color: var(--ink-2);
+    line-height: var(--lh-body);
+  }
+
+  .tm__cont-list {
+    margin-top: 20px;
+    max-width: 44em;
   }
 
   @media (max-width: 899px) {

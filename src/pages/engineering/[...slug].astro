@@ -1,6 +1,7 @@
 ---
 import Arrow from "@/components/site/Arrow.astro";
 import Cta from "@/components/site/Cta.astro";
+import { normalizeArticleCategory } from "@/data/engineering";
 import Base from "@/layouts/Base.astro";
 import { getPublishedArticles } from "@/lib/articles";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
@@ -22,6 +23,7 @@ const { article } = Astro.props;
 const { data } = article;
 const { Content, headings } = await render(article);
 const toc = headings.filter(heading => heading.depth === 2);
+const displayCategory = normalizeArticleCategory(data.category);
 
 const formatDate = (date: Date): string => {
   const year = date.getUTCFullYear();
@@ -43,7 +45,7 @@ const formatDate = (date: Date): string => {
           <span class="dot is-on" aria-hidden="true"></span>
           <span class="serif-it art-en">Engineering</span>
           <span class="art-sep" aria-hidden="true">/</span>
-          <span class="mono">{data.category}</span>
+          <span class="mono">{displayCategory}</span>
         </p>
         <h1 class="art-ttl">{data.title}</h1>
         <dl class="art-meta mono">
@@ -58,7 +60,9 @@ const formatDate = (date: Date): string => {
           <div class="art-meta__item">
             <dt>著者</dt>
             <dd>
-              {data.role} {data.author}
+              <a class="art-author" href="/members#tahara">
+                {data.role} {data.author}
+              </a>
             </dd>
           </div>
           <div class="art-meta__item">
@@ -205,6 +209,19 @@ const formatDate = (date: Date): string => {
     color: var(--ink-dark);
   }
 
+  .art-author {
+    color: var(--ink-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--signal-dim);
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 0.25s var(--ease);
+  }
+
+  .art-author:hover,
+  .art-author:focus-visible {
+    text-decoration-color: var(--signal);
+  }
+
   .art-body {
     align-items: start;
   }
@@ -254,8 +271,13 @@ const formatDate = (date: Date): string => {
 
   .art-prose {
     grid-column: 4 / -1;
-    max-width: 44em;
+    max-width: 40em;
     min-width: 0;
+  }
+
+  .art-prose :global(strong) {
+    font-weight: var(--fw-bold);
+    color: var(--ink);
   }
 
   .art-prose :global(h2) {

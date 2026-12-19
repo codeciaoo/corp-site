@@ -40,12 +40,20 @@ const items = SERVICES.map((service, index) => ({
   <SectionHead no="02" en="Services" title="提供サービス" id="h-services" big />
 
   <div class="body">
+    <p class="sv__pos phrase">
+      複雑な業務システムの開発と刷新を軸に、AI駆動開発の導入支援やSIerとの協業も提供しています。
+    </p>
     <ol class="sv">
       {
         items.map(item => (
           <li class="sv__col" data-slide-in>
             <div class="sv__head">
-              <span class="sv__en serif-it">{item.en}</span>
+              <span class="sv__en serif-it">
+                {item.en}
+                <span class="sv__tier mono">
+                  {item.index < 2 ? "/ 主力" : "/ 応用・支援"}
+                </span>
+              </span>
               <svg
                 class="sv__icon"
                 viewBox="0 0 40 40"
@@ -129,6 +137,20 @@ const items = SERVICES.map((service, index) => ({
   .body {
     grid-column: 4 / -1;
     min-width: 0;
+  }
+
+  .sv__pos {
+    margin-bottom: clamp(24px, 3vw, 36px);
+    max-width: 38em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-2);
+  }
+
+  .sv__tier {
+    margin-left: 8px;
+    font-style: normal;
+    color: var(--ink-2);
   }
 
   .sv {
