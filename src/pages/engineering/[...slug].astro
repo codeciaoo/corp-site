@@ -110,6 +110,14 @@ const formatDate = (date: Date): string => {
   <Cta lead="複雑な業務システムの開発やAI導入後の品質保証について、お気軽にご相談ください。" />
 </Base>
 
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>(".art-prose table, .art-prose pre")) {
+    if (el.scrollWidth > el.clientWidth) {
+      el.tabIndex = 0;
+    }
+  }
+</script>
+
 <style>
   .art-hero {
     padding: clamp(48px, 6.4vw, 96px) var(--m) clamp(44px, 5vw, 72px);
@@ -333,6 +341,11 @@ const formatDate = (date: Date): string => {
     color: inherit;
   }
 
+  /* Shiki github-dark のコメント色（#6A737D）は背景 #24292E 上で 3.05:1 のため AA 基準に引き上げる */
+  .art-prose :global(pre.astro-code span[style*="#6A737D" i]) {
+    color: var(--ink-dark-2) !important;
+  }
+
   .art-prose :global(table) {
     margin-top: 24px;
     width: 100%;
@@ -391,6 +404,11 @@ const formatDate = (date: Date): string => {
     .art-prose :global(table) {
       display: block;
       overflow-x: auto;
+    }
+
+    .art-prose :global(th:first-child),
+    .art-prose :global(td:first-child) {
+      white-space: nowrap;
     }
   }
 </style>
