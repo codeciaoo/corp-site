@@ -10,7 +10,6 @@
 // 767px 以下では、番号を --fs-num（64〜96px）で置き、1 件ごとの画面の主役にする。
 import Arrow from "@/components/site/Arrow.astro";
 import Phrases from "@/components/site/Phrases.astro";
-import StatusPill from "@/components/site/StatusPill.astro";
 import Bars from "./Bars.astro";
 import Diagram from "./Diagram.astro";
 import Roles from "./Roles.astro";
@@ -32,12 +31,10 @@ const headingId = `h-${project.id}`;
 <li
   class:list={["row", { "row--lead": lead, "sec--ink": lead }]}
   id={project.id}
-  data-status={data.status}
 >
   <article class="row__in" aria-labelledby={headingId}>
     <div class="row__rail">
       <p class="row__no" aria-hidden="true">{no}</p>
-      <StatusPill status={data.status} invert={lead} />
     </div>
     <h2 class="row__ttl">
       <a class="row__link" href={`/projects/${project.id}`}>

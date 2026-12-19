@@ -4,8 +4,6 @@ import Flow from "@/components/approach/Flow.astro";
 import Handover from "@/components/approach/Handover.astro";
 import Index from "@/components/approach/Index.astro";
 import Judgment from "@/components/approach/Judgment.astro";
-import ReservationCrossSection from "@/components/approach/ReservationCrossSection.astro";
-import VerificationStudio from "@/components/approach/VerificationStudio.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
 import { HERO } from "@/data/approach";
@@ -17,7 +15,7 @@ export const prerender = true;
 <Base
   darkHero
   title="開発手法"
-  description="AIエージェントが実装し、会話履歴を共有しない別セッションでの検証と自動チェックを経て、最後に人が確認します。CodeCiaoの開発手法を紹介します。"
+  description="AIエージェントが実装し、別のAIによる検証と自動の検査を通して、最後に担当者が確認します。CodeCiaoの開発手法を紹介します。"
 >
   <PageHero
     theme="dark"
@@ -26,65 +24,11 @@ export const prerender = true;
     title={HERO.title}
     lead={HERO.lead}
   >
-    <p class="ap-quick">
-      <a class="link ap-quick__lnk" href="#integrity-check">
-        データ変更の断面検証例を見る
-      </a>
-    </p>
     <Index />
   </PageHero>
-  <ReservationCrossSection />
-  <section class="sec sec--ink ap-demo" aria-label="検証工程のインタラクティブ図">
-    <div class="ap-demo__in">
-      <VerificationStudio />
-      <p class="ap-demo__more">
-        <a class="link" href="/quality">
-          品質保証の仕組みと検証・改善の記録を見る
-        </a>
-        <a class="link" href="/engineering">
-          技術ノートを読む
-        </a>
-      </p>
-    </div>
-  </section>
   <Flow />
   <AiRules />
   <Judgment />
   <Handover />
-  <Cta lead="この開発プロセスを自社チームに取り入れたい方も、お気軽にご相談ください。" />
+  <Cta lead="この開発手法を自社のチームに取り入れたい方も、ご相談ください。" />
 </Base>
-
-<style>
-  .ap-quick {
-    margin-top: 18px;
-  }
-
-  .ap-quick__lnk {
-    color: var(--signal);
-    text-decoration: underline;
-    text-underline-offset: 0.28em;
-  }
-
-  .ap-demo {
-    padding-top: clamp(56px, 6vw, 88px);
-    padding-bottom: clamp(56px, 6vw, 88px);
-    border-top: 1px solid var(--rule-dark);
-  }
-
-  .ap-demo__in {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .ap-demo__more {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 10px 28px;
-  }
-
-  .ap-demo__more :global(.link) {
-    color: var(--ink-dark);
-  }
-</style>

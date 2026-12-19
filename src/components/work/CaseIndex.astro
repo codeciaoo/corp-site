@@ -2,7 +2,6 @@
 // 実績の一覧の目次。ヒーローの下端に、ラベル「Contents / 目次」と、罫線で区切った 5 行を置く（つくり方のページの目次と同じ組み方）。
 // 12 列のうち、ラベルは 1 列目、番号と題名は 4 列目、状況のピルと業界は 8 列目から始める。
 // 行を押すと、その案件へ移動する。
-import StatusPill from "@/components/site/StatusPill.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -29,7 +28,6 @@ const titleOf = (title: string): string => title.replace(/\s*\|\s*/g, "");
             </span>
             <span class="cx__ttl">{titleOf(project.data.title)}</span>
             <span class="cx__meta mono">
-              <StatusPill status={project.data.status} />
               <span>{project.data.industry}</span>
             </span>
           </a>

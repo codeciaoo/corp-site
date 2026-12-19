@@ -1,9 +1,9 @@
 ---
-// 03 / 検証方法。
-// 工程カードと数値の二段構成をやめ、「検出した問題 → 直したこと → どう確かめたか」の1事例に絞って見せる。
-// ほかの数値や観測値は /quality、5工程の詳細は /approach が正。
+// 04 / 開発手法。設計から人の確認までの 5 つの工程を、1 行ずつ示す。
+// 工程の詳しい説明は /approach、検証と安全の考え方は /quality にある。
 import Arrow from "@/components/site/Arrow.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
+import { STEPS } from "@/data/home";
 ---
 
 <section
@@ -11,49 +11,34 @@ import SectionHead from "@/components/site/SectionHead.astro";
   id="approach"
   aria-labelledby="h-approach"
 >
-  <SectionHead no="03" en="Approach" title="検証方法" id="h-approach" big />
+  <SectionHead no="04" en="Approach" title="開発手法" id="h-approach" big />
   <div class="body">
-    <p class="ap__head">
-      AIが正しいと言っただけで 納品しない
-    </p>
+    <p class="ap__head">確かめたものだけを 届ける</p>
     <p class="ap__lead phrase">
-      実装と検証を分け、会話履歴を共有しない別セッションでの確認と機械的な検査を組み合わせています。納品前の最終確認は担当者が行います。
+      CodeCiaoは、AIエージェントで実装を速くし、その分の時間を品質の確認に使います。実装と検証を分け、最後に担当者が確認してから納品します。
     </p>
 
-    <div class="case-box">
-      <p class="case-box__cap mono">
-        <span>検証の1例 / 多店舗向け業務基幹SaaS（開発中・リリース前）</span>
-        <span>管理者権限で接続する結合テストクラス <span class="nb">261 → 1</span></span>
-      </p>
-      <dl class="case-box__grid">
-        <div class="case-box__step">
-          <dt class="mono">01 / 検出した問題</dt>
-          <dd>
-            結合テストの261クラスが管理者権限でDBに接続しており、事業者間のデータ分離の不具合を見落とすおそれがありました。
-          </dd>
-        </div>
-        <div class="case-box__step">
-          <dt class="mono">02 / 直したこと</dt>
-          <dd>
-            管理者権限で接続する結合テストクラスを261から1へ減らし、本番同等の権限で接続する構成へ切り替えました。
-          </dd>
-        </div>
-        <div class="case-box__step">
-          <dt class="mono">03 / どう確かめたか</dt>
-          <dd>
-            本番同等の権限で結合テストを実行し、他事業者のデータへアクセスできないことを機械的に検証しています。
-          </dd>
-        </div>
-      </dl>
-    </div>
+    <ol class="ap__steps">
+      {
+        STEPS.map((step, index) => (
+          <li class="ap__step">
+            <span class="ap__no mono" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="ap__verb">{step.verb}</span>
+            <span class="ap__sum">{step.summary}</span>
+          </li>
+        ))
+      }
+    </ol>
 
     <div class="ap__actions">
-      <a class="btn btn--lg ap__link" href="/quality#evidence">
-        検証記録とAI利用条件を見る
+      <a class="btn btn--lg ap__link" href="/approach">
+        開発手法を見る
         <Arrow />
       </a>
-      <a class="link ap__sub" href="/approach">
-        設計から確認までの5工程を見る
+      <a class="link ap__sub" href="/quality">
+        品質保証の考え方を見る
         <Arrow />
       </a>
     </div>
@@ -88,42 +73,6 @@ import SectionHead from "@/components/site/SectionHead.astro";
     color: var(--ink-dark-2);
   }
 
-  .case-box {
-    margin-top: clamp(28px, 3.6vw, 44px);
-    padding: clamp(20px, 2.6vw, 30px);
-    background: var(--void-2);
-    border: 1px solid var(--rule-dark);
-    border-radius: var(--r-sm);
-  }
-
-  .case-box__cap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 16px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--rule-dark);
-    color: var(--signal);
-  }
-
-  .case-box__grid {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2.4vw, 28px);
-  }
-
-  .case-box__step dt {
-    color: var(--ink-dark-2);
-  }
-
-  .case-box__step dd {
-    margin-top: 8px;
-    font-size: var(--fs-body);
-    line-height: 1.75;
-    color: var(--ink-dark);
-  }
-
   .ap__actions {
     margin-top: clamp(28px, 3.6vw, 40px);
     display: flex;
@@ -149,12 +98,6 @@ import SectionHead from "@/components/site/SectionHead.astro";
     }
   }
 
-  @media (max-width: 1023px) {
-    .case-box__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -168,6 +111,50 @@ import SectionHead from "@/components/site/SectionHead.astro";
   @media (max-width: 767px) {
     .ap__actions .btn {
       width: 100%;
+    }
+  }
+
+  .ap__steps {
+    margin-top: clamp(28px, 3.6vw, 44px);
+    border-top: 1px solid var(--rule-dark);
+  }
+
+  .ap__step {
+    display: grid;
+    grid-template-columns: 40px minmax(7em, 0.3fr) minmax(0, 1fr);
+    column-gap: var(--g);
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .ap__no {
+    color: var(--signal);
+  }
+
+  .ap__verb {
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-heading);
+    color: var(--ink-dark);
+  }
+
+  .ap__sum {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-dark-2);
+  }
+
+  @media (max-width: 767px) {
+    .ap__step {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .ap__sum {
+      grid-column: 2;
+      margin-top: 4px;
     }
   }
 </style>

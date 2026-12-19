@@ -1,13 +1,10 @@
 ---
-// 01 / 開発実績。
-// 開発中の大型SaaSと完了したECS移行を隣に並べて提示する。
-// 約190個の丸の図は廃止し、規模は注記付きでテキストとして一度だけ示し、
-// 「担当した判断・設計」「検証した条件」「未測定の成果（または記録した変化）」を1行ずつ置く。
+// 02 / 開発実績。主力の案件の規模を 3 つの数字で示し、実績を 1 行ずつ並べる。
+// 置き換えた業務と担当範囲は、実績の詳細のページにある。
 import Arrow from "@/components/site/Arrow.astro";
+import Figures from "@/components/site/Figures.astro";
 import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
-import StatusPill from "@/components/site/StatusPill.astro";
-import { plainText } from "@/lib/fx";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -15,177 +12,39 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const coreSaas = projects.find(p => p.id === "core-saas") ?? projects[0];
-const ecsMigration = projects.find(p => p.id === "ec2-to-ecs");
-const leadIds = new Set(
-  [coreSaas?.id, ecsMigration?.id].filter((id): id is string => Boolean(id)),
-);
-const rest = projects.filter(p => !leadIds.has(p.id));
+const lead = projects.find(project => project.data.figures);
 ---
 
 <section class="sec sec--tint grid wk" id="work" aria-labelledby="h-work">
-  <SectionHead no="01" en="Work" title="開発実績" id="h-work" big />
+  <SectionHead no="02" en="Work" title="開発実績" id="h-work" big />
 
   <div class="body">
-    <div class="wk__leads">
-      {
-        coreSaas && (
-          <article class="card">
-            <div class="card__top mono">
-              <StatusPill status={coreSaas.data.status} />
-              <span>{coreSaas.data.industry}</span>
-            </div>
-            <h3 class="card__ttl">
-              <a class="card__link" href={`/projects/${coreSaas.id}`}>
-                <span class="card__tx">
-                  <Phrases text={coreSaas.data.title} />
-                </span>
-                <span class="case__go" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            </h3>
-
-            <p class="card__shift">
-              <span class="card__before">
-                {plainText(coreSaas.data.before ?? "")}
-              </span>
-              <span class="card__sep" aria-hidden="true">→</span>
-              <span class="card__after">
-                {plainText(coreSaas.data.after ?? "")}
-              </span>
-            </p>
-
-            <div class="ledger" data-ledger>
-              <div class="ledger__head">
-                <span class="mono ledger__cap">業務データの統合イメージ（説明用の架空例）</span>
-                <div class="ledger__tabs" role="group" aria-label="記録の切り替え">
-                  <button type="button" class="ledger__tab" aria-pressed="true" data-ledger-btn="all">揃えて見る</button>
-                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="reserve">受付</button>
-                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="customer">顧客</button>
-                  <button type="button" class="ledger__tab" aria-pressed="false" data-ledger-btn="pos">精算</button>
-                </div>
-              </div>
-              <ul class="ledger__cards">
-                <li class="ledger__card" data-ledger-card="reserve">
-                  <span class="mono">申請・受付</span>
-                  <strong>業務ステータス</strong>
-                  <span>同じ業務IDで参照</span>
-                </li>
-                <li class="ledger__card" data-ledger-card="customer">
-                  <span class="mono">顧客・取引先</span>
-                  <strong>対応履歴</strong>
-                  <span>転記なしで紐づけ</span>
-                </li>
-                <li class="ledger__card" data-ledger-card="pos">
-                  <span class="mono">精算・履歴</span>
-                  <strong>確定・取消</strong>
-                  <span>同じルールで記録</span>
-                </li>
-              </ul>
-            </div>
-
-            <dl class="card__rows">
-              <div>
-                <dt class="mono">担当した判断・設計</dt>
-                <dd>複数業務領域の境界設計、プロジェクトリード・技術統括</dd>
-              </div>
-              <div>
-                <dt class="mono">検証した条件</dt>
-                <dd>管理者権限テスト接続の削減、移行処理分離、別セッション検証</dd>
-              </div>
-              <div>
-                <dt class="mono">未測定の成果</dt>
-                <dd>本番稼働後の障害率・保守工数・業務時間短縮（リリース前のため未測定）</dd>
-              </div>
-            </dl>
-
-            <p class="card__scale">
-              案件全体の規模（開発中・リリース前）: 19業務領域 / 設計書上の約190画面 / 自動テスト約28,000件
-            </p>
-          </article>
-        )
-      }
-
-      {
-        ecsMigration && (
-          <article class="card">
-            <div class="card__top mono">
-              <StatusPill status={ecsMigration.data.status} />
-              <span>{ecsMigration.data.industry}</span>
-            </div>
-            <h3 class="card__ttl">
-              <a class="card__link" href={`/projects/${ecsMigration.id}`}>
-                <span class="card__tx">
-                  <Phrases text={ecsMigration.data.title} />
-                </span>
-                <span class="case__go" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            </h3>
-
-            <p class="card__shift">
-              <span class="card__before">
-                {plainText(ecsMigration.data.before ?? "")}
-              </span>
-              <span class="card__sep" aria-hidden="true">→</span>
-              <span class="card__after">
-                {plainText(ecsMigration.data.after ?? "")}
-              </span>
-            </p>
-
-            <div class="card__stat">
-              <span class="mono card__stat-lab">デプロイ所要時間</span>
-              <span class="card__stat-val t-num">30分 → 5分</span>
-            </div>
-
-            <div class="route-box" role="img" aria-label="ALBとRoute 53が新タスクの正常稼働確認後に旧タスクから経路を切り替えるブルーグリーンデプロイの模式図">
-              <p class="mono route-box__cap">経路切替（ブルーグリーンデプロイ）</p>
-              <div class="route-box__flow" aria-hidden="true">
-                <span class="route-node route-node--entry">ALB / Route 53</span>
-                <span class="route-lines">
-                  <span class="route-path is-old">旧タスク（切替後に停止）</span>
-                  <span class="route-path is-new">新タスク（正常確認後に切替）</span>
-                </span>
-              </div>
-              <p class="route-box__note">30分→5分はデプロイ所要時間であり、停止時間ではありません。</p>
-            </div>
-
-            <dl class="card__rows">
-              <div>
-                <dt class="mono">担当した判断・設計</dt>
-                <dd>ECS Fargate化、IaC、ブルーグリーンデプロイと脆弱性検査の導入</dd>
-              </div>
-              <div>
-                <dt class="mono">検証した条件</dt>
-                <dd>検証・社内環境で並行稼働し、新タスク正常確認後に本番切替</dd>
-              </div>
-              <div>
-                <dt class="mono">記録した変化</dt>
-                <dd>OS更新などの運用作業を月に約40時間削減（デプロイ時間とは別集計）</dd>
-              </div>
-            </dl>
-          </article>
-        )
-      }
-    </div>
+    {
+      lead?.data.figures && (
+        <div class="wk__fig">
+          <p class="wk__cap mono">
+            多店舗の事業者向け業務基幹SaaSの規模
+          </p>
+          <Figures items={lead.data.figures} />
+        </div>
+      )
+    }
 
     <ul class="cases">
       {
-        rest.map((project, index) => (
+        projects.map((project, index) => (
           <li class="cases__item">
             <a class="case" href={`/projects/${project.id}`}>
               <span class="case__no mono" aria-hidden="true">
-                {String(index + 3).padStart(2, "0")}
+                {String(index + 1).padStart(2, "0")}
               </span>
               <span class="case__main">
                 <span class="case__ttl">
                   <Phrases text={project.data.title} />
                 </span>
                 <span class="case__meta mono">
-                  <StatusPill status={project.data.status} />
                   <span>{project.data.industry}</span>
+                  <span>{project.data.role.split(" / ").slice(0, 2).join(" / ")}</span>
                 </span>
               </span>
               <span class="case__go" aria-hidden="true">
@@ -204,297 +63,10 @@ const rest = projects.filter(p => !leadIds.has(p.id));
   </div>
 </section>
 
-<script>
-  document.querySelectorAll<HTMLElement>("[data-ledger]").forEach(root => {
-    const btns = Array.from(
-      root.querySelectorAll<HTMLButtonElement>("[data-ledger-btn]"),
-    );
-    const cards = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-ledger-card]"),
-    );
-    btns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.ledgerBtn ?? "all";
-        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-        cards.forEach(card => {
-          const match = key === "all" || card.dataset.ledgerCard === key;
-          card.classList.toggle("is-dim", !match);
-          card.classList.toggle("is-focus", key !== "all" && match);
-        });
-      });
-    });
-  });
-</script>
-
 <style>
   .body {
     grid-column: 4 / -1;
     min-width: 0;
-  }
-
-  .wk__leads {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 32px);
-    align-items: stretch;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(22px, 2.4vw, 30px);
-    background: var(--paper-3);
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
-    min-width: 0;
-  }
-
-  .card__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
-    color: var(--ink-2);
-  }
-
-  .card__ttl {
-    margin-top: 14px;
-    font-family: var(--f-serif);
-    font-feature-settings: "palt";
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-h2);
-    line-height: 1.38;
-  }
-
-  .card__link {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 14px;
-    align-items: start;
-    text-decoration: none;
-  }
-
-  .card__shift {
-    margin-top: 14px;
-    padding: 12px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-    font-size: var(--fs-small);
-    line-height: 1.6;
-  }
-
-  .card__before {
-    color: var(--ink-2);
-  }
-
-  .card__sep {
-    color: var(--teal-deep);
-  }
-
-  .card__after {
-    font-weight: var(--fw-bold);
-    color: var(--ink);
-  }
-
-  .card__stat {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 12px;
-    padding: 10px 14px;
-    background: var(--paper-2);
-    border-left: 2px solid var(--teal-deep);
-  }
-
-  .card__stat-lab {
-    color: var(--ink-2);
-  }
-
-  .card__stat-val {
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-h3);
-    color: var(--teal-deep);
-  }
-
-  .card__rows {
-    margin-top: 14px;
-    display: grid;
-    gap: 12px;
-    font-size: var(--fs-small);
-    line-height: 1.65;
-  }
-
-  .card__rows dt {
-    color: var(--teal-deep);
-  }
-
-  .card__rows dd {
-    margin-top: 2px;
-    color: var(--ink-2);
-  }
-
-  .card__scale {
-    margin-top: auto;
-    padding-top: 16px;
-    font-size: var(--fs-caption);
-    line-height: 1.65;
-    color: var(--ink-2);
-  }
-
-  /* 3台帳の切り替え（架空の説明例） */
-  .ledger {
-    margin-top: 14px;
-    padding: 12px;
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-  }
-
-  .ledger__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .ledger__cap {
-    color: var(--ink-2);
-  }
-
-  .ledger__tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
-  .ledger__tab {
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid var(--rule);
-    border-radius: var(--r-pill);
-    background: var(--paper-3);
-    color: var(--ink-2);
-    font-size: var(--fs-label);
-    font-weight: var(--fw-bold);
-    cursor: pointer;
-    transition:
-      background 0.25s var(--ease),
-      color 0.25s var(--ease),
-      border-color 0.25s var(--ease);
-  }
-
-  .ledger__tab[aria-pressed="true"] {
-    background: var(--teal-deep);
-    border-color: var(--teal-deep);
-    color: var(--paper-3);
-  }
-
-  .ledger__cards {
-    margin-top: 10px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .ledger__card {
-    padding: 10px;
-    background: var(--paper-3);
-    border: 1px solid var(--teal-deep);
-    border-radius: 2px;
-    display: grid;
-    gap: 2px;
-    font-size: var(--fs-caption);
-    line-height: 1.4;
-    color: var(--ink-2);
-    transition:
-      opacity 0.25s var(--ease),
-      transform 0.25s var(--ease);
-  }
-
-  .ledger__card strong {
-    font-size: var(--fs-small);
-    color: var(--ink);
-  }
-
-  .ledger__card.is-dim {
-    opacity: 0.4;
-    border-color: var(--rule);
-  }
-
-  .ledger__card.is-focus {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(14, 84, 81, 0.14);
-  }
-
-  /* ECS 経路切替図（デプロイ時間 ≠ 停止時間） */
-  .route-box {
-    margin-top: 12px;
-    padding: 12px;
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-  }
-
-  .route-box__cap {
-    color: var(--ink-2);
-  }
-
-  .route-box__flow {
-    margin-top: 10px;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-  }
-
-  .route-node--entry {
-    padding: 8px 10px;
-    background: var(--void);
-    color: var(--ink-dark);
-    font-family: var(--f-mono);
-    font-size: var(--fs-label);
-    border-radius: 2px;
-    white-space: nowrap;
-  }
-
-  .route-lines {
-    display: grid;
-    gap: 6px;
-  }
-
-  .route-path {
-    padding: 6px 10px;
-    border-radius: 2px;
-    font-size: var(--fs-caption);
-    line-height: 1.35;
-  }
-
-  .route-path.is-old {
-    border: 1px dashed rgba(25, 24, 22, 0.35);
-    color: var(--ink-2);
-    background: var(--paper);
-  }
-
-  .route-path.is-new {
-    border: 1.5px solid var(--teal-deep);
-    color: var(--teal-deep);
-    font-weight: var(--fw-bold);
-    background: rgba(20, 110, 106, 0.1);
-  }
-
-  .route-box__note {
-    margin-top: 8px;
-    font-size: var(--fs-label);
-    line-height: 1.5;
-    color: var(--ink-2);
   }
 
   .cases {
@@ -571,15 +143,11 @@ const rest = projects.filter(p => !leadIds.has(p.id));
     transition: clip-path 0.5s var(--ease);
   }
 
-  .card__link:hover .case__go,
-  .card__link:focus-visible .case__go,
   .case:hover .case__go,
   .case:focus-visible .case__go {
     color: var(--paper-3);
   }
 
-  .card__link:hover .case__go::before,
-  .card__link:focus-visible .case__go::before,
   .case:hover .case__go::before,
   .case:focus-visible .case__go::before {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
@@ -594,12 +162,6 @@ const rest = projects.filter(p => !leadIds.has(p.id));
     margin-top: clamp(28px, 3.6vw, 44px);
   }
 
-  @media (max-width: 1080px) {
-    .wk__leads {
-      grid-template-columns: 1fr;
-    }
-  }
-
   @media (max-width: 899px) {
     .body {
       grid-column: 1 / -1;
@@ -607,10 +169,6 @@ const rest = projects.filter(p => !leadIds.has(p.id));
   }
 
   @media (max-width: 767px) {
-    .ledger__cards,
-    .route-box__flow {
-      grid-template-columns: 1fr;
-    }
 
     .case {
       grid-template-columns: 2em minmax(0, 1fr) auto;
@@ -625,5 +183,10 @@ const rest = projects.filter(p => !leadIds.has(p.id));
     .wk__all {
       width: 100%;
     }
+  }
+
+  .wk__cap {
+    margin-bottom: 12px;
+    color: var(--ink-2);
   }
 </style>

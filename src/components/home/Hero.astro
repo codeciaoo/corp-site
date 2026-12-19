@@ -1,8 +1,7 @@
 ---
 // トップページの冒頭。
-// 左に事業内容と実績・協業の入口、右に「動く業務設計図（業務データ変更シミュレーション）」を置く。
+// 何の会社かを 2 行の見出しと 1 文で伝え、相談と実績の入口を置く。
 import Arrow from "@/components/site/Arrow.astro";
-import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
 ---
 
 <section class="hero" data-hero aria-label="CodeCiao">
@@ -14,32 +13,28 @@ import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
         <span class="hero__dot" aria-hidden="true"></span>
         <span class="serif-it hero__brand">CodeCiao</span>
         <span class="hero__sep" aria-hidden="true">/</span>
-        <span class="mono">業務システムの開発・刷新</span>
+        <span class="mono">業務システムの開発会社</span>
       </p>
 
       <h1 class="hero__h1">
         <span class="hero__line">複雑な業務システムを</span>
-        <span class="hero__line">設計から実装まで</span>
+        <span class="hero__line">AIで速く 確かにつくる</span>
       </h1>
 
       <p class="hero__lead phrase">
-        複雑な業務システムの開発から既存システムの移行・刷新まで。業務の流れと例外条件を整理し、AIを活用した実装と自動テスト、人のレビューで進めます。
+        CodeCiaoは、業務システムの設計から開発、品質保証までを担うソフトウェア開発会社です。AIエージェントとエンジニアの専門知識を組み合わせて開発します。
       </p>
 
       <div class="hero__actions">
-        <a class="btn btn--lg btn--solid" href="/projects">
+        <a class="btn btn--lg btn--solid" href="/contact">
+          相談する
+          <Arrow />
+        </a>
+        <a class="btn btn--lg" href="/projects">
           開発実績を見る
           <Arrow />
         </a>
-        <a class="btn btn--lg" href="/partners">
-          協業の進め方
-          <Arrow />
-        </a>
       </div>
-    </div>
-
-    <div class="hero__stage">
-      <ReservationSculpture />
     </div>
   </div>
 </section>
@@ -56,8 +51,8 @@ import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
 <style>
   .hero {
     position: relative;
-    padding: clamp(28px, 4vw, 52px) max(var(--m), calc((100% - 1440px) / 2))
-      clamp(44px, 5vw, 72px);
+    padding: clamp(72px, 11vw, 168px) max(var(--m), calc((100% - 1440px) / 2))
+      clamp(64px, 9vw, 136px);
     overflow: clip;
     background: var(--paper);
     --sec-bg: var(--paper);
@@ -76,16 +71,11 @@ import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
   .hero__in {
     position: relative;
     z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-    column-gap: clamp(28px, 3.6vw, 56px);
-    row-gap: 32px;
-    align-items: center;
   }
 
-  .hero__copy,
-  .hero__stage {
+  .hero__copy {
     min-width: 0;
+    max-width: 860px;
   }
 
   .hero__eyebrow {
@@ -119,8 +109,8 @@ import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
     font-family: var(--f-serif);
     font-feature-settings: "palt";
     font-weight: var(--fw-medium);
-    font-size: clamp(32px, 3.3vw, 52px); /* 型の外: 10文字の見出しを1行に収めるため */
-    line-height: 1.24;
+    font-size: var(--fs-hero);
+    line-height: 1.28;
     letter-spacing: var(--ls-display);
     color: var(--ink);
   }
@@ -145,25 +135,10 @@ import ReservationSculpture from "@/components/home/ReservationSculpture.astro";
     gap: 12px 16px;
   }
 
-  @media (max-width: 1080px) {
-    .hero__in {
-      grid-template-columns: 1fr;
-    }
-
-    .hero__stage {
-      max-width: 720px;
-    }
-  }
-
   @media (max-width: 767px) {
     .hero {
-      padding-top: 24px;
-      padding-bottom: 36px;
-    }
-
-    .hero__h1 {
-      font-size: var(--fs-hero);
-      line-height: 1.28;
+      padding-top: 56px;
+      padding-bottom: 56px;
     }
 
     .hero__lead {

@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = "assistant@codeciao.com";
 export const CONTACT_DESK_LABEL = "CodeCiao株式会社 相談窓口";
 
 export const SITE_DESCRIPTION =
-  "複雑な業務システムの新規開発と、既存システムの移行・刷新を支援する開発会社です。AIエージェントを活用しながら、設計・自動テスト・人による確認まで一貫して担います。";
+  "CodeCiaoは、複雑な業務システムの設計から開発、品質保証までを担うソフトウェア開発会社です。AIエージェントとエンジニアの専門知識を組み合わせて開発します。";
 
 export const NAV: NavItem[] = [
   { label: "サービス", href: "/services", en: "Services" },

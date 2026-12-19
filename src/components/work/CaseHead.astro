@@ -1,24 +1,21 @@
 ---
-// 実績の詳細の冒頭。パンくず、題（墨）、状況、要約、概要の表（業界・期間・役割）。
-// 状況は、字形 o の塗りの量で大きく示し、言葉は状況のピル（StatusPill）で出す（塗りの量は同じ対応）。
+// 実績の詳細の冒頭。パンくず、題（墨）、要約、概要の表（業界・期間・役割）。
 // 概要の表は、題の下の 1〜7 列目に置く（項目名は 1 列目、値は 4 列目から）。右の要約と同じ高さに並ぶ。
 // 余白、ラベルの位置、題の開始位置、リードの開始列（8 列目）は、ほかのページの冒頭（PageHero）と同じ値にする。
 import Phrases from "@/components/site/Phrases.astro";
-import StatusPill from "@/components/site/StatusPill.astro";
 import Roles from "./Roles.astro";
 
 interface Props {
   no: string;
   title: string;
   summary: string;
-  status: string;
   industry: string;
   period: string;
   /** 「 / 」で区切った役割 */
   role: string;
 }
 
-const { no, title, summary, status, industry, period, role } = Astro.props;
+const { no, title, summary, industry, period, role } = Astro.props;
 const columns = Array.from({ length: 12 }, (_, index) => index);
 ---
 
@@ -44,12 +41,6 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
     </nav>
     <div class="ch__main">
       <h1 class="ch__ttl"><Phrases text={title} /></h1>
-      <div class="ch__st">
-        <p class="ch__stx">
-          <span class="mono">Status / 状況</span>
-          <StatusPill status={status} />
-        </p>
-      </div>
       <p class="ch__sum">{summary}</p>
       <dl class="ch__facts">
         <div>
@@ -162,27 +153,6 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
     text-wrap: balance;
   }
 
-  /* 状況。比率と誤認されないよう円環は置かず、文字と小さな状態の印で示す */
-  .ch__st {
-    grid-column: 8 / -1;
-    grid-row: 1;
-    display: flex;
-    align-items: center;
-    margin-top: 0.5em;
-  }
-
-  .ch__stx {
-    display: grid;
-    justify-items: start;
-    gap: 10px;
-    min-width: 0;
-    color: var(--ink-2);
-  }
-
-  .ch__stx .mono {
-    text-transform: none;
-  }
-
   .ch__sum {
     grid-column: 8 / -1;
     grid-row: 2;
@@ -231,12 +201,6 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
   }
 
   @media (max-width: 1023px) {
-    /* 状況 → 題 → 要約 の順に積む */
-    .ch__st {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      margin-top: 4px;
-    }
 
     .ch__ttl {
       grid-column: 1 / -1;
@@ -288,7 +252,7 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .ch__st,
+    
     .ch__ttl,
     .ch__sum,
     .ch__facts {

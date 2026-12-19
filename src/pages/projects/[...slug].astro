@@ -39,7 +39,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { project, no, next, nextNo } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
-const chapters = chaptersOf(data, headings);
+const chapters = chaptersOf(headings);
 // 末尾の呼びかけは、この案件で置き換えたもの（これまで）に合わせて書く
 const ctaLead = data.before
   ? "似た課題をお持ちの方は、現在の運用状況や構成をお聞かせください。"
@@ -52,7 +52,6 @@ const ctaLead = data.before
       no={no}
       title={data.title}
       summary={data.summary}
-      status={data.status}
       industry={data.industry}
       period={data.period}
       role={data.role}

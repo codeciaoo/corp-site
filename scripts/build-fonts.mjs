@@ -28,7 +28,7 @@ const PAGE_HERO_TAG = /<PageHero\b[\s\S]*?>/g;
 const TITLE_ATTR = /\btitle="([^"]*)"/g;
 const FX_TEXT_ATTR = /<Fx\b[^>]*\btext="([^"]*)"/g;
 const CRITICAL_LINES = [
-  { dir: "src/content/projects", pattern: /^(title|status|before|after):.*$/gm },
+  { dir: "src/content/projects", pattern: /^(title|before|after):.*$/gm },
   { file: "src/data/members.ts", pattern: /^\s*(name|role):.*$/gm },
 ];
 

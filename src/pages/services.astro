@@ -22,61 +22,41 @@ const projectTitles = new Map(
 );
 
 const SECTIONS = [
-  { no: "01", href: "#offerings", en: "Offerings", title: "対応領域と成果物" },
-  { no: "02", href: "#migration", en: "Migration", title: "重点テーマ（移行・刷新）" },
-  { no: "03", href: "#contracts", en: "Contracts", title: "契約形態と開始" },
-  { no: "04", href: "#related", en: "Related", title: "関連ページ" },
+  { no: "01", href: "#offerings", en: "Offerings", title: "サービスと成果物" },
+  { no: "02", href: "#contracts", en: "Contracts", title: "契約形態と開始" },
+  { no: "03", href: "#related", en: "Related", title: "関連ページ" },
 ];
 
 const SERVICE_OUTCOMES = [
-  "設計書（Markdown）・実装・自動テスト・引き継ぎ手順書",
-  "非互換調査レポート・テスト設計書・変換ツール・無停止移行構成",
-  "RAG検証結果・業務組み込みAPI・評価確認表・本番移行計画",
-  "開発ルール・スキル / プラグイン・解説動画・実務研修教材",
-];
-
-const MIGRATION_TRACKS = [
-  {
-    en: "Java / Jakarta EE / Struts",
-    title: "Javaバージョンアップ・移行支援",
-    summary:
-      "JDK 9〜25・Jakarta EE 10・Struts 1.x移行を対象にしています。調査からテスト設計・設計書復元・機械変換・閉域環境導入まで仕組み化して支援します。",
-    href: "/projects/java-migration-tools",
-    linkLabel: "Java移行の詳細を見る",
-  },
-  {
-    en: "EC2 → ECS Fargate",
-    title: "EC2からECSへのリプレイス",
-    summary:
-      "手動運用のEC2基盤をECS Fargateへ刷新し、無停止更新・脆弱性自動検査・監視を整備します。不動産領域の移行実績ではデプロイ所要時間30分→5分を記録しました。",
-    href: "/projects/ec2-to-ecs",
-    linkLabel: "EC2→ECS移行の詳細を見る",
-  },
+  "設計書、ソースコード、自動テスト、引き継ぎの手順書",
+  "影響調査の報告書、移行計画、移行後の構成、運用の手順書",
+  "検証の結果、組み込んだ機能、評価の記録、本番移行の計画",
+  "開発ルール、手順書、解説動画、研修の教材",
 ];
 
 const RELATED = [
   {
     en: "Approach",
     title: "開発手法",
-    body: "設計から人による最終確認までの5工程を紹介します。",
+    body: "設計から担当者の最終確認までの5つの工程を紹介します。",
     href: "/approach",
   },
   {
     en: "Quality",
     title: "品質保証",
-    body: "よくある懸念への回答、検証記録、セキュリティ対策の5層をまとめています。",
+    body: "品質の確かめ方、セキュリティ、生成AIの利用条件をまとめています。",
     href: "/quality",
   },
   {
     en: "Partners",
     title: "協業のご案内",
-    body: "ITコンサルティング会社やSIerとの役割分担と協業FAQをまとめています。",
+    body: "ITコンサルティング会社とSIerに向けて、協業の進め方をまとめています。",
     href: "/partners",
   },
   {
     en: "Engineering",
     title: "技術ノート",
-    body: "大規模業務システムの設計・SSOT・テスト・品質ゲートの実践記録です。",
+    body: "設計とテストの実践を、技術者に向けて詳しく書いています。",
     href: "/engineering",
   },
 ];
@@ -84,13 +64,13 @@ const RELATED = [
 
 <Base
   title="開発サービス"
-  description="複雑な業務システムの開発と刷新を軸に、生成AIの業務組み込みやAI駆動開発の導入支援まで4つの領域に対応しています。"
+  description="業務システムの新規開発、既存システムの移行・刷新、生成AIの業務組み込み、AI駆動開発の導入支援の4つの領域に対応しています。"
 >
   <PageHero
     en="Services"
     label="開発サービス"
     title="複雑な業務を|AIで速く確かに"
-    lead="複雑な業務システムの開発と刷新を軸に、生成AIの組み込みやAI駆動開発の導入支援を提供しています。"
+    lead="CodeCiaoは、業務システムの新規開発と刷新を中心に、生成AIの組み込みとAI駆動開発の導入支援を提供しています。"
   >
     <PageIndex items={SECTIONS} />
   </PageHero>
@@ -100,7 +80,7 @@ const RELATED = [
     <SectionHead
       no="01"
       en="Offerings"
-      title="対応領域と成果物"
+      title="サービスと成果物"
       id="h-offerings"
     />
     <div class="body">
@@ -117,9 +97,6 @@ const RELATED = [
                 <div class="of-top">
                   <span class="serif-it of-en">
                     {service.en}
-                    <span class="mono of-tier">
-                      {index < 2 ? "/ 主力領域" : "/ 応用・支援"}
-                    </span>
                   </span>
                   <h3 class="of-verb">{service.verb}</h3>
                 </div>
@@ -149,56 +126,17 @@ const RELATED = [
     </div>
   </section>
 
-  <!-- 02 重点テーマ（移行・刷新） -->
-  <section
-    class="sec sec--tint grid"
-    id="migration"
-    aria-labelledby="h-migration"
-  >
-    <SectionHead
-      no="02"
-      en="Migration"
-      title="重点テーマ（移行・刷新）"
-      id="h-migration"
-    />
-    <div class="body">
-      <div class="mg-grid">
-        {
-          MIGRATION_TRACKS.map((track, index) => (
-            <article class="mg-card">
-              <div class="mg-top">
-                <span class="mono mg-no">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span class="serif-it mg-en">{track.en}</span>
-              </div>
-              <h3 class="mg-ttl">{track.title}</h3>
-              <p class="mg-sum">{track.summary}</p>
-              <a class="of-rel mg-link" href={track.href}>
-                <span class="of-rel-lab mono">Case Study</span>
-                <span class="of-rel-txt">{track.linkLabel}</span>
-                <span class="of-rel-go" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 契約形態と開始 -->
+  <!-- 02 契約形態と開始 -->
   <section class="sec grid" id="contracts" aria-labelledby="h-contracts">
     <SectionHead
-      no="03"
+      no="02"
       en="Contracts"
       title="契約形態と開始"
       id="h-contracts"
     />
     <div class="body">
       <p class="lead-copy phrase">
-        要件の決まり具合に合わせて2つの契約形態から選べます。ヒアリング後に、対象範囲と見積もりの提出時期をご案内します。
+        契約の形は、要件の決まり具合に合わせて2つから選べます。CodeCiaoは、ヒアリングのあとに、対象の範囲と見積もりの提出時期をご案内します。
       </p>
       <div class="ct-grid">
         {
@@ -234,18 +172,18 @@ const RELATED = [
         }
       </ol>
       <p class="ct-note">
-        お見積もりは対象範囲・連携先・テスト要件を伺って個別にお出しします。契約形態や開始時期は、契約手続きやセキュリティ条件の確認を踏まえてご案内します。
+        見積もりは、対象の範囲とテストの要件を伺って、個別にお出しします。
       </p>
     </div>
   </section>
 
-  <!-- 04 関連ページ -->
+  <!-- 03 関連ページ -->
   <section
     class="sec sec--tint grid"
     id="related"
     aria-labelledby="h-related"
   >
-    <SectionHead no="04" en="Related" title="関連ページ" id="h-related" />
+    <SectionHead no="03" en="Related" title="関連ページ" id="h-related" />
     <div class="body">
       <ul class="rl-list">
         {
@@ -270,7 +208,7 @@ const RELATED = [
     </div>
   </section>
 
-  <Cta lead="契約形態や依頼範囲がまだ決まっていなくても大丈夫です。まずは現在の状況をお聞かせください。" />
+  <Cta lead="契約の形と依頼の範囲が決まっていない段階でも構いません。いまの状況をお聞かせください。" />
 </Base>
 
 <style>
@@ -316,12 +254,6 @@ const RELATED = [
   .of-en {
     font-size: var(--fs-h4);
     color: var(--teal);
-  }
-
-  .of-tier {
-    margin-left: 8px;
-    font-style: normal;
-    color: var(--ink-2);
   }
 
   .of-verb {
@@ -430,63 +362,6 @@ const RELATED = [
   .of-rel-go :global(.arw) {
     width: 12px;
     height: 9px;
-  }
-
-  /* 02 重点テーマ */
-  .mg-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--ink);
-  }
-
-  .mg-card {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(28px, 3vw, 40px) clamp(20px, 2.8vw, 36px)
-      clamp(28px, 3vw, 40px) 0;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .mg-card + .mg-card {
-    padding-left: clamp(20px, 2.8vw, 36px);
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .mg-top {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .mg-no {
-    color: var(--ink-2);
-  }
-
-  .mg-en {
-    font-size: var(--fs-small);
-    color: var(--teal);
-  }
-
-  .mg-ttl {
-    margin-top: 14px;
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-h2);
-    line-height: 1.38;
-  }
-
-  .mg-sum {
-    margin-top: 12px;
-    margin-bottom: 24px;
-    color: var(--ink-2);
-    line-height: var(--lh-body);
-  }
-
-  .mg-link {
-    margin-top: auto;
-    padding-top: 20px;
   }
 
   /* 03 契約形態と開始 */
@@ -690,7 +565,6 @@ const RELATED = [
     }
 
     .of-grid,
-    .mg-grid,
     .ct-grid,
     .fl-list {
       grid-template-columns: 1fr;
@@ -698,8 +572,6 @@ const RELATED = [
 
     .of-card,
     .of-card:nth-child(even),
-    .mg-card,
-    .mg-card + .mg-card,
     .ct-card,
     .ct-card + .ct-card {
       padding: 26px 0;

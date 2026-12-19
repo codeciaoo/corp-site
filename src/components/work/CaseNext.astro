@@ -5,7 +5,6 @@
 // 題名は、書き手が決めた句（`|` の区切り）をひとかたまりにする。句が 1 行に収まらないときだけ、句の中の文節で折る。
 import Arrow from "@/components/site/Arrow.astro";
 import Fx from "@/components/site/Fx.astro";
-import StatusPill from "@/components/site/StatusPill.astro";
 import { withBreaks } from "./breaks";
 import type { CollectionEntry } from "astro:content";
 
@@ -42,7 +41,6 @@ const gapAfter = (index: number): boolean => {
       }
     </span>
     <span class="nx__meta mono">
-      <StatusPill status={data.status} />
       <span>{data.industry}</span>
     </span>
     <span class="nx__go" aria-hidden="true"><Arrow /></span>

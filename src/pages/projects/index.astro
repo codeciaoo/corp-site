@@ -10,59 +10,26 @@ export const prerender = true;
 
 const projects = await getPublishedProjects();
 const number = (index: number): string => String(index + 1).padStart(2, "0");
-const statuses = Array.from(new Set(projects.map(p => p.data.status)));
 ---
 
 <Base
   darkHero
   title="実績"
-  description="これまで手がけてきたシステム開発を、置き換えた業務と開発の進め方とあわせて紹介します。"
+  description="CodeCiaoが手がけた業務システムの開発、基盤の刷新、生成AIの組み込みの実績を紹介します。"
 >
   <div class="top">
     <PageHero
       theme="dark"
       en="Work"
       label="実績"
-      title="開発実績と|担当範囲"
-      lead="守秘義務の関係で顧客社名は非公開としていますが、対象業務や課題の変化、実際の進め方をまとめています。"
+      title="開発実績"
+      lead="業務システムの新規開発から、基盤の刷新、生成AIの組み込みまで。お客様の社名は、守秘義務のため掲載していません。"
     >
       <CaseIndex projects={projects} />
     </PageHero>
   </div>
 
-  <div class="flt" data-filter-bar>
-    <div class="flt__in">
-      <p class="flt__lab mono">Filter / 状況で絞る</p>
-      <div class="flt__btns" role="group" aria-label="状況の絞り込み">
-        <button
-          class="flt__btn"
-          type="button"
-          aria-pressed="true"
-          data-filter="all"
-        >
-          <span>すべて</span>
-          <span class="mono flt__cnt">{projects.length}</span>
-        </button>
-        {
-          statuses.map(status => (
-            <button
-              class="flt__btn"
-              type="button"
-              aria-pressed="false"
-              data-filter={status}
-            >
-              <span>{status}</span>
-              <span class="mono flt__cnt">
-                {projects.filter(p => p.data.status === status).length}
-              </span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-
-  <ul class="rows" data-filter-list>
+  <ul class="rows">
     {
       projects.map((project, index) => (
         <CaseRow project={project} no={number(index)} lead={index === 0} />
@@ -71,110 +38,7 @@ const statuses = Array.from(new Set(projects.map(p => p.data.status)));
   </ul>
 
   <Cta
-    lead="似た課題をお持ちの方は、いまの業務やシステム構成をお聞かせください。移行範囲と進め方を一緒に整理します。"
+    lead="似た課題をお持ちの方は、いまの業務とシステムの状況をお聞かせください。"
   />
 </Base>
 
-<script>
-  const bar = document.querySelector<HTMLElement>("[data-filter-bar]");
-  const list = document.querySelector<HTMLElement>("[data-filter-list]");
-  if (bar && list) {
-    const btns = Array.from(
-      bar.querySelectorAll<HTMLButtonElement>("[data-filter]")
-    );
-    const items = Array.from(
-      list.querySelectorAll<HTMLElement>("[data-status]")
-    );
-    btns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.filter ?? "all";
-        btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-        items.forEach(item => {
-          const match = key === "all" || item.dataset.status === key;
-          item.hidden = !match;
-        });
-      });
-    });
-  }
-</script>
-
-<style>
-  .flt {
-    background: var(--paper-2);
-    border-bottom: 1px solid var(--rule);
-    padding: 0 max(var(--m), calc((100% - 1440px) / 2));
-  }
-
-  .flt__in {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 28px;
-  }
-
-  .flt__lab {
-    padding: 14px 0;
-    color: var(--ink-2);
-  }
-
-  .flt__btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-  }
-
-  .flt__btn {
-    position: relative;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    min-height: 52px;
-    padding: 14px 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink-2);
-    font-size: var(--fs-small);
-    font-weight: var(--fw-regular);
-    cursor: pointer;
-    transition: color 0.3s var(--ease);
-  }
-
-  .flt__btn::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    background: var(--teal);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 0.45s var(--ease);
-  }
-
-  .flt__btn:hover {
-    color: var(--ink);
-  }
-
-  .flt__btn[aria-pressed="true"] {
-    color: var(--ink);
-    font-weight: var(--fw-bold);
-  }
-
-  .flt__btn[aria-pressed="true"]::after {
-    transform: scaleX(1);
-  }
-
-  .flt__btn[aria-pressed="true"] .flt__cnt {
-    color: var(--teal-deep);
-  }
-
-  .flt__cnt {
-    color: var(--ink-2);
-  }
-
-  .rows :global(.row[hidden]) {
-    display: none;
-  }
-</style>

@@ -30,7 +30,6 @@ The dev server can serve stale scoped CSS under load. Verify visuals against the
 - `src/styles/site.css` - Tokens (color, type scale, grid) and shared classes
 - `src/scripts/site.ts` - Shared motion: line/fill state changes, logo glyph springs, header, menu
 - `src/lib/fx.ts` - Splits display text into per-character spans
-- `src/lib/status.ts` - Maps a status label to a fill level (status pill, case study head)
 - `src/components/`
   - `site/` - Shared parts (Header, Footer, Fx, Glyph, PageHero, SectionHead, Cta, ...)
   - `home/`, `approach/`, `work/`, `about/`, `members/`, `portfolio/`, `careers/`, `contact/`, `forms/` - Page sections

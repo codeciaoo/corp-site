@@ -1,0 +1,101 @@
+---
+// 01 / 強み。発注を検討する人に、CodeCiaoへ頼む理由を 4 つで伝える。
+// 技術の細部は書かない。詳しい説明は、開発手法と品質保証のページにある。
+import Phrases from "@/components/site/Phrases.astro";
+import SectionHead from "@/components/site/SectionHead.astro";
+import { STRENGTHS } from "@/data/home";
+---
+
+<section class="sec grid sg" id="strengths" aria-labelledby="h-strengths">
+  <SectionHead no="01" en="Strengths" title="CodeCiaoの強み" id="h-strengths" big />
+
+  <div class="body">
+    <p class="sg__head">複雑な業務を 正しく動くシステムにする</p>
+    <ul class="sg__list">
+      {
+        STRENGTHS.map((item, index) => (
+          <li class="sg__item">
+            <p class="sg__k mono">
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true">/</span>
+              <span>{item.en}</span>
+            </p>
+            <h3 class="sg__ttl"><Phrases text={item.title} /></h3>
+            <p class="sg__body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .body {
+    grid-column: 4 / -1;
+    min-width: 0;
+  }
+
+  .sg__head {
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-d3);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+  }
+
+  .sg__list {
+    margin-top: clamp(28px, 3.6vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--g);
+    border-top: 1px solid var(--ink);
+  }
+
+  .sg__item {
+    padding: clamp(24px, 2.8vw, 36px) clamp(16px, 2vw, 28px)
+      clamp(24px, 2.8vw, 36px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sg__k {
+    display: flex;
+    gap: 8px;
+    color: var(--teal-deep);
+  }
+
+  .sg__ttl {
+    margin-top: 12px;
+    font-family: var(--f-serif);
+    font-feature-settings: "palt";
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    color: var(--ink);
+  }
+
+  .sg__body {
+    margin-top: 12px;
+    max-width: 30em;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 899px) {
+    .body {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sg__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sg__item {
+      padding-right: 0;
+    }
+  }
+</style>

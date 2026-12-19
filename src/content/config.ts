@@ -41,7 +41,6 @@ const projects = defineCollection({
      */
     draft: z.boolean().default(false),
     publishedDate: z.date(),
-    status: z.string(),
     industry: z.string(),
     role: z.string(),
     period: z.string(),
@@ -103,37 +102,6 @@ const projects = defineCollection({
      * これまでは線の帯、これからは塗りの帯。帯の長さは数の比のとおり
      */
     bars: barsSchema.optional(),
-    /**
-     * 確かめたこと（塗り）と、まだ確かめていないこと（線）。
-     * 両方を本文の事実だけで書ける案件にだけ置く。文末の「。」は付けない
-     */
-    checked: z
-      .object({
-        done: z.array(z.string()).min(1),
-        notYet: z.array(z.string()).min(1),
-      })
-      .optional(),
-    /**
-     * 進め方。番号付きの行（NumberedRows）で出す。title の `|` は折り返してよい位置。
-     * この案件に固有の行だけを書く。どの案件にも共通の進め方は「つくり方」のページに書いてある。
-     * 主力の案件（core-saas）は、ほかの案件にも使える進め方を厚く書くので 10 行まで（2026-10-04 代表の指示）
-     */
-    process: z
-      .array(
-        z.object({
-          title: z.string(),
-          body: z.string(),
-          /** ほかの案件ではどう役立つか（1 文）。行の本文の下に出す */
-          reuse: z.string().optional(),
-          /**
-           * この行の結果（帯の図）。行の本文のすぐ下に、本文の列の幅で出す。
-           * 本文に書いてある数字で、承認済みのものだけに使う
-           */
-          bars: barsSchema.optional(),
-        })
-      )
-      .max(10)
-      .optional(),
     tags: z.array(z.string()),
     tech_stacks: z.array(z.string()),
   }),

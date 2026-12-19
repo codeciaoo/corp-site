@@ -1,84 +1,32 @@
 ---
-// 02 / 依頼できる範囲。
-// 「新規開発」「移行・刷新」を主力として大きく扱い、
-// 「生成AIの業務組み込み」「AI駆動開発の導入支援」は二次リンクに整理する。
+// 03 / サービス。4 つの領域を同じ大きさで並べ、1 つずつ 2 文で説明する。
+// 成果物と契約の詳しい説明は /services にある。
 import Arrow from "@/components/site/Arrow.astro";
-import Phrases from "@/components/site/Phrases.astro";
 import SectionHead from "@/components/site/SectionHead.astro";
-import { SERVICES, type Service } from "@/data/home";
-import { getPublishedProjects } from "@/lib/projects";
-
-const projects = await getPublishedProjects();
-
-const linkLabelOf = (service: Service): string => {
-  if (!service.related) return "";
-  if (service.related.label) return service.related.label;
-  const id = service.related.href.match(/^\/projects\/([^/#]+)$/)?.[1];
-  const project = projects.find(entry => entry.id === id);
-  return project ? project.data.title : "詳細を見る";
-};
-
-const primary = SERVICES.slice(0, 2);
-const secondary = SERVICES.slice(2);
+import { SERVICES } from "@/data/home";
 ---
 
 <section class="sec grid svs" id="services" aria-labelledby="h-services">
-  <SectionHead no="02" en="Services" title="依頼できる範囲" id="h-services" big />
+  <SectionHead no="03" en="Services" title="サービス" id="h-services" big />
 
   <div class="body">
     <div class="sv">
       {
-        primary.map(item => (
+        SERVICES.map(item => (
           <article class="sv__col">
-            <p class="sv__tier mono">主力領域</p>
+            <p class="sv__tier mono">{item.en}</p>
             <h3 class="sv__ttl">{item.verb}</h3>
             <p class="sv__sub">{item.title}</p>
-            <p class="sv__body">{item.body.split("。")[0]}。</p>
-            <ul class="tags sv__tags" aria-label="主な技術">
-              {item.tags.slice(0, 4).map(tag => <li>{tag}</li>)}
-            </ul>
-            {item.related && (
-              <a class="sv__link" href={item.related.href}>
-                <span class="sv__tx">
-                  <Phrases text={linkLabelOf(item)} />
-                </span>
-                <span class="sv__go" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            )}
+            <p class="sv__body">{item.body}</p>
           </article>
         ))
       }
     </div>
 
-    <div class="sv-sub">
-      <p class="sv-sub__head mono">関連支援</p>
-      <ul class="sv-sub__list">
-        {
-          secondary.map(item => (
-            <li>
-              <a class="sv-sub__a" href={item.related?.href ?? "/services#offerings"}>
-                <span class="sv-sub__ttl">{item.title}</span>
-                <span class="sv-sub__desc">{item.body.split("。")[0]}。</span>
-                <span class="sv-sub__arw" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
     <div class="sv__more">
       <a class="btn btn--lg" href="/services">
-        サービス一覧を見る
+        サービスの詳細を見る
         <Arrow />
-      </a>
-      <a class="link sv__q" href="/quality">
-        <span class="dot" aria-hidden="true"></span>
-        品質保証とAI利用条件を見る
       </a>
     </div>
   </div>
@@ -105,7 +53,7 @@ const secondary = SERVICES.slice(2);
     border-right: 1px solid var(--rule);
   }
 
-  .sv__col + .sv__col {
+  .sv__col:nth-child(even) {
     padding-left: clamp(24px, 3vw, 36px);
     padding-right: 0;
     border-right: 0;
@@ -139,148 +87,12 @@ const secondary = SERVICES.slice(2);
     color: var(--ink-2);
   }
 
-  .sv__tags {
-    margin-top: 18px;
-    margin-bottom: 22px;
-  }
-
-  .sv__link {
-    margin-top: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 40px;
-    column-gap: 14px;
-    align-items: center;
-    min-height: 52px;
-    padding-top: 14px;
-    border-top: 1px solid var(--rule);
-    text-decoration: none;
-  }
-
-  .sv__tx {
-    font-size: var(--fs-small);
-    font-weight: var(--fw-bold);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-
-  .sv__go {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px var(--teal-deep);
-    color: var(--ink);
-    overflow: hidden;
-    transition: color 0.35s var(--ease);
-  }
-
-  .sv__go::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--teal-deep);
-    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-    transition: clip-path 0.5s var(--ease);
-  }
-
-  .sv__go :global(.arw) {
-    width: 13px;
-    height: 9px;
-  }
-
-  .sv__link:hover .sv__go,
-  .sv__link:focus-visible .sv__go {
-    color: var(--paper-3);
-  }
-
-  .sv__link:hover .sv__go::before,
-  .sv__link:focus-visible .sv__go::before {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  /* 二次リンク（応用・支援） */
-  .sv-sub {
-    margin-top: clamp(28px, 3.6vw, 40px);
-  }
-
-  .sv-sub__head {
-    color: var(--ink-2);
-    margin-bottom: 10px;
-  }
-
-  .sv-sub__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--g);
-    border-top: 1px solid var(--rule);
-  }
-
-  .sv-sub__list li {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .sv-sub__a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    column-gap: 14px;
-    row-gap: 4px;
-    align-items: center;
-    min-height: 64px;
-    padding: 16px 0;
-    text-decoration: none;
-  }
-
-  .sv-sub__ttl {
-    grid-column: 1;
-    font-weight: var(--fw-bold);
-    font-size: var(--fs-h4);
-    color: var(--ink);
-  }
-
-  .sv-sub__desc {
-    grid-column: 1;
-    font-size: var(--fs-small);
-    line-height: 1.65;
-    color: var(--ink-2);
-  }
-
-  .sv-sub__arw {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    color: var(--teal-deep);
-  }
-
-  .sv-sub__arw :global(.arw) {
-    width: 13px;
-    height: 9px;
-    transition: transform 0.4s var(--ease);
-  }
-
-  @media (hover: hover) {
-    .sv-sub__a:hover .sv-sub__ttl {
-      color: var(--teal-deep);
-    }
-
-    .sv-sub__a:hover .sv-sub__arw :global(.arw) {
-      transform: translateX(4px);
-    }
-  }
-
   .sv__more {
     margin-top: clamp(28px, 3.6vw, 44px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 28px;
-  }
-
-  .sv__q {
-    color: var(--teal-deep);
   }
 
   @media (max-width: 899px) {
@@ -290,13 +102,12 @@ const secondary = SERVICES.slice(2);
   }
 
   @media (max-width: 767px) {
-    .sv,
-    .sv-sub__list {
+    .sv {
       grid-template-columns: 1fr;
     }
 
     .sv__col,
-    .sv__col + .sv__col {
+    .sv__col:nth-child(even) {
       padding: 26px 0;
       border-right: 0;
     }

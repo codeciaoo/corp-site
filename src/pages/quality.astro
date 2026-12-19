@@ -1,5 +1,5 @@
 ---
-// 品質保証のご案内（検証記録・セキュリティ・AI利用条件・公開方針の正）。
+// 品質保証のご案内（品質の確かめ方、セキュリティ、AI利用条件、公開方針）。
 import Arrow from "@/components/site/Arrow.astro";
 import Cta from "@/components/site/Cta.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -10,133 +10,91 @@ import Base from "@/layouts/Base.astro";
 export const prerender = true;
 
 const SECTIONS = [
-  { no: "01", href: "#concerns", en: "Concerns", title: "発注前の懸念と回答" },
-  { no: "02", href: "#evidence", en: "Evidence", title: "検証・改善の記録" },
-  { no: "03", href: "#security", en: "Security", title: "セキュリティとAI利用条件" },
-  { no: "04", href: "#policy", en: "Policy", title: "数値と実績の公開方針" },
+  { no: "01", href: "#concerns", en: "Concerns", title: "品質についてのご質問" },
+  { no: "02", href: "#security", en: "Security", title: "セキュリティとAI利用条件" },
+  { no: "03", href: "#policy", en: "Policy", title: "情報の公開方針" },
 ];
 
 const CONCERNS = [
   {
-    q: "仕様書とシステムが食い違いませんか",
-    tech: "設計書基準・SSOT",
-    a: "実装前に設計書とテスト計画を作成し、仕様変更はコードと同じタイミングで反映します。API仕様やDB構造からも型や定義書を生成し、不一致を防ぎます。",
+    q: "仕様書とシステムは食い違いませんか",
+    tech: "設計書を基準にする",
+    a: "CodeCiaoは、実装の前に設計書とテスト計画を作成します。仕様が変わったときは、コードと同時に設計書も更新します。",
   },
   {
-    q: "将来の機能追加や改修で障害が増えませんか",
-    tech: "DDD・自動テスト（多店舗向け業務基幹SaaS案件）",
-    a: "業務ルールをドメインモデルに集め、モジュール間の依存を自動テストで検査します。多店舗向け業務基幹SaaS（開発中・リリース前）では約28,000件の自動テストを運用し、既存機能への波及を早期に検出します。",
+    q: "機能の追加や改修で不具合は増えませんか",
+    tech: "自動テスト",
+    a: "CodeCiaoは、業務ルールを1か所にまとめて設計します。自動テストを継続して実行し、既存の機能への影響を早く見つけます。",
     href: "/projects/core-saas",
     linkLabel: "業務基幹SaaSの実績を見る",
   },
   {
-    q: "AI開発を安心して任せられますか",
-    tech: "別セッション検証・品質ゲート",
-    a: "実装したAIの報告だけで完了にしません。同じ会話履歴を引き継がない別セッションでのレビュー、差分に基づく自動チェック、担当者による最終確認を組み合わせます。第三者監査や別モデルではなく、書き手と確認役を分ける運用です。",
+    q: "AIを使った開発を安心して任せられますか",
+    tech: "別のAIによる検証と人の確認",
+    a: "CodeCiaoは、実装したAIの報告だけでは完了にしません。別のAIによる検証、自動の検査、担当者の最終確認を組み合わせます。",
+    href: "/approach",
+    linkLabel: "開発手法を見る",
   },
   {
-    q: "権限やデータ分離は本番相当で確認していますか",
-    tech: "本番同等権限の結合テスト",
-    a: "管理者権限で接続する結合テストクラスを261から1へ減らし、本番同等の権限による結合テストへ切り替えました。他事業者のデータへアクセスできないことを、導入前に機械的に検証します。",
-  },
-  {
-    q: "将来別の会社や社内チームへ引き継げますか",
-    tech: "設計書更新・手順書・解説動画",
-    a: "Markdownの設計書・テスト結果・手順書・解説動画をリポジトリで管理します。特定個人に知識を閉じ込めない形で納品するため、後任の保守時にも同じ記録を参照できます。",
-  },
-];
-
-const EVIDENCE = [
-  {
-    value: "261 → 1",
-    label: "管理者権限で接続する結合テストのクラス数",
-    note: "多店舗向け業務基幹SaaS（開発中・リリース前）の記録です。本番同等の権限によるデータ分離検証へ切り替えました。件数そのものではなく検証条件の是正を示す記録です。",
-  },
-  {
-    value: "25分 → 2分",
-    label: "データ移行の結合テスト所要時間",
-    note: "多店舗向け業務基幹SaaS（開発中・リリース前）で、移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。待ち時間を抑え回帰テストを回しやすくした記録です。",
-  },
-  {
-    value: "16.6% → 9.3%",
-    label: "人がAIの作業を訂正した割合（観測値）",
-    note: "多店舗向け業務基幹SaaS（開発中・リリース前）における7月と9月の観測値です。会話ログを人が読んで分類した値であり、時期ごとの作業内容の違いも影響します。障害率や品質改善率には転用できません。",
-  },
-  {
-    value: "30分 → 5分",
-    label: "デプロイ所要時間（EC2からECSへの移行）",
-    note: "不動産領域のWebサービスの移行実績（完了）です。コンテナの自動検査と人の承認フローを組み込みました。OS更新などの運用作業はデプロイ時間とは別に月に約40時間削減しています。",
+    q: "ほかの会社や社内のチームへ引き継げますか",
+    tech: "設計書・手順書・解説動画",
+    a: "CodeCiaoは、設計書、手順書、解説動画をあわせて納品します。後任の担当者も、同じ記録を見て保守を続けられます。",
   },
 ];
 
 const SECURITY_LAYERS = [
   {
-    layer: "アプリ",
-    scope: "認証・認可・AI機能",
-    body: "すべてのAPIでサーバー側がデータの持ち主を確認し、ID差し替え試験を自動化します。管理者の多要素認証や、AI機能への外部入力の分離も設計に含めます。",
+    layer: "アプリケーション",
+    scope: "認証・権限",
+    body: "利用者ごとに見えるデータを分け、権限のない操作を受け付けない設計にします。",
   },
   {
     layer: "インフラ",
-    scope: "AWS・ネットワーク",
-    body: "公開入口を1本に絞ってWAFを通し、DBや内部基盤は非公開にします。最小権限と期限付き権限を徹底し、開発・検証環境に本番の個人データを置きません。",
+    scope: "クラウド・ネットワーク",
+    body: "外部に公開する範囲を必要なものだけに絞り、権限は最小限にします。開発と検証の環境に、本番の個人データを置きません。",
   },
   {
-    layer: "CI/CD",
-    scope: "ライブラリ・供給網",
-    body: "依存関係とGitHub Actionsをハッシュ値で固定し、長期キーを持たないOIDC連携を使います。秘密情報・脆弱性・静的解析の検査をPRごとに必須化します。",
+    layer: "開発の工程",
+    scope: "検査の自動化",
+    body: "秘密情報の混入と脆弱性を、変更のたびに自動で検査します。",
   },
   {
-    layer: "監視・運用",
-    scope: "ログ・検知・初動",
-    body: "改ざんできない形で監査ログを残し、重大度別に通知先を分けます。脆弱性公表時の修正期限や、侵害疑い時の遮断・保全・報告の手順を事前に整えます。",
-  },
-  {
-    layer: "試験・検証",
-    scope: "診断・AIレビュー",
-    body: "ルール型の自動検査でマージ条件を判定し、節目に動的診断や再試験を行います。AIによるセキュリティレビューの指摘は、人が再現と差分を確認してから反映します。",
+    layer: "運用",
+    scope: "監視・初動",
+    body: "操作の記録を残し、異常を検知したときの連絡先と手順を事前に決めます。",
   },
 ];
 
 const AI_CONDITIONS = [
   {
-    item: "製品内の生成AIと開発支援AI",
+    item: "対象のデータ",
     detail:
-      "システムに組み込む生成AI機能（RAGなど）と、設計・実装・レビューで使う開発支援AIは分けて管理します。",
+      "本番の個人データは、開発と検証の環境に置きません。ソースコードと設計書を外部のAIサービスへ入力できるかは、着手の前に確認します。",
   },
   {
-    item: "対象データ",
+    item: "利用するサービス",
     detail:
-      "本番の個人データは開発・検証環境に置きません。ソースコード・設計書・業務ログを外部AIへ入力できるかは、案件着手前に確認します。",
+      "利用するAIサービスと、入力したデータの保存と学習の条件は、お客様の要件に合わせて案件ごとに決めます。",
   },
   {
-    item: "利用サービス・保存と学習条件",
+    item: "指定の環境",
     detail:
-      "利用するAIサービスや、入力データの保存・学習利用の条件は、ご指定の要件に合わせて案件ごとに合意します。",
-  },
-  {
-    item: "顧客指定環境・AI利用制限",
-    detail:
-      "ご相談時に、生成AIの利用制限や指定の開発環境があればお知らせください。Java移行支援ツールでは閉域環境（Amazon Bedrock＋VPCエンドポイント）での構築手順を整備しています。",
-  },
-  {
-    item: "承認と事前確認",
-    detail:
-      "扱うデータの範囲や外部送信の可否は、案件着手前に双方の担当者間で確認して決定します。",
+      "外部と接続できない環境と、お客様が指定する開発環境での作業にも対応します。",
   },
 ];
 
 const LIMITS = [
   {
-    title: "実測していない数値は掲載しない",
-    body: "一般的な生産性向上率や、裏付けのない削減率は出しません。テスト件数やコミット数だけで品質を誇示せず、対象と背景をセットで示します。",
+    title: "裏付けのない数値は載せない",
+    body: "CodeCiaoは、一般的な生産性の向上率と、実測していない削減率を掲載しません。",
   },
   {
-    title: "集計条件と限界を明記する",
-    body: "各数値の対象範囲・集計時期・分類方法をあわせて示します。開発中の案件については、確認済みの記録と導入後に測る効果を区別します。",
+    title: "数値は対象とあわせて示す",
+    body: "CodeCiaoは、数値を掲載するときに、どの案件の何の値かをあわせて示します。",
   },
   {
-    title: "守秘義務を徹底する",
-    body: "公開実績では顧客社名や業種の詳細を伏せ、置き換えた業務内容と開発の進め方を紹介しています。",
+    title: "守秘義務を守る",
+    body: "公開している実績では、お客様の社名と業務の詳細を伏せています。",
   },
 ];
 ---
@@ -144,20 +102,15 @@ const LIMITS = [
 <Base
   darkHero
   title="品質保証"
-  description="発注前の懸念への回答、検証・改善の記録、セキュリティ対策の5層、生成AI利用とデータ管理の条件、公開方針をまとめています。"
+  description="CodeCiaoが品質を確かめる方法、セキュリティの考え方、生成AIの利用とデータ管理の条件をまとめています。"
 >
   <PageHero
     theme="dark"
     en="Quality"
     label="品質保証"
     title="確かめてから|届ける"
-    lead="AIが書いたコードをAIが正しいと言っただけで納品しません。発注前の懸念と、現場で記録した検証データを公開しています。"
+    lead="CodeCiaoは、AIが書いたコードを、AIの報告だけで納品しません。品質の確かめ方と、セキュリティ、生成AIの利用条件をまとめています。"
   >
-    <div class="ph-quick">
-      <a class="link" href="#evidence">検証・改善の記録を見る</a>
-      <a class="link" href="#ai-data">AI利用とデータ管理の条件へ</a>
-      <a class="link" href="/partners">協業のご案内を見る</a>
-    </div>
     <PageIndex items={SECTIONS} />
   </PageHero>
 
@@ -166,7 +119,7 @@ const LIMITS = [
     <SectionHead
       no="01"
       en="Concerns"
-      title="発注前の懸念と回答"
+      title="品質についてのご質問"
       id="h-concerns"
     />
     <div class="body">
@@ -194,56 +147,17 @@ const LIMITS = [
     </div>
   </section>
 
-  <!-- 02 検証・改善の記録 -->
-  <section
-    class="sec sec--ink grid"
-    id="evidence"
-    aria-labelledby="h-evidence"
-  >
-    <SectionHead
-      no="02"
-      en="Evidence"
-      title="検証・改善の記録"
-      id="h-evidence"
-    />
-    <div class="body">
-      <p class="lead-copy phrase">
-        良い結果だけを切り取らず、開発の中で記録した変化を前提条件とあわせて公開しています。
-      </p>
-      <dl class="ev-list">
-        {
-          EVIDENCE.map(item => (
-            <div class="ev-item">
-              <dt class="ev-lab">{item.label}</dt>
-              <dd class="ev-val">{item.value}</dd>
-              <dd class="ev-note">{item.note}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="ev-actions">
-        <a class="btn btn--lg" href="/approach">
-          開発手法（5工程）を見る
-          <Arrow />
-        </a>
-        <a class="link ev-sub" href="/engineering">
-          技術ノートで仕組みを読む
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 セキュリティとAI利用条件 -->
+  <!-- 02 セキュリティとAI利用条件 -->
   <section class="sec grid" id="security" aria-labelledby="h-security">
     <SectionHead
-      no="03"
+      no="02"
       en="Security"
       title="セキュリティとAI利用条件"
       id="h-security"
     />
     <div class="body">
       <p class="lead-copy phrase">
-        案件ごとに守る場所と検査方法を整理します。人が基準を決め、ルール型の自動検査とAIレビューで継続的に確認します。
+        CodeCiaoは、案件ごとに守る対象と検査の方法を整理します。担当者が基準を決め、自動の検査で継続して確認します。
       </p>
       <dl class="sc-list">
         {
@@ -258,13 +172,10 @@ const LIMITS = [
           ))
         }
       </dl>
-      <p class="sc-note">
-        クラウドセキュリティの仕組みや対策を扱う社内講習の設計・実施にも対応しています。
-      </p>
 
       <div class="ai-box" id="ai-data">
         <p class="mono ai-box__lab">AI Policy / 生成AI利用とデータ管理の条件</p>
-        <h3 class="ai-box__ttl">ご相談時に、生成AIの利用制限や指定の開発環境があればお知らせください</h3>
+        <h3 class="ai-box__ttl">生成AIの利用制限と指定の開発環境は ご相談のときにお知らせください</h3>
         <dl class="ai-tbl">
           {
             AI_CONDITIONS.map(row => (
@@ -279,16 +190,16 @@ const LIMITS = [
     </div>
   </section>
 
-  <!-- 04 数値と実績の公開方針 -->
+  <!-- 03 情報の公開方針 -->
   <section
     class="sec sec--tint grid"
     id="policy"
     aria-labelledby="h-honesty"
   >
     <SectionHead
-      no="04"
+      no="03"
       en="Policy"
-      title="数値と実績の公開方針"
+      title="情報の公開方針"
       id="h-honesty"
     />
     <div class="body">
@@ -304,11 +215,11 @@ const LIMITS = [
       </ul>
       <div class="dl-links">
         <a class="link" href="/approach#hand-over">
-          引き継ぎ成果物の詳細を見る
+          引き継ぎの成果物を見る
           <Arrow />
         </a>
         <a class="link" href="/about#continuity">
-          開発体制と継続性を見る
+          開発体制を見る
           <Arrow />
         </a>
         <a class="link" href="/projects/core-saas">
@@ -319,22 +230,10 @@ const LIMITS = [
     </div>
   </section>
 
-  <Cta lead="品質基準やAI利用制限、テストの進め方について、具体的な案件に合わせてご説明できます。" />
+  <Cta lead="品質の基準と生成AIの利用条件は、案件に合わせてご説明します。" />
 </Base>
 
 <style>
-  .ph-quick {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-  }
-
-  .ph-quick :global(.link) {
-    color: var(--signal);
-    text-decoration: underline;
-    text-underline-offset: 0.28em;
-  }
 
   .body {
     grid-column: 4 / -1;
@@ -406,62 +305,6 @@ const LIMITS = [
     height: 9px;
   }
 
-  /* 02 検証・改善の記録 */
-  .ev-list {
-    margin-top: clamp(32px, 4.4vw, 52px);
-    border-top: 1px solid var(--ink-dark);
-  }
-
-  .ev-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-rows: auto auto;
-    column-gap: var(--g);
-    row-gap: 6px;
-    padding: clamp(24px, 3vw, 34px) 0;
-    border-bottom: 1px solid var(--rule-dark);
-  }
-
-  .ev-val {
-    grid-column: 1;
-    grid-row: 1;
-    font-family: var(--f-serif);
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-d3);
-    line-height: 1.1;
-    color: var(--signal);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ev-lab {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: var(--fs-small);
-    font-weight: var(--fw-bold);
-    color: var(--ink-dark);
-  }
-
-  .ev-note {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    font-size: var(--fs-small);
-    line-height: 1.85;
-    color: var(--ink-dark-2);
-  }
-
-  .ev-actions {
-    margin-top: clamp(30px, 4vw, 44px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 28px;
-  }
-
-  .ev-sub {
-    color: var(--ink-dark);
-  }
-
   /* 03 セキュリティ対策の5層 */
   .sc-list {
     margin-top: clamp(28px, 3.6vw, 44px);
@@ -497,13 +340,6 @@ const LIMITS = [
   .sc-body {
     color: var(--ink-2);
     line-height: var(--lh-body);
-  }
-
-  .sc-note {
-    margin-top: 20px;
-    font-size: var(--fs-small);
-    line-height: 1.8;
-    color: var(--ink-2);
   }
 
   /* 生成AI利用条件表 */
@@ -604,23 +440,10 @@ const LIMITS = [
     }
 
     .cn-row,
-    .ev-item,
     .sc-row,
     .ai-row,
     .lm-grid {
       grid-template-columns: 1fr;
-    }
-
-    .ev-note {
-      grid-column: 1;
-      grid-row: 3;
-      margin-top: 6px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .ev-actions .btn {
-      width: 100%;
     }
   }
 </style>
