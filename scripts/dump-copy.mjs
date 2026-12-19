@@ -22,9 +22,12 @@ const memberSlugs = (await readdir(join(root, "dist/members"), { withFileTypes: 
 
 const ROUTES = [
   "/",
+  "/services",
   "/approach",
+  "/quality",
   "/projects",
   ...projectSlugs,
+  "/partners",
   "/about",
   "/members",
   ...memberSlugs,

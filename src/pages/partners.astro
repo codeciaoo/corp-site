@@ -18,33 +18,33 @@ const projects = await getPublishedProjects();
 
 const SECTIONS = [
   { no: "01", href: "#roles", en: "Roles", title: "役割分担" },
-  { no: "02", href: "#strengths", en: "Strengths", title: "任せられる領域" },
-  { no: "03", href: "#proof", en: "Proof", title: "品質と確かめ方" },
-  { no: "04", href: "#models", en: "Models", title: "契約の形" },
-  { no: "05", href: "#cases", en: "Work", title: "公開できる実績" },
+  { no: "02", href: "#strengths", en: "Strengths", title: "ご依頼いただける領域" },
+  { no: "03", href: "#proof", en: "Proof", title: "品質と検証実績" },
+  { no: "04", href: "#models", en: "Models", title: "契約形態" },
+  { no: "05", href: "#cases", en: "Work", title: "主な開発実績" },
   { no: "06", href: "#faq", en: "FAQ", title: "よくあるご質問" },
 ];
 
 const ROLE_PAIRS = [
   {
     phase: "課題の整理",
-    partner: "顧客との関係づくりと課題の整理",
-    codeciao: "技術面の調査と実現方法の提案",
+    partner: "顧客との関係づくり・課題のヒアリング",
+    codeciao: "技術調査と実現方式の提案",
   },
   {
-    phase: "企画と構想",
+    phase: "企画・構想",
     partner: "業務要件と優先順位の決定",
     codeciao: "設計書とテスト計画の作成",
   },
   {
-    phase: "開発と検証",
-    partner: "業務ルールに関する最終判断",
-    codeciao: "AIエージェントによる実装と別のAIによる検証",
+    phase: "開発・検証",
+    partner: "業務ルールの最終判断",
+    codeciao: "AIエージェントによる実装と独立検証",
   },
   {
-    phase: "試験と引き継ぎ",
+    phase: "試験・引き継ぎ",
     partner: "関係者との合意形成と導入推進",
-    codeciao: "自動チェック・手順書・解説動画の作成",
+    codeciao: "自動チェック・手順書・解説動画の納品",
   },
 ];
 
@@ -52,25 +52,25 @@ const STRENGTHS = [
   {
     en: "Core Systems",
     title: "複雑な業務ルールを持つ基幹システム",
-    body: "レジ・予約・顧客管理・在庫・分析・権限管理など、画面が動くだけでは終わらない業務システムを設計から開発します。",
+    body: "レジ・予約・顧客管理・在庫・分析・権限管理など、画面が動くだけでは成り立たない業務システムを設計から開発します。",
     tags: ["Java / Spring Boot", "TypeScript / React", "PostgreSQL", "AWS"],
   },
   {
     en: "Generative AI",
-    title: "生成AIの業務への組み込み",
-    body: "過去の事例を探す検索機能（RAG）や記入内容のレビューなど、現場で使えるAI機能を切り戻し手順とあわせて設計します。",
+    title: "生成AIの業務組み込み",
+    body: "過去事例の検索（RAG）や記入内容のレビューなど、現場で運用できるAI機能を切り戻し手順とあわせて設計します。",
     tags: ["RAG", "Amazon Bedrock", "pgvector", "評価と試験"],
   },
   {
     en: "Migration",
     title: "クラウド基盤の設計と無停止移行",
-    body: "EC2からECSへの移行や、承認1回で発行できるAWSアカウント基盤の構築など、運用の負担と誤操作のリスクを減らします。",
+    body: "EC2からECSへの移行や、承認1回で発行できるAWSアカウント基盤の構築など、運用負担と誤操作のリスクを減らします。",
     tags: ["AWS", "ECS / Fargate", "Terraform", "AFT"],
   },
   {
     en: "AI-Driven Process",
     title: "AI駆動開発の仕組みづくり",
-    body: "AIエージェントが書いたコードを別のAIと自動チェックが確かめる手順を、顧客の開発チームにも説明できる形で整えます。",
+    body: "独立したAIレビューと自動チェックを組み合わせた開発プロセスを、お客様の開発チームにも引き継げる形で整えます。",
     tags: ["Claude Code", "設計書基準", "自動テスト", "研修"],
   },
 ];
@@ -79,40 +79,40 @@ const PROOFS = [
   {
     value: "261 → 1",
     label: "管理者権限で接続する結合テストのクラス数",
-    note: "開発中の業務基幹SaaSで、本番と同じ権限によるデータ分離の検証へ切り替えました。",
+    note: "開発中の業務基幹SaaSで、本番と同じ権限によるデータ分離検証へ切り替えました。",
   },
   {
     value: "25分 → 2分",
-    label: "データ移行の結合テストにかかる時間",
-    note: "移行コードを期限付きの部品として本体と分け、アーキテクチャのテストで依存を検査します。",
+    label: "データ移行の結合テスト所要時間",
+    note: "移行処理を期限付きの部品として本体から分離し、依存関係をアーキテクチャテストで検査しています。",
   },
   {
     value: "16.6% → 9.3%",
     label: "人がAIの作業を訂正した割合",
-    note: "開発中の業務基幹SaaSの7月と9月の値です。会話の記録を人が読んで分類しました。",
+    note: "開発中の業務基幹SaaSにおける7月と9月の記録です。会話ログを人が読んで分類した値です。",
   },
 ];
 
 const FAQS = [
   {
     q: "要件が固まる前でも相談できますか",
-    a: "はい、相談できます。何を作るかを決める前の段階から、現状のやり方や制約を伺い、必要な範囲と進め方を一緒に整理します。",
+    a: "はい、可能です。何を作るか決まっていない段階から、現在の業務や制約を伺い、必要な範囲と進め方を一緒に整理します。",
   },
   {
     q: "社名非公開のまま協業できますか",
-    a: "はい、可能です。公開している実績でも社名や業種の詳細は出さず、置き換えた内容と進め方だけを紹介しています。",
+    a: "はい、可能です。公開実績でも顧客社名や業種の詳細は伏せ、置き換えた業務内容と開発の進め方だけを紹介しています。",
   },
   {
     q: "小さな機能単位から試せますか",
-    a: "はい、相談できます。まずは範囲を絞った開発や改善から始め、品質と進め方を確かめてから広げることもできます。",
+    a: "はい、対応できます。まずは範囲を絞った開発や改善から始め、品質と進め方をご確認いただいたうえで広げることも可能です。",
   },
   {
     q: "AIが書いたコードの品質はどう確かめますか",
-    a: "書いたAIとは会話を共有しない別のAIが検証し、過去の失敗から作った自動チェックが変更を止めます。金額・最終確認・大きな構成変更・セキュリティ・人に関わる判断は人が決めます。",
+    a: "実装を担当したAIとは会話履歴を共有しない別のAIが検証し、過去の不具合から作った自動チェックで変更を止めます。金額・最終確認・大きな構成変更・セキュリティ・組織や人員に関わる判断は人が行います。",
   },
   {
     q: "相談から開始までどのくらいかかりますか",
-    a: "ヒアリングから2日以内に、進め方の提案と見積を出します。急ぐ場合は、相談から最短1週間で開始できます。",
+    a: "ヒアリングから2日以内に、進め方のご提案とお見積もりをお出しします。お急ぎの場合は、ご相談から最短1週間で着手できます。",
   },
 ];
 ---
@@ -120,14 +120,14 @@ const FAQS = [
 <Base
   darkHero
   title="協業のご案内"
-  description="ITコンサルティング会社・SIerの構想を、複雑な業務システムとして形にする開発パートナーです。役割分担、品質保証、実績を紹介します。"
+  description="ITコンサルティング会社・SIerの企画や構想を、複雑な業務システムとして形にする開発パートナーです。役割分担、品質保証、実績を紹介します。"
 >
   <PageHero
     theme="dark"
     en="Partners"
     label="協業のご案内"
-    title="構想を 動く|業務システムへ"
-    lead="CodeCiaoは、ITコンサルティング会社やSIerの開発パートナーです。複雑な業務システムの設計・開発・品質保証を担当します。"
+    title="企画と構想を|動くシステムに"
+    lead="ITコンサルティング会社やSIerの開発パートナーとして、複雑な業務システムの設計・開発・品質保証を担当します。"
   >
     <PageIndex items={SECTIONS} />
   </PageHero>
@@ -137,7 +137,7 @@ const FAQS = [
     <SectionHead no="01" en="Roles" title="役割分担" id="h-roles" />
     <div class="body">
       <p class="lead-copy phrase">
-        顧客との信頼関係や業務の構想はそのままに、設計から実装・検証までの開発工程をCodeCiaoが担います。
+        顧客との窓口や業務の構想は貴社が担い、設計から実装・検証までの開発工程をCodeCiaoが引き受けます。
       </p>
       <div class="roles-tbl" role="table" aria-label="協業時の役割分担">
         <div class="roles-row roles-head mono" role="row">
@@ -161,12 +161,12 @@ const FAQS = [
     </div>
   </section>
 
-  <!-- 02 任せられる領域 -->
+  <!-- 02 ご依頼いただける領域 -->
   <section class="sec sec--tint grid" id="strengths" aria-labelledby="h-strengths">
     <SectionHead
       no="02"
       en="Strengths"
-      title="任せられる領域"
+      title="ご依頼いただける領域"
       id="h-strengths"
     />
     <div class="body">
@@ -187,12 +187,12 @@ const FAQS = [
     </div>
   </section>
 
-  <!-- 03 品質と確かめ方 -->
+  <!-- 03 品質と検証実績 -->
   <section class="sec sec--ink grid" id="proof" aria-labelledby="h-proof">
-    <SectionHead no="03" en="Proof" title="品質と確かめ方" id="h-proof" />
+    <SectionHead no="03" en="Proof" title="品質と検証実績" id="h-proof" />
     <div class="body">
       <p class="lead-copy phrase">
-        速く書けるようになった分、確かめる工程を仕組みにしています。開発中の業務基幹SaaSでは、次のような変化を記録しています。
+        AIで実装が速くなった分、検証の工程を仕組み化しています。開発中の業務基幹SaaSでは、次のような改善を記録しています。
       </p>
       <dl class="proof-list">
         {
@@ -207,22 +207,22 @@ const FAQS = [
       </dl>
       <div class="proof-actions">
         <a class="btn btn--lg" href="/approach">
-          つくり方を詳しく見る
+          開発手法を詳しく見る
           <Arrow />
         </a>
         <a class="link proof-sub" href="/quality">
-          品質保証の仕組みを読む
+          品質保証の仕組みを見る
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 04 契約の形 -->
+  <!-- 04 契約形態 -->
   <section class="sec grid" id="models" aria-labelledby="h-models">
-    <SectionHead no="04" en="Models" title="契約の形" id="h-models" />
+    <SectionHead no="04" en="Models" title="契約形態" id="h-models" />
     <div class="body">
       <p class="lead-copy phrase">
-        案件の決まり具合に合わせて2つの契約から選べます。稼働時間だけでなく、動く成果物と説明できる引き継ぎ資料までを範囲に含めます。
+        案件のフェーズや要件の決まり具合に合わせて、2つの契約形態から選べます。稼働時間だけでなく、動く成果物と引き継ぎ資料まで含めて対応します。
       </p>
       <div class="md-grid">
         {
@@ -246,9 +246,9 @@ const FAQS = [
     </div>
   </section>
 
-  <!-- 05 公開できる実績 -->
+  <!-- 05 主な開発実績 -->
   <section class="sec sec--tint grid" id="cases" aria-labelledby="h-cases">
-    <SectionHead no="05" en="Work" title="公開できる実績" id="h-cases" />
+    <SectionHead no="05" en="Work" title="主な開発実績" id="h-cases" />
     <div class="body">
       <ul class="case-list">
         {
@@ -300,7 +300,7 @@ const FAQS = [
   </section>
 
   <Cta
-    lead="開発パートナーをお探しの方や、案件の一部から相談したい方は、現在の状況を教えてください。"
+    lead="開発パートナーをお探しの方や、案件の一部から試してみたい方は、お気軽にご相談ください。"
   />
 </Base>
 

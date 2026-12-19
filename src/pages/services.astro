@@ -20,36 +20,36 @@ const projectTitles = new Map(
 
 const SECTIONS = [
   { no: "01", href: "#strengths", en: "Strengths", title: "5つの強み" },
-  { no: "02", href: "#offerings", en: "Offerings", title: "発注できる範囲" },
-  { no: "03", href: "#contracts", en: "Contracts", title: "契約の形と流れ" },
-  { no: "04", href: "#related", en: "Related", title: "関連する案内" },
+  { no: "02", href: "#offerings", en: "Offerings", title: "対応領域" },
+  { no: "03", href: "#contracts", en: "Contracts", title: "契約形態と流れ" },
+  { no: "04", href: "#related", en: "Related", title: "関連ページ" },
 ];
 
 const PILLARS = [
   {
     en: "Domain",
     title: "業務理解力",
-    body: "レジ・予約・顧客管理・在庫・会計まわりなど、画面が動くだけでは終わらない複雑な業務ルールを設計します。",
+    body: "レジ・予約・顧客管理・在庫・会計まわりなど、画面が動くだけでは成り立たない複雑な業務ルールを整理し、システムに落とし込みます。",
   },
   {
     en: "Velocity",
     title: "開発生産性",
-    body: "設計書を仕様の基準とし、AIエージェントが実装からテスト通過までを担当する開発プロセスを運用しています。",
+    body: "設計書を仕様の基準に置き、AIエージェントが実装からテスト通過までを担う開発プロセスを運用しています。",
   },
   {
     en: "Assurance",
     title: "品質保証",
-    body: "書いたAIとは別のAIによる検証と、過去の失敗から作った自動チェック、人による最終承認を組み合わせます。",
+    body: "実装とは独立したAIレビュー、過去の不具合をもとにした自動チェック、担当者による最終確認を組み合わせて品質を担保します。",
   },
   {
     en: "Engineering",
     title: "技術力",
-    body: "JavaやTypeScriptの設計・AWS基盤・認証とデータ分離・RAGの組み込みまで本番運用を前提に構成します。",
+    body: "JavaやTypeScriptでの設計をはじめ、AWS基盤・認証とデータ分離・RAGの組み込みまで本番運用を前提に構成します。",
   },
   {
     en: "Continuity",
     title: "継続性",
-    body: "設計書・テスト結果・手順書・解説動画を残します。引き継ぎの後も社内のチームで直して使い続けられます。",
+    body: "設計書・テスト結果・手順書・解説動画を残すため、引き継ぎ後も社内のチームで保守・改修を続けられます。",
   },
 ];
 
@@ -57,21 +57,21 @@ const RELATED = [
   {
     en: "Quality",
     title: "品質保証の仕組み",
-    body: "発注前の不安に対する考え方と、開発中の検証記録をまとめています。",
+    body: "よくある懸念への取り組みと、開発中に記録した検証データをまとめています。",
     href: "/quality",
     external: false,
   },
   {
     en: "Approach",
-    title: "AI駆動開発の進め方",
-    body: "設計・実装・別のAIによる検証・自動チェック・人の判断という5つの工程を紹介します。",
+    title: "AI駆動開発の手法",
+    body: "設計・実装・独立検証・自動チェック・人の確認という5つの工程を紹介します。",
     href: "/approach",
     external: false,
   },
   {
     en: "Partners",
     title: "協業のご案内",
-    body: "ITコンサルティング会社やSIerとの役割分担とFAQです。",
+    body: "ITコンサルティング会社やSIerとの役割分担とFAQをまとめています。",
     href: "/partners",
     external: false,
   },
@@ -87,13 +87,13 @@ const RELATED = [
 
 <Base
   title="開発サービス"
-  description="業務システムの新規開発、生成AIの組み込み、クラウド移行、AI駆動開発の導入に対応します。複雑な業務システムを、AIで、速く、確かにつくるCodeCiaoのサービス一覧です。"
+  description="複雑な業務システムの新規開発、生成AIの業務組み込み、クラウド移行、AI駆動開発の導入支援に対応しています。"
 >
   <PageHero
     en="Services"
     label="開発サービス"
-    title="頼める範囲と|進め方"
-    lead="複雑な業務システムを、AIで、速く、確かにつくる。新規開発から生成AIの組み込み、移行、開発体制の導入まで4つの領域で引き受けます。"
+    title="複雑な業務を|AIで速く確かに"
+    lead="新規開発から生成AIの組み込み、クラウド移行、AI駆動開発の導入支援まで4つの領域に対応しています。"
   >
     <PageIndex items={SECTIONS} />
   </PageHero>
@@ -103,7 +103,7 @@ const RELATED = [
     <SectionHead no="01" en="Strengths" title="5つの強み" id="h-strengths" />
     <div class="body">
       <p class="lead-copy phrase">
-        AIでコードを書くこと自体は当たり前になりつつあります。CodeCiaoは複雑な業務を正しく設計し、検証して長く使える形で届けることに力を入れています。
+        AIでコードを書くこと自体は当たり前になりつつあります。私たちは複雑な業務を正しく設計し、検証を通して長く使える形で届けることに注力しています。
       </p>
       <ol class="pl-list">
         {
@@ -124,9 +124,9 @@ const RELATED = [
     </div>
   </section>
 
-  <!-- 02 発注できる範囲 -->
+  <!-- 02 対応領域 -->
   <section class="sec sec--tint grid" id="offerings" aria-labelledby="h-offerings">
-    <SectionHead no="02" en="Offerings" title="発注できる範囲" id="h-offerings" />
+    <SectionHead no="02" en="Offerings" title="対応領域" id="h-offerings" />
     <div class="body">
       <div class="of-grid">
         {
@@ -162,12 +162,12 @@ const RELATED = [
     </div>
   </section>
 
-  <!-- 03 契約の形と流れ -->
+  <!-- 03 契約形態と流れ -->
   <section class="sec grid" id="contracts" aria-labelledby="h-contracts">
-    <SectionHead no="03" en="Contracts" title="契約の形と流れ" id="h-contracts" />
+    <SectionHead no="03" en="Contracts" title="契約形態と流れ" id="h-contracts" />
     <div class="body">
       <p class="lead-copy phrase">
-        案件の決まり具合に合わせて2つの契約から選べます。どの契約でも、成果物と引き継ぎ資料までを範囲に含めます。
+        案件のフェーズや要件の決まり具合に合わせて、2つの契約形態から選べます。どちらの契約でも、成果物と引き継ぎ資料まで含めて対応します。
       </p>
       <div class="ct-grid">
         {
@@ -203,14 +203,14 @@ const RELATED = [
         }
       </ol>
       <p class="ct-note">
-        ヒアリングから2日以内に、進め方の提案と見積を出します。急ぐ場合は最短1週間で開始できます。
+        ヒアリングから2日以内に、進め方のご提案とお見積もりをお出しします。お急ぎの場合は最短1週間で着手できます。
       </p>
     </div>
   </section>
 
-  <!-- 04 関連する案内 -->
+  <!-- 04 関連ページ -->
   <section class="sec sec--tint grid" id="related" aria-labelledby="h-related">
-    <SectionHead no="04" en="Related" title="関連する案内" id="h-related" />
+    <SectionHead no="04" en="Related" title="関連ページ" id="h-related" />
     <div class="body">
       <ul class="rl-list">
         {
@@ -240,7 +240,7 @@ const RELATED = [
     </div>
   </section>
 
-  <Cta lead="どの契約や範囲が合うか決まっていなくても構いません。現在の状況を教えてください。" />
+  <Cta lead="契約形態や依頼範囲がまだ決まっていなくても大丈夫です。まずは現在の状況をお聞かせください。" />
 </Base>
 
 <style>

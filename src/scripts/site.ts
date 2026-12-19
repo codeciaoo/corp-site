@@ -257,10 +257,10 @@ const setupBlueprintToggle = (): void => {
     buttons.forEach(btn => {
       btn.setAttribute("aria-pressed", String(isBp));
       const stateNode = $("[data-mode-label]", btn);
-      if (stateNode) stateNode.textContent = isBp ? "線 / 設計" : "塗り / 検証";
+      if (stateNode) stateNode.textContent = isBp ? "設計線表示" : "通常表示";
     });
     $$("[data-mode-badge]").forEach(node => {
-      node.textContent = isBp ? "DESIGN / 設計線" : "VERIFIED / 検証済";
+      node.textContent = isBp ? "DESIGN / 設計線" : "VERIFIED / 通常表示";
     });
     window.dispatchEvent(
       new CustomEvent("codeciao:mode", { detail: { blueprint: isBp } })

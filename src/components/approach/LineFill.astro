@@ -9,12 +9,12 @@ import Say from "./Say.astro";
 const section = SECTIONS.lineFill;
 
 const statement: SayPhrase[] = [
-  { runs: [{ text: "線", as: "goodbye" }, { text: "は設計" }] },
+  { runs: [{ text: "線", as: "goodbye" }, { text: "は未検証" }] },
   {
     br: true,
     runs: [{ text: "塗り", as: "hello", delay: 420 }, { text: "は" }],
   },
-  { runs: [{ text: "確かめた事実" }] },
+  { runs: [{ text: "確認済み" }] },
 ];
 ---
 
@@ -34,12 +34,12 @@ const statement: SayPhrase[] = [
     <p class="key mono" aria-hidden="true">
       <span class="key__end">
         <span class="dot"></span>
-        線 / 設計
+        線 / 設計・未検証
       </span>
       <span class="key__arr"></span>
       <span class="key__end">
         <span class="dot is-on"></span>
-        塗り / 確かめた事実
+        塗り / 確認済み
       </span>
     </p>
   </div>

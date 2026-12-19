@@ -5,8 +5,8 @@ import SectionHead from "@/components/site/SectionHead.astro";
 import { COMPANY } from "@/data/site";
 
 const BUSINESS: string[] = [
-  "業務システム・SaaSの開発",
-  "生成AIの組み込み",
+  "業務システム・SaaSの新規開発",
+  "生成AIの業務組み込み",
   "システムの移行・刷新（クラウド基盤の設計・構築・運用を含む）",
   "AI駆動開発の導入支援",
 ];
@@ -19,7 +19,7 @@ interface Row {
 }
 
 const ROWS: Row[] = [
-  { label: "社名", value: `${COMPANY.name}（読みは${COMPANY.kana}）` },
+  { label: "社名", value: `${COMPANY.name}（${COMPANY.kana}）` },
   {
     label: "所在地",
     value: `${COMPANY.postalCode} ${COMPANY.street} ${COMPANY.building}`,

@@ -46,13 +46,13 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
 
         <figure class="plate" data-constel>
           <figcaption class="plate__head mono">
-            <span>Fig. / 設計書にある画面 約190</span>
+            <span>Fig. / 設計画面数 約190</span>
             <span class="plate__read" data-constel-read>開発中</span>
           </figcaption>
           <div
             class="plate__grid"
             role="img"
-            aria-label="設計書にある約190画面を、点1つを1画面として19列10行に並べた図。リリース前のため、点はすべて線で描いています。"
+            aria-label="設計書上の約190画面を、1つの丸につき1画面として19列10行に並べた図。リリース前のため中抜きで表示しています。"
           >
             {
               nodes.map(n => (
@@ -66,7 +66,7 @@ const nodes = Array.from({ length: 190 }, (_, index) => index + 1);
           </div>
           <p class="plate__cap">
             <i class="plate__ic" aria-hidden="true"></i>
-            <span class="mono">開発中（リリース前）のため線は中抜き</span>
+            <span class="mono">リリースに向けて開発中（1点1画面）</span>
           </p>
         </figure>
       </div>

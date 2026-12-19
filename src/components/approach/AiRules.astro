@@ -11,8 +11,8 @@ const section = SECTIONS.ai;
 // 言い切りは墨の太字だけで組む（線の文字は、否定する言葉には使わない）
 const statement: SayPhrase[] = [
   { runs: [{ text: "AIに" }] },
-  { runs: [{ text: "完全性を" }] },
-  { runs: [{ text: "求めない" }] },
+  { runs: [{ text: "丸投げ" }] },
+  { runs: [{ text: "しない" }] },
 ];
 ---
 
@@ -24,7 +24,7 @@ const statement: SayPhrase[] = [
   <SectionHead
     no={section.no}
     en={section.en}
-    title="AIに任せること |任せないこと"
+    title={section.title}
     id={`h-${section.id}`}
   >
     <Rail current={section.id} />

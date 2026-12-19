@@ -8,7 +8,7 @@ interface Props {
 }
 
 const DEFAULT_LEAD =
-  "内容が決まっていなくても構いません。現在のやり方と困っていることを教えてください。";
+  "要件がまだ固まっていなくても大丈夫です。いまの業務や困りごとをお聞かせください。";
 
 const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
 ---
@@ -20,12 +20,12 @@ const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
   <div class="cta__in">
     <p class="cta__lab">
       <span class="dot is-on" aria-hidden="true"></span>
-      <span class="serif-it cta__en">Contact</span>
+      <span class="serif-it cta__en">Ciao</span>
       <span class="cta__sep" aria-hidden="true">/</span>
-      <span class="mono">相談する</span>
+      <span class="mono">お問い合わせ</span>
     </p>
     <h2 class="cta__ttl" id="h-cta">
-      <Fx text="まずは Ciaoから" />
+      <Fx text="まずは|ご相談から" />
     </h2>
     <div class="cta__row">
       {lead ? <p class="cta__body phrase">{lead}</p> : <span />}
@@ -36,7 +36,7 @@ const { size = "large", lead = DEFAULT_LEAD } = Astro.props;
         </a>
         <a class="link cta__sub" href="/approach">
           <span class="dot" aria-hidden="true"></span>
-          つくり方を読む
+          開発手法を見る
         </a>
       </div>
     </div>
