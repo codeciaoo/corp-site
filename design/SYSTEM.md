@@ -145,3 +145,98 @@ scripts/slice.sh design/shots/about-1440-full.png 1300 /tmp/about   # 縦長の�
 - 並行して作業しているあいだは `pnpm build` を実行しない（ほかの作業とぶつかる）
 - 共通ファイル（`src/styles/site.css`、`src/layouts/Base.astro`、`src/scripts/site.ts`、`src/components/site/*`、`src/components/home/*`、`src/data/site.ts`、`src/data/home.ts`）は編集しない。足りないものがあれば、最終報告で伝える
 - git commit はしない
+
+## 記事の図（技術考察）
+
+技術考察の記事（`src/content/articles/*.md`）には、図を Markdown の中に HTML で書きます。様式は `src/styles/article-figs.css` にあり、記事ページ（`src/pages/engineering/[...slug].astro`）が読み込みます。手本は `src/content/articles/automated-test-design-ai.md` です。
+
+### 決まり
+
+- 図は、構造のある内容にだけ使います（流れ、範囲の大小、2 つの軸、対比、量の内訳、1 つから複数を作る関係、状態の移り変わり）。本文の言い換えだけの図は入れません。1 記事に 5〜7 個が目安です
+- 題（`fg__ttl`）は、その図が言いたいことを 1 つの句で書きます（「層の違いは実物で動かす範囲の違い」）。「〜の図」「〜について」とは書きません。「、」「。」は付けません
+- 番号（`fg__no`）は記事の中で「図1」から順に振ります
+- 色の意味: 塗り（`is-on`）は確かめたもの、採るもの。線は普通の要素。破線（`is-off`、`is-over`）は無いもの、通らないもの、超えたぶん。弁柄（`is-human`）は人が判断する工程
+- 図の中の文字は短い句にして、「。」で終えません。注（`fg__note`）だけは文で書き、「。」で終えます。注は 1〜2 文です
+- `<figure>` から `</figure>` までの間に空行を入れません（空行で Markdown の HTML のかたまりが切れます）
+- 比や長さが実測でないときは、注に「説明用」と書きます。案件の数字、お客様の業務の語は図にも書きません
+- 絵文字、アイコン、影、グラデーション、色の追加は使いません。インラインの style は `--n`、`--of`、`--w` だけに使います
+
+### 部品
+
+共通の外枠:
+
+```html
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図1</span><span class="fg__ttl">題</span></figcaption>
+  <div class="fg__body">（下の部品を 1 つ）</div>
+  <p class="fg__note">注。無くてもよい。</p>
+</figure>
+```
+
+流れ（`fg-flow`）。左から右へ進む工程。3〜5 個まで。太字は 10 字ほど、説明は 22 字ほどまで:
+
+```html
+<ol class="fg-flow">
+  <li><span class="fg-tag">担当者</span><b>変更を書く</b>短い説明</li>
+  <li class="is-human"><span class="fg-tag">人</span><b>承認する</b>短い説明</li>
+  <li class="is-on"><span class="fg-tag">自動</span><b>反映する</b>短い説明</li>
+</ol>
+```
+
+層（`fg-layers`）。帯の長さ（`--w`、%）で範囲や量の違いを示す。右に説明。線の帯は `<li class="is-line">`:
+
+```html
+<ul class="fg-layers">
+  <li><span class="fg-layers__bar" style="--w:36%"><b>名前</b>帯の中の短い説明</span><span>右の説明</span></li>
+</ul>
+```
+
+2 軸の表（`fg-matrix`）。枠は 4 つ。上の 2 つ、下の 2 つの順に書く。採る枠は `is-on`、採らない枠は `is-off`:
+
+```html
+<div class="fg-matrix">
+  <p class="fg-matrix__y">縦の軸の名前</p>
+  <div class="fg-matrix__cells">
+    <div class="is-on"><span class="fg-tag">軸の値 / 軸の値</span><b>名前</b>説明</div>
+    <div class="is-off">…</div><div>…</div><div>…</div>
+  </div>
+  <p class="fg-matrix__x">横の軸の名前（左は… / 右は…）</p>
+</div>
+```
+
+対比（`fg-compare`）。左が従来や片方、右（生成りの地）が採る方法やもう片方。項目は 3 つほど:
+
+```html
+<div class="fg-compare">
+  <div><span class="fg-tag">ラベル</span><b>見出し</b><ul><li>項目</li><li>項目</li></ul></div>
+  <div><span class="fg-tag">ラベル</span><b>見出し</b><ul><li>項目</li><li>項目</li></ul></div>
+</div>
+```
+
+帯の内訳（`fg-bar`）。金額や量の内訳。帯は `--of` 等分（既定 12）で、区切りの幅を `--n` で指定する。空ける場所は `is-gap`。`--n` が 3 以下の区切りの文字は 4 字まで:
+
+```html
+<div class="fg-bar">
+  <div class="fg-bar__row"><p>行の名前</p><div class="fg-bar__track"><span class="is-on" style="--n:7">消込済み 7,000円</span><span style="--n:3">残高</span><span class="is-gap" style="--n:2"></span></div></div>
+</div>
+```
+
+1 つから複数を作る（`fg-fan`）。左の 1 つの定義から、右の複数が作られる関係:
+
+```html
+<div class="fg-fan">
+  <div class="fg-fan__src"><span class="fg-tag">定義</span><b>名前</b>短い説明</div>
+  <div class="fg-fan__mid"></div>
+  <ul class="fg-fan__out"><li><b>作られるもの</b>短い説明</li><li><b>作られるもの</b>短い説明</li></ul>
+</div>
+```
+
+状態（`fg-states`）。状態の札と、次へ進む操作の名前（`<i>`）。最後の札には `<i>` を書かない。戻る遷移は注に書く:
+
+```html
+<ol class="fg-states">
+  <li><b>下書き</b><i>申請する</i></li>
+  <li><b>申請中</b><i>承認する</i></li>
+  <li class="is-on"><b>承認済み</b></li>
+</ol>
+```

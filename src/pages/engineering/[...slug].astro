@@ -7,6 +7,8 @@ import { getPublishedArticles } from "@/lib/articles";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { render } from "astro:content";
 
+import "@/styles/article-figs.css";
+
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
@@ -50,7 +52,7 @@ const formatDate = (date: Date): string => {
       <div class="art-hero__in">
         <a class="link art-back" href="/engineering">
           <span class="art-back__arw" aria-hidden="true">←</span>
-          技術ノートへ戻る
+          技術考察へ戻る
         </a>
         <p class="art-lab">
           <span class="dot is-on" aria-hidden="true"></span>
@@ -89,7 +91,7 @@ const formatDate = (date: Date): string => {
       </div>
     </header>
 
-    <div class="sec grid art-body">
+    <div class="sec art-body">
       {
         toc.length > 0 && (
           <aside class="art-toc" aria-label="目次">
@@ -119,7 +121,7 @@ const formatDate = (date: Date): string => {
 
         <div class="art-foot">
           <a class="link" href="/engineering">
-            技術ノートの一覧を見る
+            技術考察の一覧を見る
             <Arrow />
           </a>
         </div>
@@ -152,8 +154,20 @@ const formatDate = (date: Date): string => {
     --teal-deep: var(--signal);
   }
 
+  /* 題と日付は、本文の列の左端にそろえる（右は画面の端まで使う） */
   .art-hero__in {
-    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
+    column-gap: clamp(28px, 3.4vw, 56px);
+  }
+
+  .art-hero__in > * {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  .art-hero__in > .art-meta {
+    justify-self: stretch;
   }
 
   .art-back {
@@ -249,12 +263,18 @@ const formatDate = (date: Date): string => {
     text-decoration-color: var(--signal);
   }
 
+  /* 本文は画面の中央に置く。目次は左の余白に固定する。
+     本文が左に寄って右が空く配置にしない（2026-12-20 に代表が指摘） */
   .art-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
+    column-gap: clamp(28px, 3.4vw, 56px);
     align-items: start;
   }
 
   .art-toc {
-    grid-column: 1 / span 3;
+    grid-column: 1;
+    max-width: 240px;
     position: sticky;
     top: calc(var(--hd) + 32px);
     min-width: 0;
@@ -297,8 +317,7 @@ const formatDate = (date: Date): string => {
   }
 
   .art-prose {
-    grid-column: 4 / -1;
-    max-width: 40em;
+    grid-column: 2;
     min-width: 0;
   }
 
@@ -325,6 +344,16 @@ const formatDate = (date: Date): string => {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  .art-prose :global(h3) {
+    margin-top: clamp(32px, 3.6vw, 44px);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-bold);
+    line-height: 1.6;
+    letter-spacing: var(--ls-heading);
+    color: var(--ink);
+    scroll-margin-top: calc(var(--hd) + 28px);
   }
 
   .art-prose :global(p) {
@@ -439,16 +468,35 @@ const formatDate = (date: Date): string => {
     }
   }
 
-  @media (max-width: 899px) {
+  /* 左の余白に目次が入らない幅。目次を本文の上に置き、どちらも中央にそろえる */
+  @media (max-width: 1239px) {
+    .art-body {
+      grid-template-columns: minmax(0, 780px);
+      justify-content: center;
+    }
+
+    .art-hero__in {
+      grid-template-columns: minmax(0, 780px);
+      justify-content: center;
+    }
+
+    .art-hero__in > * {
+      grid-column: 1;
+    }
+
     .art-toc,
     .art-prose {
-      grid-column: 1 / -1;
+      grid-column: 1;
     }
 
     .art-toc {
       position: static;
+      max-width: none;
       margin-bottom: 36px;
     }
+  }
+
+  @media (max-width: 899px) {
 
     .art-prose :global(table) {
       display: block;

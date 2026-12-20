@@ -17,7 +17,7 @@ export const NAV: NavItem[] = [
   { label: "サービス", href: "/services", en: "Services" },
   { label: "開発手法", href: "/approach", en: "Approach" },
   { label: "実績", href: "/projects", en: "Work" },
-  { label: "技術ノート", href: "/engineering", en: "Engineering" },
+  { label: "技術考察", href: "/engineering", en: "Engineering" },
   { label: "協業", href: "/partners", en: "Partners" },
   { label: "会社", href: "/about", en: "About" },
 ];
@@ -27,7 +27,7 @@ export const FOOTER_NAV: NavItem[] = [
   { label: "開発手法", href: "/approach", en: "Approach" },
   { label: "品質保証", href: "/quality", en: "Quality" },
   { label: "実績", href: "/projects", en: "Work" },
-  { label: "技術ノート", href: "/engineering", en: "Engineering" },
+  { label: "技術考察", href: "/engineering", en: "Engineering" },
   { label: "協業", href: "/partners", en: "Partners" },
   { label: "会社", href: "/about", en: "About" },
   {
