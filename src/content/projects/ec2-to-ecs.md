@@ -28,17 +28,86 @@ tags: ["移行", "クラウド基盤", "CI/CD", "コンテナ化"]
 tech_stacks: ["AWS", "ECS", "Fargate", "AWS CDK", "CodePipeline", "Datadog"]
 ---
 
-## これまで
+## 案件の概要
 
-サーバーを手作業で運用すると、OSの更新とセキュリティ対応に時間がかかり、作業が特定の担当者に偏ります。リリースも手作業の場合は、操作のミスでサービスが止まるおそれがあります。
+EC2のサーバーで動いていたWebサービスの基盤を、ECS Fargateのコンテナへ移した案件です。移行前は、OSの更新とセキュリティパッチの適用を担当者が手作業で進めていました。リリースも担当者が手でファイルをアップロードする方式で、操作の誤りによる停止が心配されていました。CodeCiaoは移行の計画から実装、運用の改善までを担当し、移行は完了しています。
 
-## これから
+## 全体の構成
 
-CodeCiaoは、基盤をコンテナへ移行し、構成をコードで管理する形にしました。変更から本番への反映までを自動化し、反映の前にチェックと人の承認を入れています。検証環境から段階を分けて切り替えました。
+インフラはCloudFormationとAWS CDKでコードにし、すべての環境で同じコンテナイメージを使います。ソースを変更すると、CodePipelineがビルドからデプロイまでを進めます。途中でイメージを検査し、本番に反映する前には人の承認が要ります。
 
-## 成果
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図1</span><span class="fg__ttl">本番に出す前に検査と承認を通る</span></figcaption>
+  <div class="fg__body">
+    <ol class="fg-flow">
+      <li><span class="fg-tag">担当者</span><b>ソースを変更する</b>手でのアップロードをやめる</li>
+      <li><span class="fg-tag">自動</span><b>ビルドとテスト</b>全環境で同じイメージを作る</li>
+      <li><span class="fg-tag">自動</span><b>イメージを検査する</b>脆弱性と設定の誤り</li>
+      <li class="is-human"><span class="fg-tag">人</span><b>反映を承認する</b>本番の前に必ず通る</li>
+      <li class="is-on"><span class="fg-tag">自動</span><b>新旧を入れ替える</b>サービスを止めない</li>
+    </ol>
+  </div>
+</figure>
+
+## 工夫したこと
+
+### サーバーの手作業をコンテナの基盤に置き換える
+
+OSの更新とパッチの適用には毎月時間がかかり、作業は特定の担当者に偏っていました。移行先には、サーバーを自分で管理しないECS Fargateを選びました。構成はAWS CDKのコードで持ち、どの環境も同じ手順で作り直せます。
+
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図2</span><span class="fg__ttl">サーバーの面倒を見る作業を手放す</span></figcaption>
+  <div class="fg__body">
+    <div class="fg-compare">
+      <div><span class="fg-tag">これまで</span><b>EC2のサーバー</b><ul><li>OSの更新とパッチを手作業で当てる</li><li>リリースは手でアップロードする</li><li>運用が特定の担当者に頼る</li></ul></div>
+      <div><span class="fg-tag">これから</span><b>ECS Fargateのコンテナ</b><ul><li>サーバーの管理はAWSに任せる</li><li>パイプラインがデプロイを進める</li><li>構成をコードで残す</li></ul></div>
+    </div>
+  </div>
+</figure>
+
+### イメージの脆弱性をリリースの前に見つける
+
+リリースのたびに人が脆弱性を確かめると、確認が抜ける回が出ます。この案件では、ECRとAqua Securityで、コンテナイメージの脆弱性と設定の誤りをパイプラインの中で検査します。毎回の変更が、同じ検査を通ってから本番へ進みます。検出したときの確かめ方と対策の手順も文書にまとめました。
+
+### 新旧を並べて動かしてから切り替える
+
+手作業のリリースでは、更新の途中でサービスが止まるおそれがありました。CodeCiaoは、ALBとRoute 53を使ったブルーグリーンデプロイを入れました。通常の更新では、新しいタスクが正常だと確かめてから古いタスクを止めます。大きな更新では、新旧を並べて動かし、安定を確かめてから切り替えます。
+
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図3</span><span class="fg__ttl">正常を確かめるまで古い環境を残す</span></figcaption>
+  <div class="fg__body">
+    <ol class="fg-states">
+      <li><b>旧が稼働</b><i>新を起動する</i></li>
+      <li><b>新旧が並行</b><i>正常を確かめて切り替える</i></li>
+      <li class="is-on"><b>新が稼働</b></li>
+    </ol>
+  </div>
+  <p class="fg__note">切り替えた後に問題が起きた場合は、すぐに元の環境へ戻せます。</p>
+</figure>
+
+### 監視とアラートで担当者への依存を減らす
+
+運用は特定の担当者に頼っていて、その担当者がいないと対応が難しい状態でした。CloudWatchとDatadogでメトリクスを監視し、異常をアラートで知らせる体制を整えました。アクセスが集中したときは、オートスケーリングで処理能力が増えます。
+
+## 進め方
+
+移行は、小さく試してから3つの段階で進めました。最初に小さな検証環境で、動作とデプロイの方式、ヘルスチェックの設定を確かめました。次に社内向けの環境で並行して動かし、設定を調整してから本番を切り替えました。移行で変わる点と利用者に知らせる内容は文書にまとめ、お客様の関係部門と周知の計画を立てました。
+
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図4</span><span class="fg__ttl">本番の前に2つの環境で確かめる</span></figcaption>
+  <div class="fg__body">
+    <ol class="fg-flow">
+      <li><span class="fg-tag">1</span><b>検証環境</b>動作、デプロイ、ヘルスチェック</li>
+      <li><span class="fg-tag">2</span><b>社内向けの環境</b>並行して動かし設定を調整</li>
+      <li class="is-on"><span class="fg-tag">3</span><b>本番を切り替える</b>すぐ戻せる形で入れ替える</li>
+    </ol>
+  </div>
+</figure>
+
+## 成果と現在の状況
 
 - デプロイの時間を30分から5分へ短縮しました
 - OSの更新などの運用作業を月に約40時間減らしました
-- サービスを止めずに更新できます
+- 新旧を入れ替える形のため、サービスを止めずに更新できます
 - アクセスが集中したときは、処理能力が自動で増えます
+- 移行は完了しています

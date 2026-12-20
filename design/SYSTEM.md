@@ -146,7 +146,9 @@ scripts/slice.sh design/shots/about-1440-full.png 1300 /tmp/about   # 縦長の�
 - 共通ファイル（`src/styles/site.css`、`src/layouts/Base.astro`、`src/scripts/site.ts`、`src/components/site/*`、`src/components/home/*`、`src/data/site.ts`、`src/data/home.ts`）は編集しない。足りないものがあれば、最終報告で伝える
 - git commit はしない
 
-## 記事の図（技術考察）
+## 記事の図（技術考察と、実績の詳細）
+
+実績の詳細（`src/content/projects/*.md`）の本文でも、同じ部品を同じ書き方で使います（`src/pages/projects/[...slug].astro` が様式を読み込み、図は本文の箱いっぱいに置かれます）。実績の本文の型は `design/BRIEF-company.md` の「書く細かさ」にあります。
 
 技術考察の記事（`src/content/articles/*.md`）には、図を Markdown の中に HTML で書きます。様式は `src/styles/article-figs.css` にあり、記事ページ（`src/pages/engineering/[...slug].astro`）が読み込みます。手本は `src/content/articles/automated-test-design-ai.md` です。
 

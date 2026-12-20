@@ -2,11 +2,11 @@
    墨の線と塗り、ティールのラベル、弁柄（人の判断）だけで組む。影、角丸の大きい箱、グラデーション、アイコンは使わない。
    塗り（is-on）は「確かめたもの、決まったもの」、線は「これから確かめるもの」、破線（is-off）は「無いもの、通らないもの」。 */
 
-.art-prose figure.fg {
+:is(.art-prose, .wk-prose) figure.fg {
   margin: clamp(32px, 4vw, 48px) 0 clamp(10px, 1.4vw, 18px);
 }
 
-.art-prose figure.fg .fg__cap {
+:is(.art-prose, .wk-prose) figure.fg .fg__cap {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -14,7 +14,7 @@
   border-bottom: 1px solid var(--ink);
 }
 
-.art-prose figure.fg .fg__no {
+:is(.art-prose, .wk-prose) figure.fg .fg__no {
   flex: none;
   font-family: var(--f-mono);
   font-size: var(--fs-label);
@@ -22,18 +22,18 @@
   color: var(--teal-deep);
 }
 
-.art-prose figure.fg .fg__ttl {
+:is(.art-prose, .wk-prose) figure.fg .fg__ttl {
   font-size: var(--fs-small);
   font-weight: var(--fw-bold);
   line-height: 1.6;
   color: var(--ink);
 }
 
-.art-prose figure.fg .fg__body {
+:is(.art-prose, .wk-prose) figure.fg .fg__body {
   padding: 26px 0 6px;
 }
 
-.art-prose figure.fg .fg__note {
+:is(.art-prose, .wk-prose) figure.fg .fg__note {
   margin-top: 16px;
   padding-top: 10px;
   border-top: 1px solid var(--rule);
@@ -42,30 +42,30 @@
   color: var(--ink-2);
 }
 
-.art-prose figure.fg ul,
-.art-prose figure.fg ol {
+:is(.art-prose, .wk-prose) figure.fg ul,
+:is(.art-prose, .wk-prose) figure.fg ol {
   margin: 0;
   padding: 0;
   list-style: none;
   display: block;
 }
 
-.art-prose figure.fg li,
-.art-prose figure.fg p {
+:is(.art-prose, .wk-prose) figure.fg li,
+:is(.art-prose, .wk-prose) figure.fg p {
   margin: 0;
   font-size: var(--fs-caption);
   line-height: 1.65;
   color: var(--ink-2);
 }
 
-.art-prose figure.fg b {
+:is(.art-prose, .wk-prose) figure.fg b {
   font-size: var(--fs-small);
   font-weight: var(--fw-bold);
   line-height: 1.5;
   color: var(--ink);
 }
 
-.art-prose figure.fg .fg-tag {
+:is(.art-prose, .wk-prose) figure.fg .fg-tag {
   font-family: var(--f-mono);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
@@ -74,14 +74,14 @@
 }
 
 /* ───── 流れ（fg-flow）: 左から右へ進む工程 ───── */
-.art-prose figure.fg .fg-flow {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 30px;
 }
 
-.art-prose figure.fg .fg-flow > li {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li {
   position: relative;
   display: grid;
   align-content: start;
@@ -93,25 +93,25 @@
 }
 
 /* 5 つ並べるときは、箱の間と内側を詰める */
-.art-prose figure.fg .fg-flow:has(> li:nth-child(5)) {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow:has(> li:nth-child(5)) {
   gap: 24px;
 }
 
-.art-prose figure.fg .fg-flow:has(> li:nth-child(5)) > li {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow:has(> li:nth-child(5)) > li {
   padding: 12px 10px 14px;
 }
 
-.art-prose figure.fg .fg-flow:has(> li:nth-child(5)) > li:not(:last-child)::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow:has(> li:nth-child(5)) > li:not(:last-child)::after {
   right: -16px;
 }
 
-.art-prose figure.fg .fg-flow > li,
-.art-prose figure.fg .fg-fan__out > li,
-.art-prose figure.fg .fg-fan__src {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li,
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li,
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__src {
   overflow-wrap: anywhere;
 }
 
-.art-prose figure.fg .fg-flow > li:not(:last-child)::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li:not(:last-child)::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -123,47 +123,47 @@
   transform: translateY(-50%) rotate(45deg);
 }
 
-.art-prose figure.fg .fg-flow > li.is-on {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-on {
   background: var(--ink);
   color: var(--ink-dark-2);
 }
 
-.art-prose figure.fg .fg-flow > li.is-on b {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-on b {
   color: var(--ink-dark);
 }
 
-.art-prose figure.fg .fg-flow > li.is-on .fg-tag {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-on .fg-tag {
   color: var(--signal);
 }
 
-.art-prose figure.fg .fg-flow > li.is-human {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-human {
   border-color: var(--ochre);
   box-shadow: inset 3px 0 0 var(--ochre);
 }
 
-.art-prose figure.fg .fg-flow > li.is-human .fg-tag {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-human .fg-tag {
   color: var(--ochre);
 }
 
-.art-prose figure.fg .fg-flow > li.is-off {
+:is(.art-prose, .wk-prose) figure.fg .fg-flow > li.is-off {
   border-style: dashed;
   background: transparent;
 }
 
 /* ───── 層（fg-layers）: 帯の長さで範囲や量の違いを示す ───── */
-.art-prose figure.fg .fg-layers {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers {
   display: grid;
   gap: 8px;
 }
 
-.art-prose figure.fg .fg-layers > li {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers > li {
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
   column-gap: 18px;
   align-items: center;
 }
 
-.art-prose figure.fg .fg-layers__bar {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers__bar {
   display: grid;
   gap: 2px;
   width: var(--w, 100%);
@@ -175,48 +175,48 @@
   line-height: 1.5;
 }
 
-.art-prose figure.fg .fg-layers__bar b {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers__bar b {
   color: var(--ink-dark);
 }
 
-.art-prose figure.fg .fg-layers > li.is-line .fg-layers__bar {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers > li.is-line .fg-layers__bar {
   background: transparent;
   border: 1px solid var(--ink);
   color: var(--ink-2);
 }
 
-.art-prose figure.fg .fg-layers > li.is-line .fg-layers__bar b {
+:is(.art-prose, .wk-prose) figure.fg .fg-layers > li.is-line .fg-layers__bar b {
   color: var(--ink);
 }
 
 /* ───── 2軸の表（fg-matrix）: 2 × 2 の四象限 ───── */
-.art-prose figure.fg .fg-matrix {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px 12px;
 }
 
-.art-prose figure.fg .fg-matrix__y {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__y {
   writing-mode: vertical-rl;
   text-align: center;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
 }
 
-.art-prose figure.fg .fg-matrix__x {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__x {
   grid-column: 2;
   text-align: center;
   font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
 }
 
-.art-prose figure.fg .fg-matrix__cells {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--ink);
 }
 
-.art-prose figure.fg .fg-matrix__cells > div {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div {
   display: grid;
   align-content: start;
   gap: 6px;
@@ -227,59 +227,59 @@
   color: var(--ink-2);
 }
 
-.art-prose figure.fg .fg-matrix__cells > div:nth-child(odd) {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div:nth-child(odd) {
   border-right: 1px solid var(--ink);
 }
 
-.art-prose figure.fg .fg-matrix__cells > div:nth-child(-n + 2) {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div:nth-child(-n + 2) {
   border-bottom: 1px solid var(--ink);
 }
 
 /* 採る枠は生成りの地。採らない枠（is-off）は字を補足の色にする */
-.art-prose figure.fg .fg-matrix__cells > div.is-on {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div.is-on {
   background: var(--paper-2);
 }
 
-.art-prose figure.fg .fg-matrix__cells > div.is-off b,
-.art-prose figure.fg .fg-matrix__cells > div.is-off .fg-tag {
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div.is-off b,
+:is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div.is-off .fg-tag {
   color: var(--ink-2);
 }
 
 /* ───── 対比（fg-compare）: 左が従来、右が採る方法 ───── */
-.art-prose figure.fg .fg-compare {
+:is(.art-prose, .wk-prose) figure.fg .fg-compare {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--ink);
 }
 
-.art-prose figure.fg .fg-compare > div {
+:is(.art-prose, .wk-prose) figure.fg .fg-compare > div {
   display: grid;
   align-content: start;
   gap: 8px;
   padding: 18px 18px 20px;
 }
 
-.art-prose figure.fg .fg-compare > div + div {
+:is(.art-prose, .wk-prose) figure.fg .fg-compare > div + div {
   border-left: 1px solid var(--ink);
   background: var(--paper-2);
 }
 
-.art-prose figure.fg .fg-compare ul {
+:is(.art-prose, .wk-prose) figure.fg .fg-compare ul {
   margin-top: 4px;
 }
 
-.art-prose figure.fg .fg-compare li {
+:is(.art-prose, .wk-prose) figure.fg .fg-compare li {
   padding: 8px 0;
   border-top: 1px solid var(--rule);
 }
 
 /* ───── 帯の内訳（fg-bar）: 金額や量の内訳を比で示す ───── */
-.art-prose figure.fg .fg-bar {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar {
   display: grid;
   gap: 12px;
 }
 
-.art-prose figure.fg .fg-bar__row {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__row {
   display: grid;
   grid-template-columns: 8.5em minmax(0, 1fr);
   column-gap: 14px;
@@ -287,13 +287,13 @@
 }
 
 /* 帯は --of 等分（既定 12）。区切りは style="--n:7" のように、何等分ぶんかで指定する */
-.art-prose figure.fg .fg-bar__track {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track {
   display: grid;
   grid-template-columns: repeat(var(--of, 12), minmax(0, 1fr));
   min-width: 0;
 }
 
-.art-prose figure.fg .fg-bar__track > span {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span {
   grid-column: span var(--n, 1);
   display: flex;
   align-items: center;
@@ -305,38 +305,38 @@
   color: var(--ink);
 }
 
-.art-prose figure.fg .fg-bar__track > span + span {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span + span {
   margin-left: -1px;
 }
 
-.art-prose figure.fg .fg-bar__track > span.is-on {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span.is-on {
   background: var(--ink);
   color: var(--ink-dark);
 }
 
 /* 塗りが 2 つ並ぶときは、境目に紙の色の線を入れる */
-.art-prose figure.fg .fg-bar__track > span.is-on + span.is-on {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span.is-on + span.is-on {
   border-left-color: var(--paper);
 }
 
-.art-prose figure.fg .fg-bar__track > span.is-over {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span.is-over {
   border-style: dashed;
   border-color: var(--ochre);
   color: var(--ochre);
 }
 
-.art-prose figure.fg .fg-bar__track > span.is-gap {
+:is(.art-prose, .wk-prose) figure.fg .fg-bar__track > span.is-gap {
   border-color: transparent;
 }
 
 /* ───── 1 つの定義から作る（fg-fan）: 左の 1 つから右の複数へ ───── */
-.art-prose figure.fg .fg-fan {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan {
   display: grid;
   grid-template-columns: minmax(0, 4fr) 32px minmax(0, 7fr);
   align-items: center;
 }
 
-.art-prose figure.fg .fg-fan__src {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__src {
   display: grid;
   gap: 6px;
   padding: 16px;
@@ -346,26 +346,26 @@
   line-height: 1.65;
 }
 
-.art-prose figure.fg .fg-fan__src b {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__src b {
   color: var(--ink-dark);
 }
 
-.art-prose figure.fg .fg-fan__src .fg-tag {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__src .fg-tag {
   color: var(--signal);
 }
 
-.art-prose figure.fg .fg-fan__mid {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__mid {
   height: 1px;
   background: var(--ink);
 }
 
-.art-prose figure.fg .fg-fan__out {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out {
   display: grid;
   gap: 8px;
   border-left: 1px solid var(--ink);
 }
 
-.art-prose figure.fg .fg-fan__out > li {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li {
   position: relative;
   display: grid;
   gap: 2px;
@@ -376,7 +376,7 @@
   background: var(--paper-3);
 }
 
-.art-prose figure.fg .fg-fan__out > li::before {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -387,8 +387,8 @@
 }
 
 /* 縦の線を、最初と最後の箱の中心で止める */
-.art-prose figure.fg .fg-fan__out > li:first-child::after,
-.art-prose figure.fg .fg-fan__out > li:last-child::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:first-child::after,
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:last-child::after {
   content: "";
   position: absolute;
   left: -24px;
@@ -397,49 +397,49 @@
   background: var(--paper);
 }
 
-.art-prose figure.fg .fg-fan__out > li:first-child::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:first-child::after {
   top: -1px;
 }
 
-.art-prose figure.fg .fg-fan__out > li:last-child::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:last-child::after {
   bottom: -1px;
 }
 
-.art-prose figure.fg .fg-fan__out > li:only-child::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:only-child::after {
   content: none;
 }
 
 /* ───── 状態（fg-states）: 状態の丸い札と、遷移の名前 ───── */
-.art-prose figure.fg .fg-states {
+:is(.art-prose, .wk-prose) figure.fg .fg-states {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 0;
 }
 
-.art-prose figure.fg .fg-states > li {
+:is(.art-prose, .wk-prose) figure.fg .fg-states > li {
   display: flex;
   align-items: center;
 }
 
-.art-prose figure.fg .fg-states b {
+:is(.art-prose, .wk-prose) figure.fg .fg-states b {
   padding: 8px 16px;
   border: 1px solid var(--ink);
   border-radius: var(--r-pill);
   background: var(--paper-3);
 }
 
-.art-prose figure.fg .fg-states > li.is-on b {
+:is(.art-prose, .wk-prose) figure.fg .fg-states > li.is-on b {
   background: var(--ink);
   color: var(--ink-dark);
 }
 
-.art-prose figure.fg .fg-states > li.is-off b {
+:is(.art-prose, .wk-prose) figure.fg .fg-states > li.is-off b {
   border-style: dashed;
   background: transparent;
 }
 
-.art-prose figure.fg .fg-states i {
+:is(.art-prose, .wk-prose) figure.fg .fg-states i {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -451,23 +451,23 @@
   color: var(--teal-deep);
 }
 
-.art-prose figure.fg .fg-states i::after {
+:is(.art-prose, .wk-prose) figure.fg .fg-states i::after {
   content: "→";
   color: var(--ink);
 }
 
 @media (max-width: 699px) {
-  .art-prose figure.fg .fg__cap {
+  :is(.art-prose, .wk-prose) figure.fg .fg__cap {
     display: grid;
     gap: 4px;
   }
 
-  .art-prose figure.fg .fg-flow {
+  :is(.art-prose, .wk-prose) figure.fg .fg-flow {
     grid-auto-flow: row;
     gap: 26px;
   }
 
-  .art-prose figure.fg .fg-flow > li:not(:last-child)::after {
+  :is(.art-prose, .wk-prose) figure.fg .fg-flow > li:not(:last-child)::after {
     top: auto;
     right: auto;
     bottom: -18px;
@@ -475,49 +475,49 @@
     transform: translateX(-50%) rotate(135deg);
   }
 
-  .art-prose figure.fg .fg-layers > li {
+  :is(.art-prose, .wk-prose) figure.fg .fg-layers > li {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
   }
 
-  .art-prose figure.fg .fg-layers > li + li {
+  :is(.art-prose, .wk-prose) figure.fg .fg-layers > li + li {
     margin-top: 6px;
   }
 
-  .art-prose figure.fg .fg-matrix__cells > div {
+  :is(.art-prose, .wk-prose) figure.fg .fg-matrix__cells > div {
     min-height: 0;
     padding: 12px;
   }
 
-  .art-prose figure.fg .fg-compare {
+  :is(.art-prose, .wk-prose) figure.fg .fg-compare {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .art-prose figure.fg .fg-compare > div + div {
+  :is(.art-prose, .wk-prose) figure.fg .fg-compare > div + div {
     border-left: 0;
     border-top: 1px solid var(--ink);
   }
 
-  .art-prose figure.fg .fg-bar__row {
+  :is(.art-prose, .wk-prose) figure.fg .fg-bar__row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
   }
 
-  .art-prose figure.fg .fg-fan {
+  :is(.art-prose, .wk-prose) figure.fg .fg-fan {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .art-prose figure.fg .fg-fan__mid {
+  :is(.art-prose, .wk-prose) figure.fg .fg-fan__mid {
     width: 1px;
     height: 18px;
     margin-left: 12px;
   }
 
-  .art-prose figure.fg .fg-fan__out {
+  :is(.art-prose, .wk-prose) figure.fg .fg-fan__out {
     margin-left: 12px;
   }
 
-  .art-prose figure.fg .fg-fan__out > li:first-child::after {
+  :is(.art-prose, .wk-prose) figure.fg .fg-fan__out > li:first-child::after {
     content: none;
   }
 }
