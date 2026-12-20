@@ -154,15 +154,16 @@ const formatDate = (date: Date): string => {
     --teal-deep: var(--signal);
   }
 
-  /* 題と日付は、本文の列の左端にそろえる（右は画面の端まで使う） */
+  /* 題と日付は、目次と本文のかたまりの左端にそろえる */
   .art-hero__in {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
-    column-gap: clamp(28px, 3.4vw, 56px);
+    grid-template-columns: 224px minmax(0, 780px);
+    column-gap: clamp(40px, 4.4vw, 72px);
+    justify-content: center;
   }
 
   .art-hero__in > * {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
     justify-self: start;
   }
 
@@ -263,18 +264,18 @@ const formatDate = (date: Date): string => {
     text-decoration-color: var(--signal);
   }
 
-  /* 本文は画面の中央に置く。目次は左の余白に固定する。
-     本文が左に寄って右が空く配置にしない（2026-12-20 に代表が指摘） */
+  /* 目次と本文をひとかたまりにして、画面の中央に置く（左右の余白を同じにする）。
+     本文だけを中央に置くと、左に目次があるぶん右だけが空いて見える（2026-12-20 に代表が 2 回指摘） */
   .art-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
-    column-gap: clamp(28px, 3.4vw, 56px);
+    grid-template-columns: 224px minmax(0, 780px);
+    column-gap: clamp(40px, 4.4vw, 72px);
+    justify-content: center;
     align-items: start;
   }
 
   .art-toc {
     grid-column: 1;
-    max-width: 240px;
     position: sticky;
     top: calc(var(--hd) + 32px);
     min-width: 0;
@@ -469,7 +470,7 @@ const formatDate = (date: Date): string => {
   }
 
   /* 左の余白に目次が入らない幅。目次を本文の上に置き、どちらも中央にそろえる */
-  @media (max-width: 1399px) {
+  @media (max-width: 1239px) {
     .art-body {
       grid-template-columns: minmax(0, 780px);
       justify-content: center;
