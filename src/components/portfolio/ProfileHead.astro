@@ -87,9 +87,11 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
 </header>
 
 <style>
+  /* 左右の余白は、下の区画（.sec）と同じ決め方にする。広い画面でも中身の幅は 1440px まで */
   .pf {
+    --pf-x: max(var(--m), calc((100% - 1440px) / 2));
     position: relative;
-    padding: clamp(56px, 8vw, 128px) var(--m) clamp(56px, 7vw, 104px);
+    padding: clamp(56px, 8vw, 128px) var(--pf-x) clamp(56px, 7vw, 104px);
     overflow: clip;
   }
 
@@ -97,8 +99,8 @@ const columns = Array.from({ length: 12 }, (_, index) => index);
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--m) - var(--g) / 2);
-    right: calc(var(--m) - var(--g) / 2);
+    left: calc(var(--pf-x) - var(--g) / 2);
+    right: calc(var(--pf-x) - var(--g) / 2);
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);
     pointer-events: none;
