@@ -95,9 +95,9 @@ const partsOf = (text: string): { text: string; href?: string }[] => {
 </div>
 
 <style>
-  /* 本文の箱は 12 列の 4 列目から。行は番号（40px の列）・見出し・本文の順で、本文は 8 列目から */
+  /* 本文の箱は 12 列いっぱい（左に見出しの列がないページなので、4 列目から始めると左だけ空く）。行は番号（40px の列）・見出し・本文の順で、本文は右半分 */
   .ad__body {
-    grid-column: 4 / -1;
+    grid-column: 1 / -1;
     min-width: 0;
     border-top: 1px solid var(--ink);
   }
@@ -106,7 +106,7 @@ const partsOf = (text: string): { text: string; href?: string }[] => {
     display: grid;
     grid-template-columns:
       40px minmax(0, 1fr)
-      calc((100% - 8 * var(--g)) / 9 * 5 + 4 * var(--g));
+      calc((100% - var(--g)) / 2);
     column-gap: var(--g);
     align-items: baseline;
     padding: clamp(24px, 2.6vw, 36px) 0;
