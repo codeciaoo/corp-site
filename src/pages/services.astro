@@ -38,7 +38,7 @@ const RELATED = [
   {
     en: "Approach",
     title: "開発手法",
-    body: "設計から担当者の最終確認までの5つの工程を紹介します。",
+    body: "設計からエンジニアの最終確認までの5つの工程を紹介します。",
     href: "/approach",
   },
   {
@@ -95,9 +95,6 @@ const RELATED = [
             return (
               <article class="of-card">
                 <div class="of-top">
-                  <span class="serif-it of-en">
-                    {service.en}
-                  </span>
                   <h3 class="of-verb">{service.verb}</h3>
                 </div>
                 <p class="of-ttl">{service.title}</p>
@@ -136,7 +133,7 @@ const RELATED = [
     />
     <div class="body">
       <p class="lead-copy phrase">
-        契約の形は、要件の決まり具合に合わせて2つから選べます。CodeCiaoは、ヒアリングのあとに、対象の範囲と見積もりの提出時期をご案内します。
+        契約形態は、要件がどこまで決まっているかに合わせて、2つから選べます。対象の範囲と見積もりの提出時期は、ヒアリングのあとにご案内します。
       </p>
       <div class="ct-grid">
         {
@@ -249,11 +246,6 @@ const RELATED = [
   .of-top {
     display: grid;
     gap: 4px;
-  }
-
-  .of-en {
-    font-size: var(--fs-h4);
-    color: var(--teal);
   }
 
   .of-verb {

@@ -12,9 +12,11 @@ import { SERVICES } from "@/data/home";
   <div class="body">
     <div class="sv">
       {
-        SERVICES.map(item => (
+        SERVICES.map((item, index) => (
           <article class="sv__col">
-            <p class="sv__tier mono">{item.en}</p>
+            <p class="sv__tier mono" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </p>
             <h3 class="sv__ttl">{item.verb}</h3>
             <p class="sv__sub">{item.title}</p>
             <p class="sv__body">{item.body}</p>
