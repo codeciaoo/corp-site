@@ -104,6 +104,24 @@ OSの更新とパッチの適用には毎月時間がかかり、作業は特定
   </div>
 </figure>
 
+## 同じ種類の移行で勧める進め方
+
+ここからは、この案件の記録ではなく、同じ種類の移行でCodeCiaoが勧める進め方です。切り替えは、ロードバランサーで新しい環境へ流す割合を少しずつ増やす方式を基本にします。切り戻す条件は、エラーの割合とヘルスチェックの結果で先に決めておきます。セッションやアップロードされたファイルのように、サーバーの中に残る状態は、移行の前に外の保管場所へ移します。古い環境は、新しい環境の安定を確かめるまで残します。
+
+<figure class="fg">
+  <figcaption class="fg__cap"><span class="fg__no">図5</span><span class="fg__ttl">戻す条件を先に決めてから少しずつ切り替える</span></figcaption>
+  <div class="fg__body">
+    <ol class="fg-flow">
+      <li><span class="fg-tag">準備</span><b>状態を外へ移す</b>セッションとファイル</li>
+      <li><span class="fg-tag">切り替え</span><b>一部だけ流す</b>新しい環境へ少しずつ</li>
+      <li><span class="fg-tag">監視</span><b>条件を見張る</b>エラーの割合とヘルスチェック</li>
+      <li class="is-human"><span class="fg-tag">人</span><b>進めるか戻すか</b>条件に当たれば戻す</li>
+      <li class="is-on"><span class="fg-tag">完了</span><b>古い環境を止める</b>安定を確かめてから</li>
+    </ol>
+  </div>
+  <p class="fg__note">一般的な進め方の模式図です。この案件の記録ではありません。</p>
+</figure>
+
 ## 成果と現在の状況
 
 - デプロイの時間を30分から5分へ短縮しました

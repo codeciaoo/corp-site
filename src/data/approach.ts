@@ -101,6 +101,7 @@ const FLOW_DETAILS: Pick<FlowStep, "body" | "stage" | "points" | "kind">[] = [
     points: [
       "確認役のAIには、実装の経緯を渡しません",
       "仕様との食い違いと抜けを確認します",
+      "指摘は参考意見として扱い、エンジニアが根拠を確かめて採否を決めます",
     ],
   },
   {

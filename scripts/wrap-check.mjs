@@ -42,6 +42,8 @@ const ROUTES = [
   "/projects",
   "/projects/core-saas",
   "/projects/java-migration-tools",
+  "/projects/site-attendance-pwa",
+  "/projects/facility-energy-monitoring",
   "/projects/safety-ai",
   "/projects/aws-account-platform",
   "/projects/ec2-to-ecs",
